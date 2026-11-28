@@ -255,6 +255,49 @@ public class AnnotationManager : MonoBehaviour
 
 	public List<Vector3> GetSplinePoints() => GenerateProjectedSpline();
 
+	public void GetRawControlPointsLocal(out List<Vector3> localPositions, out List<Vector3> localNormals)
+	{
+		localPositions = new List<Vector3>(_markLocations);
+		localNormals = new List<Vector3>(_markNormals);
+	}
+
+	public void LoadRawControlPointsLocal(List<Vector3> localPositions, List<Vector3> localNormals, bool closeLoop, bool spawnVisualMarks = true)
+	{
+		ClearSplineMarks();
+		if (localPositions == null || localPositions.Count == 0) return;
+
+		for (int i = 0; i < localPositions.Count; i++)
+		{
+			Vector3 localPos = localPositions[i];
+			Vector3 localNorm = (localNormals != null && i < localNormals.Count && localNormals[i].sqrMagnitude > 1e-6f)
+				? localNormals[i].normalized
+				: Vector3.up;
+
+			_markLocations.Add(localPos);
+			_markNormals.Add(localNorm);
+
+			if (spawnVisualMarks && Config.Instance != null && Config.Instance.markPrefab != null)
+			{
+				Vector3 worldPos = transform.TransformPoint(localPos);
+				Vector3 worldNorm = transform.TransformDirection(localNorm).normalized;
+				if (worldNorm.sqrMagnitude < 1e-6f) worldNorm = Vector3.up;
+
+				GameObject mark = Instantiate(Config.Instance.markPrefab, worldPos, Quaternion.LookRotation(worldNorm));
+				mark.transform.SetParent(transform, true);
+				mark.transform.localScale = Config.Instance.markPrefab.transform.localScale * RoleScaleMultiplier;
+				_markObjects.Add(mark);
+				LastPlacedMarkObj = mark;
+			}
+		}
+
+		bClosed = closeLoop && _markLocations.Count >= 3;
+		if (_tubeRenderer != null && Config.Instance != null)
+		{
+			_tubeRenderer.SetTubeMaterial(bClosed ? Config.Instance.loopSplineMaterial : Config.Instance.splineMaterial);
+			_tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
+		}
+	}
+
 	private Vector3 ProjectOntoSurface(Vector3 localPoint, Vector3 localNormal)
 	{
 		Vector3 worldPoint = transform.TransformPoint(localPoint);

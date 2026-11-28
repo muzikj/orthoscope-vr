@@ -62,6 +62,10 @@ public class UIEvents
 	public static event Action<int> OnInjectDebugDataRequested;
 	public static void RequestInjectDebugData(int setIndex = 0) => OnInjectDebugDataRequested?.Invoke(setIndex);
 
+	// injecting tooth segmentation debug data
+	public static event Action<int> OnInjectSegmentationDebugDataRequested;
+	public static void RequestInjectSegmentationDebugData(int setIndex = 0) => OnInjectSegmentationDebugDataRequested?.Invoke(setIndex);
+
 	// tooth segmentation events
 	public static event Action<bool> OnToggleSegmentationModeRequested;
 	public static void RequestToggleSegmentationMode(bool active) => OnToggleSegmentationModeRequested?.Invoke(active);

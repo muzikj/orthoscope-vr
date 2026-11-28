@@ -158,6 +158,7 @@ public class UIManager : MonoBehaviour
 	public void ClickAlignBases() => UIEvents.RequestAlignBases();
 
 	public void ClickInjectDebugData(int setIndex) => UIEvents.RequestInjectDebugData(setIndex);
+	public void ClickInjectSegmentationDebugData(int setIndex) => UIEvents.RequestInjectSegmentationDebugData(setIndex);
 
 	public void ClickStartToothSegmentation() => UIEvents.RequestToggleSegmentationMode(true);
 	public void ClickStopToothSegmentation() => UIEvents.RequestToggleSegmentationMode(false);
