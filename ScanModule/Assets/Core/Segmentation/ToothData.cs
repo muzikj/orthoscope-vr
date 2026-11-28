@@ -43,9 +43,9 @@ public class ToothData
 
 	// --- STAGE 2: TOOTH LONG AXIS (Scan Local Space) ---
 	public Vector3? crownSurfacePointLocal;    // Anchor point raycasted onto crown center
-	public Vector3? axisDirectionLocal;        // Current unit axis direction (Crown up)
+	public Vector3? axisDirectionLocal;        // Current unit axis direction (Crown -> Red Arrow)
 	public Vector3? defaultAxisDirectionLocal; // Initial auto-computed axis direction for Undo/Reset
-	public GameObject axisVisualsRoot;         // Holds crown anchor dot, axis rod, handle, and arrowhead
+	public GameObject axisVisualsRoot;         // Holds crown anchor dot, axis rod, red handle, and arrowhead
 	public GameObject crownAnchorDotObj;
 	public GameObject axisRodObj;
 	public GameObject axisArrowHeadObj;
@@ -108,7 +108,22 @@ public class ToothData
 	{
 		if (segmentedToothObject != null)
 		{
+			Mesh ownedMesh = null;
+			if (segmentedToothObject.TryGetComponent<MeshFilter>(out var mf))
+			{
+				ownedMesh = mf.sharedMesh;
+				mf.sharedMesh = null;
+			}
+			if (segmentedToothObject.TryGetComponent<MeshCollider>(out var mc))
+			{
+				mc.sharedMesh = null;
+			}
+
 			UnityEngine.Object.Destroy(segmentedToothObject);
+			if (ownedMesh != null)
+			{
+				UnityEngine.Object.Destroy(ownedMesh);
+			}
 			segmentedToothObject = null;
 		}
 	}
