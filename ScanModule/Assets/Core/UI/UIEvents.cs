@@ -61,4 +61,47 @@ public class UIEvents
 	// injecting debug data
 	public static event Action<int> OnInjectDebugDataRequested;
 	public static void RequestInjectDebugData(int setIndex = 0) => OnInjectDebugDataRequested?.Invoke(setIndex);
+
+	// tooth segmentation events
+	public static event Action<bool> OnToggleSegmentationModeRequested;
+	public static void RequestToggleSegmentationMode(bool active) => OnToggleSegmentationModeRequested?.Invoke(active);
+
+	public static event Action<int> OnSelectToothRequested;
+	public static void RequestSelectTooth(int fdiNumber) => OnSelectToothRequested?.Invoke(fdiNumber);
+
+	public static event Action<int, bool> OnMarkToothMissingRequested;
+	public static void RequestMarkToothMissing(int fdiNumber, bool isMissing) => OnMarkToothMissingRequested?.Invoke(fdiNumber, isMissing);
+
+	public static event Action OnToggleCurrentToothMissingRequested;
+	public static void RequestToggleCurrentToothMissing() => OnToggleCurrentToothMissingRequested?.Invoke();
+
+	public static event Action OnClearCurrentToothRequested;
+	public static void RequestClearCurrentTooth() => OnClearCurrentToothRequested?.Invoke();
+
+	// Advances & locks the current segmentation stage (MarkPairs -> EditAxes -> DefineBounds -> ExtractedMeshes)
+	public static event Action OnExecuteSegmentationRequested;
+	public static void RequestExecuteSegmentation() => OnExecuteSegmentationRequested?.Invoke();
+
+	// Unlocks & steps back to the previous segmentation stage (or jumps to a specific stage) and refreshes downstream data
+	public static event Action OnUnlockPreviousSegmentationStageRequested;
+	public static void RequestUnlockPreviousSegmentationStage() => OnUnlockPreviousSegmentationStageRequested?.Invoke();
+
+	public static event Action<SegmentationStage> OnSetSegmentationStageRequested;
+	public static void RequestSetSegmentationStage(SegmentationStage stage) => OnSetSegmentationStageRequested?.Invoke(stage);
+
+	// Jaw assignment (Upper / Lower / Unassigned), Upper+Lower pairing, and UI repainting
+	public static event Action<ScanController.JawType> OnSetSelectedScansJawTypeRequested;
+	public static void RequestSetSelectedScansJawType(ScanController.JawType jawType) => OnSetSelectedScansJawTypeRequested?.Invoke(jawType);
+
+	public static event Action OnPairSelectedScansRequested;
+	public static void RequestPairSelectedScans() => OnPairSelectedScansRequested?.Invoke();
+
+	public static event Action OnUnpairSelectedScansRequested;
+	public static void RequestUnpairSelectedScans() => OnUnpairSelectedScansRequested?.Invoke();
+
+	public static event Action OnRepaintSegmentationUIRequested;
+	public static void RequestRepaintSegmentationUI() => OnRepaintSegmentationUIRequested?.Invoke();
+
+	public static event Action<int, ToothStatus> OnToothStatusUpdated;
+	public static void NotifyToothStatusUpdated(int fdiNumber, ToothStatus status) => OnToothStatusUpdated?.Invoke(fdiNumber, status);
 }

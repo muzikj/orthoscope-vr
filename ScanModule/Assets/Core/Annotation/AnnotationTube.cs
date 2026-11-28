@@ -89,7 +89,10 @@ public class AnnotationTube : MonoBehaviour
         Vector3[] vertices = new Vector3[verticesCount];
         int[] triangles = new int[trianglesCount];
 
-        float actualRadius = Config.Instance.splineRadius / Config.Instance.scanScale;
+        float radiusMult = (TryGetComponent<AnnotationManager>(out var mgr) && mgr.role == AnnotationManager.SplineRole.ToothMargin)
+                    ? Config.Instance.toothSplineRadiusMult
+                    : 1.0f;
+        float actualRadius = (Config.Instance.splineRadius * radiusMult) / Config.Instance.scanScale;
 
         // generate 3D rings
         for (int i = 0; i < ringCount; i++)

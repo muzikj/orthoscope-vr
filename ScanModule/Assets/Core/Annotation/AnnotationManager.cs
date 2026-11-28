@@ -1,212 +1,289 @@
 using UnityEngine;
-
 using System.Collections.Generic;
 
 [RequireComponent(typeof(AnnotationTube))]
 public class AnnotationManager : MonoBehaviour
 {
-    public bool bClosed = false;
+	public bool bClosed = false;
+	public int PointCount => _markLocations.Count;
+	public GameObject LastPlacedMarkObj { get; private set; }
 
-    private AnnotationTube _tubeRenderer;
+	private AnnotationTube _tubeRenderer;
+	private List<Vector3> _markLocations = new();
+	private List<Vector3> _markNormals = new();
+	private List<GameObject> _markObjects = new();
 
-    private List<Vector3> _markLocations = new();
-    private List<Vector3> _markNormals = new();
-    private List<GameObject> _markObjects = new();
+	public enum SplineRole
+	{
+		GumSkirt,
+		ToothMargin
+	}
 
-    private void Awake()
-    {
-        _tubeRenderer = GetComponent<AnnotationTube>();
-    }
+	public SplineRole role = SplineRole.GumSkirt;
 
-    private void OnEnable()
-    {
-        UIEvents.OnScaleRequested += HandleScaleRequested;
-    }
+	private float RoleScaleMultiplier => (role == SplineRole.ToothMargin && Config.Instance != null)
+		? Config.Instance.toothSplineRadiusMult
+		: 1f;
 
-    private void OnDisable()
-    {
-        UIEvents.OnScaleRequested -= HandleScaleRequested;
-    }
+	private void Awake()
+	{
+		_tubeRenderer = GetComponent<AnnotationTube>();
+	}
 
-    public bool WillSnapToStart(Vector3 position, out Vector3 snapPosition, out Vector3 snapNormal)
-    {
-        snapPosition = position;
-        snapNormal = Vector3.up;
+	private void OnEnable()
+	{
+		UIEvents.OnScaleRequested += HandleScaleRequested;
+	}
 
-        if (_markLocations.Count < 3) return false;
+	private void OnDisable()
+	{
+		UIEvents.OnScaleRequested -= HandleScaleRequested;
+	}
 
-        Vector3 firstPointWorld = transform.TransformPoint(_markLocations[0]); // has to be world-space, so it's not scaled
-        
-        float distanceToStart = Vector3.Distance(position, firstPointWorld);
+	public bool WillSnapToStart(Vector3 position, out Vector3 snapPosition, out Vector3 snapNormal)
+	{
+		snapPosition = position;
+		snapNormal = Vector3.up;
+		if (_markLocations.Count < 3) return false;
 
-        float currentMarkWorldSize = Config.Instance.markPrefab != null ? Config.Instance.markPrefab.transform.localScale.x * transform.lossyScale.x : 1f;
-        float scaledSnapDistance = Config.Instance.closeLoopSnappingThresholdMult * currentMarkWorldSize;
+		Vector3 firstPointWorld = transform.TransformPoint(_markLocations[0]); // has to be world-space, so it's not scaled
 
-        if (distanceToStart <= scaledSnapDistance)
-        {
-            snapPosition = firstPointWorld;
-            snapNormal = transform.TransformDirection(_markNormals[0]);
+		float distanceToStart = Vector3.Distance(position, firstPointWorld);
+		float currentMarkWorldSize = Config.Instance.markPrefab != null
+			? Config.Instance.markPrefab.transform.localScale.x * RoleScaleMultiplier * transform.lossyScale.x
+			: 1f;
+		float scaledSnapDistance = Config.Instance.closeLoopSnappingThresholdMult * currentMarkWorldSize;
 
-            return true;
-        }
+		if (distanceToStart <= scaledSnapDistance)
+		{
+			snapPosition = firstPointWorld;
+			snapNormal = transform.TransformDirection(_markNormals[0]);
+			return true;
+		}
+		return false;
+	}
 
-        return false;
-    }
+	public void AddSplinePoint(Vector3 position, Vector3 normal, bool spawnVisualMark = true)
+	{
+		if (bClosed) return;
 
-    public void AddSplinePoint(Vector3 position, Vector3 normal)
-    {
-        if (bClosed) return;
+		Vector3 localPosition = transform.InverseTransformPoint(position);
+		Vector3 localNormal = transform.InverseTransformDirection(normal);
 
-        Vector3 localPosition = transform.InverseTransformPoint(position);
-        Vector3 localNormal = transform.InverseTransformDirection(normal);
+		LastPlacedMarkObj = null;
 
-        // closing a loop point
-        if (WillSnapToStart(position, out _, out _))
-        {
-            bClosed = true;
+		// closing a loop point
+		if (WillSnapToStart(position, out _, out _))
+		{
+			ForceCloseLoop();
+			return; // we don't want a new mark here
+		}
 
-            _tubeRenderer.SetTubeMaterial(Config.Instance.loopSplineMaterial);
-            _tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
+		// regular point addition
+		if (spawnVisualMark && Config.Instance.markPrefab != null)
+		{
+			GameObject mark = Instantiate(Config.Instance.markPrefab, position, Quaternion.LookRotation(normal));
+			mark.transform.SetParent(transform, true);
+			mark.transform.localScale = Config.Instance.markPrefab.transform.localScale * RoleScaleMultiplier;
+			_markObjects.Add(mark);
+			LastPlacedMarkObj = mark;
+		}
 
-            return; // we don't want a new mark here
-        }
+		_markLocations.Add(localPosition);
+		_markNormals.Add(localNormal);
 
-        // regular point addition
-        if (Config.Instance.markPrefab != null)
-        {
-            GameObject mark = Instantiate(Config.Instance.markPrefab, position, Quaternion.LookRotation(normal));
-            mark.transform.SetParent(transform, true);
-            mark.transform.localScale = Config.Instance.markPrefab.transform.localScale;
-            _markObjects.Add(mark);
-        }
+		_tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
+	}
 
-        _markLocations.Add(localPosition);
-        _markNormals.Add(localNormal);
+	public bool TryRaycastPoint(Vector3 rayOrigin, Vector3 rayDir, float maxDist, out int bestIndex, out float bestDist, out float bestPerpSq, out GameObject bestMarkObj)
+	{
+		bestIndex = -1;
+		bestDist = float.MaxValue;
+		bestPerpSq = float.MaxValue;
+		bestMarkObj = null;
 
-        _tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
-    }
+		if (!gameObject.activeInHierarchy || _markLocations.Count == 0)
+			return false;
 
-    public void RemoveLastSplinePoint()
-    {
-        if (bClosed)
-        {
-            bClosed = false;
+		Vector3 dir = rayDir.normalized;
+		float hoverMult = Config.Instance != null ? Config.Instance.pointHoverThresholdMult : 0.85f;
 
-            _tubeRenderer.SetTubeMaterial(Config.Instance.splineMaterial);
-            _tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
+		for (int i = 0; i < _markLocations.Count; i++)
+		{
+			GameObject mark = (i < _markObjects.Count) ? _markObjects[i] : null;
+			if (mark == null || !mark.activeInHierarchy) continue;
 
-            return;
-        }
+			Vector3 center = mark.transform.position;
+			float hitRadius = Mathf.Max(mark.transform.lossyScale.x * hoverMult, 0.0002f);
 
-        if (_markLocations.Count > 0)
-        {
-            _markLocations.RemoveAt(_markLocations.Count - 1);
-            _markNormals.RemoveAt(_markNormals.Count - 1);
+			Vector3 oc = center - rayOrigin;
+			float proj = Vector3.Dot(oc, dir);
+			if (proj < 0f || proj > maxDist) continue;
 
-            if (_markObjects.Count > 0)
-            {
-                Destroy(_markObjects[^1]);
-                _markObjects.RemoveAt(_markObjects.Count - 1);
-            }
+			float perpSq = oc.sqrMagnitude - (proj * proj);
+			if (perpSq <= hitRadius * hitRadius)
+			{
+				// Prefer the point closest to the center of the ray when depths are similar
+				bool isBetter = bestIndex == -1
+					|| (Mathf.Abs(proj - bestDist) < 0.025f ? perpSq < bestPerpSq : proj < bestDist);
+				if (isBetter)
+				{
+					bestIndex = i;
+					bestDist = proj;
+					bestPerpSq = perpSq;
+					bestMarkObj = mark;
+				}
+			}
+		}
 
-            _tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
-        }
-    }
+		return bestIndex != -1;
+	}
 
-    public void ClearSplineMarks()
-    {
-        bClosed = false;
+	public bool TryGetPointWorldPose(int index, out Vector3 worldPosition, out Vector3 worldNormal)
+	{
+		if (index < 0 || index >= _markLocations.Count)
+		{
+			worldPosition = Vector3.zero;
+			worldNormal = Vector3.up;
+			return false;
+		}
 
-        _tubeRenderer.SetTubeMaterial(Config.Instance.splineMaterial);
+		worldPosition = transform.TransformPoint(_markLocations[index]);
+		worldNormal = transform.TransformDirection(_markNormals[index]).normalized;
+		return true;
+	}
 
-        _markLocations.Clear();
-        _markNormals.Clear();
+	public void MoveSplinePoint(int index, Vector3 worldPosition, Vector3 worldNormal)
+	{
+		if (index < 0 || index >= _markLocations.Count) return;
 
-        foreach (GameObject mark in _markObjects) Destroy(mark);
-        _markObjects.Clear();
+		_markLocations[index] = transform.InverseTransformPoint(worldPosition);
+		_markNormals[index] = transform.InverseTransformDirection(worldNormal).normalized;
 
-        _tubeRenderer.RenderTube(_markLocations, bClosed);
-    }
+		if (index < _markObjects.Count && _markObjects[index] != null)
+		{
+			_markObjects[index].transform.SetPositionAndRotation(worldPosition, Quaternion.LookRotation(worldNormal));
+		}
 
-    private List<Vector3> GenerateProjectedSpline()
-    {
-        List<Vector3> splinePoints = new();
-        if (_markLocations.Count < 2) return _markLocations;
+		_tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
+	}
 
-        List<Vector3> pts = new(_markLocations);
-        List<Vector3> nrms = new(_markNormals);
+	public void ForceCloseLoop()
+	{
+		if (_markLocations.Count < 3) return;
+		bClosed = true;
+		_tubeRenderer.SetTubeMaterial(Config.Instance.loopSplineMaterial);
+		_tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
+	}
 
-        // pad the lists for Catmull-Rom math to work on the first/last points
-        if (bClosed)
-        {
-            pts.Insert(0, _markLocations[^1]);
-            pts.Add(_markLocations[0]);
-            pts.Add(_markLocations[1]);
+	public void RemoveLastSplinePoint()
+	{
+		if (bClosed)
+		{
+			bClosed = false;
+			_tubeRenderer.SetTubeMaterial(Config.Instance.splineMaterial);
+			_tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
+			return;
+		}
+		if (_markLocations.Count > 0)
+		{
+			_markLocations.RemoveAt(_markLocations.Count - 1);
+			_markNormals.RemoveAt(_markNormals.Count - 1);
+			if (_markObjects.Count > 0)
+			{
+				Destroy(_markObjects[^1]);
+				_markObjects.RemoveAt(_markObjects.Count - 1);
+			}
+			_tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
+		}
+	}
 
-            nrms.Insert(0, _markNormals[^1]);
-            nrms.Add(_markNormals[0]);
-            nrms.Add(_markNormals[1]);
-        }
-        else
-        {
-            pts.Insert(0, _markLocations[0]);
-            pts.Add(_markLocations[^1]);
+	public void ClearSplineMarks()
+	{
+		bClosed = false;
+		LastPlacedMarkObj = null;
+		_tubeRenderer.SetTubeMaterial(Config.Instance.splineMaterial);
+		_markLocations.Clear();
+		_markNormals.Clear();
+		foreach (GameObject mark in _markObjects) Destroy(mark);
+		_markObjects.Clear();
+		_tubeRenderer.RenderTube(_markLocations, bClosed);
+	}
 
-            nrms.Insert(0, _markNormals[0]);
-            nrms.Add(_markNormals[^1]);
-        }
+	private List<Vector3> GenerateProjectedSpline()
+	{
+		List<Vector3> splinePoints = new();
+		if (_markLocations.Count < 2) return _markLocations;
 
-        for (int i = 1; i < pts.Count - 2; i++)
-        {
-            for (int j = 0; j <= Config.Instance.splineCurveResolution; j++)
-            {
-                if (j == 0 && i > 1) continue; // prevent overlapping points at joints
+		List<Vector3> pts = new(_markLocations);
+		List<Vector3> nrms = new(_markNormals);
 
-                float t = j / (float)Config.Instance.splineCurveResolution;
-                Vector3 rawPoint = GetCatmullRom(t, pts[i - 1], pts[i], pts[i + 1], pts[i + 2]);
-                Vector3 rawNormal = Vector3.Lerp(nrms[i], nrms[i + 1], t).normalized;
+		// pad the lists for Catmull-Rom math to work on the first/last points
+		if (bClosed)
+		{
+			pts.Insert(0, _markLocations[^1]);
+			pts.Add(_markLocations[0]);
+			pts.Add(_markLocations[1]);
+			nrms.Insert(0, _markNormals[^1]);
+			nrms.Add(_markNormals[0]);
+			nrms.Add(_markNormals[1]);
+		}
+		else
+		{
+			pts.Insert(0, _markLocations[0]);
+			pts.Add(_markLocations[^1]);
+			nrms.Insert(0, _markNormals[0]);
+			nrms.Add(_markNormals[^1]);
+		}
 
-                // shrink-wrap to stick to the dental scan surface
-                Vector3 projectedPoint = ProjectOntoSurface(rawPoint, rawNormal);
-                splinePoints.Add(projectedPoint);
-            }
-        }
+		for (int i = 1; i < pts.Count - 2; i++)
+		{
+			for (int j = 0; j <= Config.Instance.splineCurveResolution; j++)
+			{
+				if (j == 0 && i > 1) continue; // prevent overlapping points at joints
+				float t = j / (float)Config.Instance.splineCurveResolution;
+				Vector3 rawPoint = GetCatmullRom(t, pts[i - 1], pts[i], pts[i + 1], pts[i + 2]);
+				Vector3 rawNormal = Vector3.Lerp(nrms[i], nrms[i + 1], t).normalized;
 
-        return splinePoints;
-    }
+				// shrink-wrap to stick to the dental scan surface
+				Vector3 projectedPoint = ProjectOntoSurface(rawPoint, rawNormal);
+				splinePoints.Add(projectedPoint);
+			}
+		}
+		return splinePoints;
+	}
 
-    public List<Vector3> GetSplinePoints() => GenerateProjectedSpline();
+	public List<Vector3> GetSplinePoints() => GenerateProjectedSpline();
 
-    private Vector3 ProjectOntoSurface(Vector3 localPoint, Vector3 localNormal)
-    {
-        Vector3 worldPoint = transform.TransformPoint(localPoint);
-        Vector3 worldNormal = transform.TransformDirection(localNormal);
+	private Vector3 ProjectOntoSurface(Vector3 localPoint, Vector3 localNormal)
+	{
+		Vector3 worldPoint = transform.TransformPoint(localPoint);
+		Vector3 worldNormal = transform.TransformDirection(localNormal);
 
-        // start raycast slightly floating in the air, shoot it backwards at the bone; ensuring we aren't inside or too far away from the surface
-        Vector3 rayStart = worldPoint + (worldNormal * Config.Instance.projectionDistance);
+		float projDist = (role == SplineRole.ToothMargin)
+			? Config.Instance.toothProjectionDistance
+			: Config.Instance.projectionDistance;
 
-        if (Physics.Raycast(rayStart, -worldNormal, out RaycastHit hit, Config.Instance.projectionDistance * 2f, Config.Instance.scanRaycastLayer))
-        {
-            // snap to the surface
-            Vector3 surfacePoint = hit.point + (hit.normal * Config.Instance.splineSurfaceOffset);
-            return transform.InverseTransformPoint(surfacePoint);
-        }
+		Vector3 rayStart = worldPoint + (worldNormal * projDist);
+		if (Physics.Raycast(rayStart, -worldNormal, out RaycastHit hit, projDist * 2f, Config.Instance.scanRaycastLayer))
+		{
+			Vector3 surfacePoint = hit.point + (hit.normal * Config.Instance.splineSurfaceOffset);
+			return transform.InverseTransformPoint(surfacePoint);
+		}
+		return localPoint;
+	}
 
-        return localPoint;
-    }
+	private Vector3 GetCatmullRom(float t, Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3)
+	{
+		Vector3 a = 2f * p1;
+		Vector3 b = p2 - p0;
+		Vector3 c = 2f * p0 - 5f * p1 + 4f * p2 - p3;
+		Vector3 d = -p0 + 3f * p1 - 3f * p2 + p3;
+		return 0.5f * (a + (b * t) + (t * t * c) + (t * t * t * d));
+	}
 
-    private Vector3 GetCatmullRom(float t, Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3)
-    {
-        Vector3 a = 2f * p1;
-        Vector3 b = p2 - p0;
-        Vector3 c = 2f * p0 - 5f * p1 + 4f * p2 - p3;
-        Vector3 d = -p0 + 3f * p1 - 3f * p2 + p3;
-
-        return 0.5f * (a + (b * t) + (t * t * c) + (t * t * t * d));
-    }
-
-    private void HandleScaleRequested(float scaleFactor)
-    {
-        _tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
-    }
+	private void HandleScaleRequested(float scaleFactor)
+	{
+		_tubeRenderer.RenderTube(GenerateProjectedSpline(), bClosed);
+	}
 }

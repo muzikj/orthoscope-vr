@@ -30,23 +30,23 @@ public class UIManager : MonoBehaviour
 		PopulateScans();
 	}
 
-    private void OnEnable()
-    {
-        UIEvents.OnUIMessageRequested += HandleUIMessageRequested;
-    }
+	private void OnEnable()
+	{
+		UIEvents.OnUIMessageRequested += HandleUIMessageRequested;
+	}
 
-    private void OnDisable()
-    {
-        UIEvents.OnUIMessageRequested -= HandleUIMessageRequested;
-    }
+	private void OnDisable()
+	{
+		UIEvents.OnUIMessageRequested -= HandleUIMessageRequested;
+	}
 
-    private void OnDestroy()
-    {
-        // we have to disable the non-persistent event listener if destroyed
-        if (formatDropdown != null) formatDropdown.onValueChanged.RemoveListener(OnFormatChanged);
-    }
+	private void OnDestroy()
+	{
+		// we have to disable the non-persistent event listener if destroyed
+		if (formatDropdown != null) formatDropdown.onValueChanged.RemoveListener(OnFormatChanged);
+	}
 
-    private void PopulateFormatOptions()
+	private void PopulateFormatOptions()
 	{
 		if (formatDropdown == null) return;
 
@@ -89,36 +89,41 @@ public class UIManager : MonoBehaviour
 		if (bNotify)
 		{
 			UIEvents.RequestUIMessage("Scan list refreshed!");
-        }
+		}
 	}
 
-    private void DisableText() => ChangeTextVisibility(false);
-    private void EnableText() => ChangeTextVisibility(true);
+	private void DisableText() => ChangeTextVisibility(false);
+	private void EnableText() => ChangeTextVisibility(true);
 
-    private void ChangeTextVisibility(bool visible)
-    {
-        if (text != null)
-        {
-            text.gameObject.SetActive(visible);
-        }
-    }
+	private void ChangeTextVisibility(bool visible)
+	{
+		if (text != null)
+		{
+			text.gameObject.SetActive(visible);
+		}
+	}
 
-    private void ChangeText(string newText)
-    {
-        if (text != null)
-        {
-            text.text = newText;
-        }
-    }
+	private void ChangeText(string newText)
+	{
+		if (text != null)
+		{
+			text.text = newText;
+		}
+	}
 
-    private void HandleUIMessageRequested(string message)
-    {
-        ChangeText(message);
-        EnableText();
+	private void HandleUIMessageRequested(string message)
+	{
+		ChangeText(message);
+		EnableText();
 
-        CancelInvoke(nameof(DisableText));
-        Invoke(nameof(DisableText), 3.5f);
-    }
+		float displayDuration = (!string.IsNullOrEmpty(message) &&
+			(message.Contains("Warning") || message.Contains("Skipped") || message.Contains("Blocked") || message.Contains("Illegal")))
+			? 6.5f
+			: 3.5f;
+
+		CancelInvoke(nameof(DisableText));
+		Invoke(nameof(DisableText), displayDuration);
+	}
 
 	private string GetSelectedScanPath()
 	{
@@ -132,10 +137,10 @@ public class UIManager : MonoBehaviour
 		return _availableScans[index].filePath;
 	}
 
-    public void ClickRefreshDropdown() => PopulateScans(true);
-    public void ClickImportSelectedScan() => UIEvents.RequestImportScan(GetSelectedScanPath());
+	public void ClickRefreshDropdown() => PopulateScans(true);
+	public void ClickImportSelectedScan() => UIEvents.RequestImportScan(GetSelectedScanPath());
 
-    public void ClickDeleteScan() => UIEvents.RequestDeleteScan();
+	public void ClickDeleteScan() => UIEvents.RequestDeleteScan();
 	public void ClickResetScan() => UIEvents.RequestResetScan();
 
 	public void ClickChangeScale(float scaleFactor) => UIEvents.RequestScaleScan(scaleFactor);
@@ -153,4 +158,29 @@ public class UIManager : MonoBehaviour
 	public void ClickAlignBases() => UIEvents.RequestAlignBases();
 
 	public void ClickInjectDebugData(int setIndex) => UIEvents.RequestInjectDebugData(setIndex);
+
+	public void ClickStartToothSegmentation() => UIEvents.RequestToggleSegmentationMode(true);
+	public void ClickStopToothSegmentation() => UIEvents.RequestToggleSegmentationMode(false);
+	public void ClickSelectTooth(int fdiNumber) => UIEvents.RequestSelectTooth(fdiNumber);
+	public void ClickClearCurrentTooth() => UIEvents.RequestClearCurrentTooth();
+
+	// Advances to the next stage (Pairs -> Axes -> Bounds -> Extract Meshes)
+	public void ClickExecuteSegmentation() => UIEvents.RequestExecuteSegmentation();
+	public void ClickAdvanceSegmentationStage() => UIEvents.RequestExecuteSegmentation();
+
+	// Unlocks the previous stage so you can edit Pairs, Axes, or Bounds and recalculate
+	public void ClickUnlockPreviousSegmentationStage() => UIEvents.RequestUnlockPreviousSegmentationStage();
+	public void ClickSetSegmentationStage(int stageIndex) => UIEvents.RequestSetSegmentationStage((SegmentationStage)stageIndex);
+
+	public void ClickToggleCurrentToothMissing() => UIEvents.RequestToggleCurrentToothMissing();
+
+	// Jaw type assignment (Upper / Lower / Unassigned), Upper+Lower pairing, and UI repainting
+	public void ClickSetSelectedScansUpper() => UIEvents.RequestSetSelectedScansJawType(ScanController.JawType.Upper);
+	public void ClickSetSelectedScansLower() => UIEvents.RequestSetSelectedScansJawType(ScanController.JawType.Lower);
+	public void ClickSetSelectedScansUnassigned() => UIEvents.RequestSetSelectedScansJawType(ScanController.JawType.Unassigned);
+	public void ClickSetSelectedScansJawType(int jawTypeIndex) => UIEvents.RequestSetSelectedScansJawType((ScanController.JawType)jawTypeIndex);
+
+	public void ClickPairSelectedScans() => UIEvents.RequestPairSelectedScans();
+	public void ClickUnpairSelectedScans() => UIEvents.RequestUnpairSelectedScans();
+	public void ClickRepaintSegmentationUI() => UIEvents.RequestRepaintSegmentationUI();
 }

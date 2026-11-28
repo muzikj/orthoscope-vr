@@ -15,6 +15,7 @@ public class BaseBuilder : MonoBehaviour
 	public Transform finalAssemblyLocation;
 
 	public static BaseBuilder Instance { get; private set; }
+	public GameObject LastPlacedMarkObj { get; private set; }
 
 	public enum BuilderState { MarkOcclusal, MarkSagittal, MarkUpperGums, MeshingUpper, MarkLowerGums, MeshingLower, Finished }
 	public BuilderState currentState = BuilderState.MarkOcclusal;
@@ -50,14 +51,6 @@ public class BaseBuilder : MonoBehaviour
 		public float widePadding;
 		public float outwardFlare;
 		public float minDistance;
-	}
-
-	private struct Edge : IEquatable<Edge>
-	{
-		public int v1, v2;
-		public Edge(int a, int b) { v1 = Mathf.Min(a, b); v2 = Mathf.Max(a, b); }
-		public readonly bool Equals(Edge other) => v1 == other.v1 && v2 == other.v2;
-		public override readonly int GetHashCode() => (v1 * 397) ^ v2;
 	}
 
 	private void Awake()
@@ -121,12 +114,12 @@ public class BaseBuilder : MonoBehaviour
 
 			currentState = BuilderState.MarkSagittal;
 
-            if (_occlusalPlanePreview != null)
-            {
-                _occlusalPlanePreview.SetActive(false);
-            }
+			if (_occlusalPlanePreview != null)
+			{
+				_occlusalPlanePreview.SetActive(false);
+			}
 
-            UIEvents.RequestUIMessage("State Advanced\nNow marking Sagittal Plane (2 points on upper palate).");
+			UIEvents.RequestUIMessage("State Advanced\nNow marking Sagittal Plane (2 points on upper palate).");
 		}
 		else if (currentState == BuilderState.MarkSagittal)
 		{
@@ -152,7 +145,7 @@ public class BaseBuilder : MonoBehaviour
 			AnnotationManager[] activeSplines = FindObjectsByType<AnnotationManager>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
 			foreach (var spline in activeSplines)
 			{
-				if (spline.bClosed)
+				if (spline.role == AnnotationManager.SplineRole.GumSkirt && spline.bClosed)
 				{
 					upperSpline = spline;
 					break;
@@ -187,7 +180,7 @@ public class BaseBuilder : MonoBehaviour
 			AnnotationManager[] activeSplines = FindObjectsByType<AnnotationManager>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
 			foreach (var spline in activeSplines)
 			{
-				if (spline.bClosed)
+				if (spline.role == AnnotationManager.SplineRole.GumSkirt && spline.bClosed)
 				{
 					lowerSpline = spline;
 					break;
@@ -301,7 +294,7 @@ public class BaseBuilder : MonoBehaviour
 
 	private (Vector3[], int[]) ProcessZipper(Vector3[] scanVerts, int[] scanTris, List<Vector3> localSkirtPoints)
 	{
-		List<int> boundaryIndices = GetLongestBoundaryLoop(scanTris);
+		List<int> boundaryIndices = MeshTopologyUtil.GetLongestBoundaryLoop(scanTris);
 		if (boundaryIndices.Count == 0) return (new Vector3[0], new int[0]);
 
 		List<Vector3> scanRimPts = new();
@@ -324,8 +317,8 @@ public class BaseBuilder : MonoBehaviour
 			}
 		}
 
-        // step ahead by 5% of the total loops to escape microscopic mesh noise
-        int scanStride = Mathf.Max(1, scanRimPts.Count / 20);
+		// step ahead by 5% of the total loops to escape microscopic mesh noise
+		int scanStride = Mathf.Max(1, scanRimPts.Count / 20);
 		int skirtStride = Mathf.Max(1, localSkirtPoints.Count / 20);
 
 		int testNextScan = (bestScanIdx + scanStride) % scanRimPts.Count;
@@ -335,8 +328,8 @@ public class BaseBuilder : MonoBehaviour
 		float distFwd = (scanRimPts[testNextScan] - localSkirtPoints[testNextSkirtFwd]).sqrMagnitude;
 		float distRev = (scanRimPts[testNextScan] - localSkirtPoints[testNextSkirtRev]).sqrMagnitude;
 
-        // if stepping backwards is a shorter distance, arrays are crossing, so will reverse them so they are running in parallel
-        if (distRev < distFwd)
+		// if stepping backwards is a shorter distance, arrays are crossing, so will reverse them so they are running in parallel
+		if (distRev < distFwd)
 		{
 			localSkirtPoints.Reverse();
 			bestSkirtIdx = (localSkirtPoints.Count - 1) - bestSkirtIdx; // reversing completely flips the optimal starting point
@@ -398,7 +391,6 @@ public class BaseBuilder : MonoBehaviour
 				v2 = nextSkirt + skirtOffset;
 				v3 = currSkirt + skirtOffset;
 				skirtWalk++;
-
 			}
 
 			// the winding order will always be correct
@@ -408,112 +400,6 @@ public class BaseBuilder : MonoBehaviour
 		}
 
 		return zipperTris;
-	}
-
-	private List<int> GetLongestBoundaryLoop(int[] triangles)
-	{
-		Dictionary<Edge, int> edgeCounts = new();
-		Dictionary<Edge, (int from, int to)> directedEdgeMap = new();
-
-		// count edges, preserving the original winding directions
-		for (int i = 0; i < triangles.Length; i += 3)
-		{
-			for (int j = 0; j < 3; j++)
-			{
-				int vA = triangles[i + j];
-				int vB = triangles[i + ((j + 1) % 3)];
-				Edge e = new(vA, vB);
-
-				if (!edgeCounts.ContainsKey(e))
-				{
-					edgeCounts[e] = 1;
-					directedEdgeMap[e] = (vA, vB);
-				}
-				else
-				{
-					edgeCounts[e]++;
-				}
-			}
-		}
-
-		// isolate the boundary (if an edge is not shared by any other triangles, it is exposed)
-		Dictionary<int, List<int>> boundaryLinks = new();
-		foreach (var kvp in edgeCounts)
-		{
-			if (kvp.Value == 1)
-			{
-				var (from, to) = directedEdgeMap[kvp.Key];
-
-				if (!boundaryLinks.ContainsKey(from))
-				{
-					boundaryLinks[from] = new List<int>();
-				}
-
-				boundaryLinks[from].Add(to);
-			}
-		}
-
-		// chain edges into continuous loops
-		List<List<int>> loops = new();
-		HashSet<int> visitedEdges = new();
-
-		foreach (int startNode in boundaryLinks.Keys)
-		{
-			// try starting a new loop from each available outgoing edge
-			foreach (int initialNextNode in boundaryLinks[startNode])
-			{
-				// unique hash for the directed edge to ensure we don't walk the same path twice
-				int initialEdgeHash = (startNode * 397) ^ initialNextNode;
-				if (visitedEdges.Contains(initialEdgeHash)) continue;
-
-				List<int> currentLoop = new();
-				int curr = startNode;
-				int next = initialNextNode;
-
-				while (true)
-				{
-					int edgeHash = (curr * 397) ^ next;
-					if (visitedEdges.Contains(edgeHash)) break; // we have closed the loop
-
-					visitedEdges.Add(edgeHash);
-					currentLoop.Add(curr);
-
-					curr = next;
-
-					// find the next unvisited outgoing edge from the current node
-					bool foundNext = false;
-					if (boundaryLinks.TryGetValue(curr, out List<int> nextNodes))
-					{
-						foreach (int potentialNext in nextNodes)
-						{
-							int nextEdgeHash = (curr * 397) ^ potentialNext;
-							if (!visitedEdges.Contains(nextEdgeHash))
-							{
-								next = potentialNext;
-								foundNext = true;
-								break; // take the first untraversed path
-							}
-						}
-					}
-
-					if (!foundNext) break; // dead end
-				}
-
-				if (currentLoop.Count > 0)
-				{
-					loops.Add(currentLoop);
-				}
-			}
-		}
-
-		// we are only interested in the longest loop, which should be the jaw cut loop, thus ignoring any micro-holes in teeth topology
-		List<int> longestLoop = new();
-		foreach (var loop in loops)
-		{
-			if (loop.Count > longestLoop.Count) longestLoop = loop;
-		}
-
-		return longestLoop;
 	}
 
 	private async Task BaseGenerationPipelineAsync(AnnotationManager spline)
@@ -579,6 +465,7 @@ public class BaseBuilder : MonoBehaviour
 			controller.jawType = _bUpperJaw ? ScanController.JawType.Upper : ScanController.JawType.Lower;
 
 			controller.UpdateOriginalState();
+			controller.InitializeTeethDictionary();
 		}
 
 		spline.ClearSplineMarks();
@@ -796,12 +683,14 @@ public class BaseBuilder : MonoBehaviour
 		if (currentState == BuilderState.MarkOcclusal && _occlusalPoints.Count >= 3) return;
 		if (currentState == BuilderState.MarkSagittal && _sagittalPoints.Count >= 2) return;
 
+		LastPlacedMarkObj = null;
 		GameObject mark = null;
 		if (Config.Instance.markPrefab != null)
 		{
 			mark = Instantiate(Config.Instance.markPrefab, worldPosition, Quaternion.LookRotation(normal));
 			mark.transform.SetParent(scanTransform, true);
 			mark.transform.localScale = Config.Instance.markPrefab.transform.localScale;
+			LastPlacedMarkObj = mark;
 		}
 
 		Vector3 localPosition = scanTransform.InverseTransformPoint(worldPosition);
@@ -821,6 +710,82 @@ public class BaseBuilder : MonoBehaviour
 			UpdateMarkColors(_sagittalMarks, 2);
 			UIEvents.RequestUIMessage($"Sagittal point added. ({_sagittalPoints.Count}/2)");
 		}
+
+		UpdatePlanePreviews(scanTransform);
+	}
+
+	public bool TryRaycastPlanarPoint(Vector3 rayOrigin, Vector3 rayDir, float maxDist, out bool isSagittal, out int bestIndex, out float bestDist, out float bestPerpSq, out GameObject bestMarkObj)
+	{
+		bool foundSagittal = false;
+		int foundIndex = -1;
+		float foundDist = float.MaxValue;
+		float foundPerpSq = float.MaxValue;
+		GameObject foundMarkObj = null;
+
+		if (currentState == BuilderState.MarkOcclusal || currentState == BuilderState.MarkSagittal)
+		{
+			Vector3 dir = rayDir.normalized;
+			float hoverMult = Config.Instance != null ? Config.Instance.pointHoverThresholdMult : 0.85f;
+
+			void ScanList(List<GameObject> marks, bool sagittalFlag)
+			{
+				for (int i = 0; i < marks.Count; i++)
+				{
+					GameObject mark = marks[i];
+					if (mark == null || !mark.activeInHierarchy) continue;
+
+					Vector3 center = mark.transform.position;
+					float hitRadius = Mathf.Max(mark.transform.lossyScale.x * hoverMult, 0.0002f);
+
+					Vector3 oc = center - rayOrigin;
+					float proj = Vector3.Dot(oc, dir);
+					if (proj < 0f || proj > maxDist) continue;
+
+					float perpSq = oc.sqrMagnitude - (proj * proj);
+					if (perpSq <= hitRadius * hitRadius)
+					{
+						bool isBetter = foundIndex == -1
+							|| (Mathf.Abs(proj - foundDist) < 0.025f ? perpSq < foundPerpSq : proj < foundDist);
+						if (isBetter)
+						{
+							foundSagittal = sagittalFlag;
+							foundIndex = i;
+							foundDist = proj;
+							foundPerpSq = perpSq;
+							foundMarkObj = mark;
+						}
+					}
+				}
+			}
+
+			ScanList(_occlusalMarks, false);
+			if (currentState == BuilderState.MarkSagittal)
+			{
+				ScanList(_sagittalMarks, true);
+			}
+		}
+
+		isSagittal = foundSagittal;
+		bestIndex = foundIndex;
+		bestDist = foundDist;
+		bestPerpSq = foundPerpSq;
+		bestMarkObj = foundMarkObj;
+		return foundIndex != -1;
+	}
+
+	public void MovePlanarPoint(bool isSagittal, int index, Vector3 worldPosition, Vector3 worldNormal)
+	{
+		List<Vector3> points = isSagittal ? _sagittalPoints : _occlusalPoints;
+		List<GameObject> marks = isSagittal ? _sagittalMarks : _occlusalMarks;
+
+		if (index < 0 || index >= points.Count || index >= marks.Count) return;
+
+		GameObject mark = marks[index];
+		if (mark == null || mark.transform.parent == null) return;
+
+		Transform scanTransform = mark.transform.parent;
+		mark.transform.SetPositionAndRotation(worldPosition, Quaternion.LookRotation(worldNormal));
+		points[index] = scanTransform.InverseTransformPoint(worldPosition);
 
 		UpdatePlanePreviews(scanTransform);
 	}
@@ -1242,102 +1207,86 @@ public class BaseBuilder : MonoBehaviour
 		return (finalVerts.ToArray(), finalTris.ToArray());
 	}
 
-    private static (Vector2[] vertices, int[] triangles) Triangulate2D(List<Vector2> outerBoundary, List<Vector2> innerBoundary = null)
-    {
-        Polygon polygon = new();
+	private static (Vector2[] vertices, int[] triangles) Triangulate2D(List<Vector2> outerBoundary, List<Vector2> innerBoundary = null)
+	{
+		Polygon polygon = new();
 
-        // outer boundary
-        List<Vertex> boundaryVertices = new(outerBoundary.Count);
+		// outer boundary
+		List<Vertex> boundaryVertices = new(outerBoundary.Count);
 
-        foreach (Vector2 pt in outerBoundary)
-        {
-            boundaryVertices.Add(new Vertex(pt.x, pt.y));
-        }
+		foreach (Vector2 pt in outerBoundary)
+		{
+			boundaryVertices.Add(new Vertex(pt.x, pt.y));
+		}
 
-        polygon.Add(new Contour(boundaryVertices), false);
+		polygon.Add(new Contour(boundaryVertices), false);
 
-        // inner boundary
-        if (innerBoundary != null && innerBoundary.Count > 0)
-        {
-            List<Vertex> innerVertices = new(innerBoundary.Count);
+		// inner boundary
+		if (innerBoundary != null && innerBoundary.Count > 0)
+		{
+			List<Vertex> innerVertices = new(innerBoundary.Count);
 
-            foreach (Vector2 pt in innerBoundary)
-            {
-                innerVertices.Add(new Vertex(pt.x, pt.y));
-            }
+			foreach (Vector2 pt in innerBoundary)
+			{
+				innerVertices.Add(new Vertex(pt.x, pt.y));
+			}
 
-            // do not punch a hole
-            polygon.Add(new Contour(innerVertices), false);
-        }
+			// do not punch a hole
+			polygon.Add(new Contour(innerVertices), false);
+		}
 
-        ConstraintOptions constraints = new()
-        {
-            ConformingDelaunay = false
-        };
+		ConstraintOptions constraints = new()
+		{
+			ConformingDelaunay = false
+		};
 
-        IMesh cdtMesh = polygon.Triangulate(constraints);
+		IMesh cdtMesh = polygon.Triangulate(constraints);
 
-        return ConvertToUnityData(cdtMesh, innerBoundary);
-    }
+		return ConvertToUnityData(cdtMesh, innerBoundary);
+	}
 
-    private static (Vector2[], int[]) ConvertToUnityData(IMesh cdtMesh, List<Vector2> holePolygon)
-    {
-        Vector2[] unityVertices = new Vector2[cdtMesh.Vertices.Count];
-        Dictionary<int, int> idToIndex = new();
+	private static (Vector2[], int[]) ConvertToUnityData(IMesh cdtMesh, List<Vector2> holePolygon)
+	{
+		Vector2[] unityVertices = new Vector2[cdtMesh.Vertices.Count];
+		Dictionary<int, int> idToIndex = new();
 
-        int index = 0;
-        foreach (Vertex v in cdtMesh.Vertices)
-        {
-            unityVertices[index] = new Vector2((float)v.X, (float)v.Y);
-            idToIndex[v.ID] = index;
-            index++;
-        }
+		int index = 0;
+		foreach (Vertex v in cdtMesh.Vertices)
+		{
+			unityVertices[index] = new Vector2((float)v.X, (float)v.Y);
+			idToIndex[v.ID] = index;
+			index++;
+		}
 
-        List<int> unityTriangles = new();
-        Vector2[] holePolyArray = holePolygon?.ToArray();
+		List<int> unityTriangles = new();
+		Vector2[] holePolyArray = holePolygon?.ToArray();
 
-        foreach (Triangle tri in cdtMesh.Triangles)
-        {
-            Vector2 v0 = unityVertices[idToIndex[tri.GetVertex(0).ID]];
-            Vector2 v1 = unityVertices[idToIndex[tri.GetVertex(1).ID]];
-            Vector2 v2 = unityVertices[idToIndex[tri.GetVertex(2).ID]];
+		foreach (Triangle tri in cdtMesh.Triangles)
+		{
+			Vector2 v0 = unityVertices[idToIndex[tri.GetVertex(0).ID]];
+			Vector2 v1 = unityVertices[idToIndex[tri.GetVertex(1).ID]];
+			Vector2 v2 = unityVertices[idToIndex[tri.GetVertex(2).ID]];
 
-            // check if the center of this triangle is inside the teeth spline
-            if (holePolyArray != null && holePolyArray.Length > 2)
-            {
-                Vector2 centroid = (v0 + v1 + v2) / 3f;
+			// check if the center of this triangle is inside the teeth spline
+			if (holePolyArray != null && holePolyArray.Length > 2)
+			{
+				Vector2 centroid = (v0 + v1 + v2) / 3f;
 
-                if (IsPointInPolygon(centroid, holePolyArray))
-                {
-                    continue;
-                }
-            }
+				if (MeshTopologyUtil.IsPointInPolygon2D(centroid, holePolyArray))
+				{
+					continue;
+				}
+			}
 
-            unityTriangles.Add(idToIndex[tri.GetVertex(2).ID]);
-            unityTriangles.Add(idToIndex[tri.GetVertex(1).ID]);
-            unityTriangles.Add(idToIndex[tri.GetVertex(0).ID]);
-        }
+			unityTriangles.Add(idToIndex[tri.GetVertex(2).ID]);
+			unityTriangles.Add(idToIndex[tri.GetVertex(1).ID]);
+			unityTriangles.Add(idToIndex[tri.GetVertex(0).ID]);
+		}
 
-        return (unityVertices, unityTriangles.ToArray());
-    }
+		return (unityVertices, unityTriangles.ToArray());
+	}
 
-    // mathematical raycast (even-odd rule) to accurately detect if a point is inside a complex 2D shape
-    private static bool IsPointInPolygon(Vector2 point, Vector2[] polygon)
-    {
-        bool isInside = false;
-
-        for (int i = 0, j = polygon.Length - 1; i < polygon.Length; j = i++)
-        {
-            if (((polygon[i].y > point.y) != (polygon[j].y > point.y)) && (point.x < (polygon[j].x - polygon[i].x) * (point.y - polygon[i].y) / (polygon[j].y - polygon[i].y) + polygon[i].x))
-            {
-                isInside = !isInside;
-            }
-        }
-
-        return isInside;
-    }
-
-    private bool IsPolygonSafe(Vector2[] polygon, List<Vector2> spline, float safeMargin)
+	private bool IsPolygonSafe(Vector2[] polygon, List<Vector2> spline, float safeMargin)
 	{
 		float safeMarginSq = safeMargin * safeMargin;
 
@@ -1369,7 +1318,7 @@ public class BaseBuilder : MonoBehaviour
 				// spline is too close to the wall
 				if (SqrDistancePointToSegment(pt, p1, p2) < safeMarginSq)
 				{
-					return false; 
+					return false;
 				}
 			}
 		}
@@ -1477,8 +1426,8 @@ public class BaseBuilder : MonoBehaviour
 			return;
 		}
 
-        // occlusal plane preview
-        if (_occlusalPoints.Count == 3 && ((currentState == BuilderState.MarkOcclusal) || (currentState == BuilderState.MarkSagittal && _sagittalPoints.Count == 2)))
+		// occlusal plane preview
+		if (_occlusalPoints.Count == 3 && ((currentState == BuilderState.MarkOcclusal) || (currentState == BuilderState.MarkSagittal && _sagittalPoints.Count == 2)))
 		{
 			if (_occlusalPlanePreview == null)
 			{
@@ -1567,6 +1516,7 @@ public class BaseBuilder : MonoBehaviour
 
 	private void DestroyPlanePoints()
 	{
+		LastPlacedMarkObj = null;
 		foreach (GameObject mark in _occlusalMarks)
 		{
 			Destroy(mark);
