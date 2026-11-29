@@ -44,6 +44,12 @@ public class AnnotationManager : MonoBehaviour
 	{
 		_activeInstances.Remove(this);
 		UIEvents.OnScaleRequested -= HandleScaleRequested;
+		_tubeRenderer?.SetPulseRadiusScale(1f);
+	}
+
+	public void SetClosePreviewPulse(float radiusScale)
+	{
+		_tubeRenderer?.SetPulseRadiusScale(radiusScale);
 	}
 
 	private void OnDestroy()

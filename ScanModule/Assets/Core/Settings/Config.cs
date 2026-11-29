@@ -235,6 +235,70 @@ public class Config : MonoBehaviour
 	[Min(0.05f)]
 	public float axisArrowConeLengthMult = 0.34f;
 
+	[Header("Pointer Ray & Gizmo Visuals")]
+	[Tooltip("Width of the precision pointer ray at the controller/hand origin (in meters).")]
+	[Min(0.0002f)]
+	public float pointerRayStartWidth = 0.0022f;
+	[Tooltip("Width of the precision pointer ray at the target hit point (in meters).")]
+	[Min(0.0002f)]
+	public float pointerRayEndWidth = 0.0012f;
+	[Tooltip("Precision pointer ray color while hovering the scan surface in idle placement mode.")]
+	public Color pointerRayIdleColor = new(1f, 1f, 1f, 0.85f);
+	[Tooltip("Precision pointer ray color when snapping to Point 0 to close an open spline loop.")]
+	public Color pointerRayCloseLoopColor = new(0.00f, 0.72f, 0.58f, 1.00f);
+	[Tooltip("Precision pointer ray color when hovering an existing placed point to edit/move.")]
+	public Color pointerRayEditHoverColor = new(0.96f, 0.62f, 0.04f, 1.00f);
+	[Tooltip("Precision pointer ray color while actively dragging a placed point (Trigger + Undo held).")]
+	public Color pointerRayActiveDragColor = new(0.22f, 0.74f, 0.97f, 1.00f);
+	[Tooltip("Precision pointer ray color when hovering a Stage 2 tooth axis handle.")]
+	public Color pointerRayAxisHoverColor = new(0.22f, 0.74f, 0.97f, 0.95f);
+	[Tooltip("Precision pointer ray color while actively dragging a Stage 2 tooth axis handle.")]
+	public Color pointerRayAxisDragColor = new(0.00f, 0.72f, 0.58f, 1.00f);
+
+	[Tooltip("Color of the 3D halo torus shown around Point 0 when snapping to close an open spline loop.")]
+	public Color closeLoopHaloColor = new(0.00f, 0.72f, 0.58f, 1.00f);
+	[Tooltip("Overall scale multiplier of the close-loop halo torus relative to the start mark's world diameter.")]
+	[Min(0.1f)]
+	public float closeLoopHaloScaleMult = 1.00f;
+	[Tooltip("Tube thickness multiplier of the close-loop halo torus (1.0 = default thickness; changes ring thickness independently of overall scale).")]
+	[Range(0.15f, 3.0f)]
+	public float closeLoopHaloThicknessMult = 1.35f;
+	[Tooltip("Surface normal lift of the close-loop halo torus (multiplier of the start mark's world diameter).")]
+	[Min(0f)]
+	public float closeLoopHaloSurfaceOffsetMult = 0.12f;
+	[Tooltip("Ping-pong breathing speed (cycles/half-wave rate) when snapping to close an open spline loop.")]
+	[Min(0f)]
+	public float closeLoopPulseSpeed = 1.75f;
+	[Tooltip("Minimum radial scale multiplier of the open spline tube during close-loop ping-pong pulse.")]
+	[Min(0.1f)]
+	public float closeLoopSplinePulseMinMult = 1.00f;
+	[Tooltip("Maximum radial scale multiplier of the open spline tube during close-loop ping-pong pulse.")]
+	[Min(0.1f)]
+	public float closeLoopSplinePulseMaxMult = 1.75f;
+	[Tooltip("Minimum scale multiplier of the close-loop halo torus during ping-pong pulse.")]
+	[Min(0.1f)]
+	public float closeLoopHaloPulseMinMult = 0.9f;
+	[Tooltip("Maximum scale multiplier of the close-loop halo torus during ping-pong pulse.")]
+	[Min(0.1f)]
+	public float closeLoopHaloPulseMaxMult = 1.5f;
+
+	[Tooltip("Color of the CAD diamond + crosshair reticle when hovering a placed point to edit/move.")]
+	public Color editReticleHoverColor = new(0.8862745f, 0.49803922f, 0.09803922f, 1.00f);
+    [Tooltip("Color of the CAD diamond + crosshair reticle while actively dragging a placed point.")]
+	public Color editReticleDragColor = new (0.8901961f, 0.22352941f, 0.62352943f, 1.00f);
+	[Tooltip("Overall scale multiplier of the edit/drag diamond + crosshair reticle relative to the mark's base world diameter.")]
+	[Min(0.1f)]
+	public float editReticleScaleMult = 1.00f;
+	[Tooltip("Stroke thickness multiplier of the edit/drag diamond frame and crosshair prongs (1.0 = default thickness; changes stroke width & depth independently of overall scale).")]
+	[Range(0.15f, 5.0f)]
+	public float editReticleThicknessMult = 2.5f;
+	[Tooltip("Surface normal lift of the edit/drag crosshair reticle (multiplier of the mark's base world diameter).")]
+	[Min(0f)]
+	public float editReticleSurfaceOffsetMult = 0.12f;
+	[Tooltip("Subtle scale multiplier applied to a placed point itself while hovered or dragged (1.0 = no growth).")]
+	[Min(0.5f)]
+	public float hoveredPointScaleMult = 1.12f;
+
 	private void Awake()
 	{
 		if (Instance != null && Instance != this)

@@ -37629,23 +37629,23 @@ MonoBehaviour:
   stage2AxesVisuals: 255
   stage3BoundsVisuals: 264
   stage4ExtractedVisuals: 0
-  toothMesialMat: {fileID: 2100000, guid: 704c251a4d1aeeb439c15dec57405a56, type: 2}
-  toothDistalMat: {fileID: 2100000, guid: c8bb3667b710c594ba87afb1821031aa, type: 2}
-  toothAxisMat: {fileID: 0}
-  toothAxisHandleMat: {fileID: 0}
-  toothAxisArrowConeMat: {fileID: 0}
-  toothAxisHoverHighlightMat: {fileID: 0}
-  toothCrownAnchorMat: {fileID: 0}
-  toothDiskMat: {fileID: 0}
-  toothDiskSelectedMat: {fileID: 0}
-  toothCaliperBracketMat: {fileID: 0}
-  toothCaliperBracketSelectedMat: {fileID: 0}
+  toothMesialMat: {fileID: 2100000, guid: 1802e787ad7b6524492b5e5b9b848c6c, type: 2}
+  toothDistalMat: {fileID: 2100000, guid: 6b5d89b711355e847a94eb5428b4234a, type: 2}
+  toothAxisMat: {fileID: 2100000, guid: 01f366c8eb7ae304e8b3d584f460beaa, type: 2}
+  toothAxisHandleMat: {fileID: 2100000, guid: faa0aacb78d62f54b8846f809c0de451, type: 2}
+  toothAxisArrowConeMat: {fileID: 2100000, guid: 10d43dfac1c89e844a9e2c83f0ca7521, type: 2}
+  toothAxisHoverHighlightMat: {fileID: 2100000, guid: f27a829c0109a224e866e0214dd5afc9, type: 2}
+  toothCrownAnchorMat: {fileID: 2100000, guid: b176ef92e8f4c204785044f6a3d48a53, type: 2}
+  toothDiskMat: {fileID: 2100000, guid: d5d0069a32158b144b5f4676eb3a30f9, type: 2}
+  toothDiskSelectedMat: {fileID: 2100000, guid: e074d83369ef7324c9dfa9a239148b69, type: 2}
+  toothCaliperBracketMat: {fileID: 2100000, guid: 6e29cfa26609c554eaede13bc9c534dd, type: 2}
+  toothCaliperBracketSelectedMat: {fileID: 2100000, guid: 5ad29e7acb77a3d45975629097bade68, type: 2}
   fdiNumberTextMaterial: {fileID: 0}
   fdiNumberTextColor: {r: 1, g: 1, b: 1, a: 1}
   fdiNumberOutlineColor: {r: 0, g: 0, b: 0, a: 1}
-  segmentedToothMaterial: {fileID: 0}
-  segmentedGingivaMaterial: {fileID: 0}
-  selectedToothHighlightMaterial: {fileID: 0}
+  segmentedToothMaterial: {fileID: 2100000, guid: 02546376a0087e443b5b334c657412d7, type: 2}
+  segmentedGingivaMaterial: {fileID: 2100000, guid: 74ece0982231cf749a81be6234a9e3e0, type: 2}
+  selectedToothHighlightMaterial: {fileID: 2100000, guid: f52c137a66a7f6e4683a42416dc888ef, type: 2}
   toothPairMarkScaleMult: 0.55
   toothDiskRadiusMult: 0.48
   caliperBarThicknessMult: 0.2
@@ -37662,6 +37662,29 @@ MonoBehaviour:
   axisArrowHeightAboveHandleMult: 0.48
   axisArrowConeRadiusMult: 0.11
   axisArrowConeLengthMult: 0.34
+  pointerRayStartWidth: 0.0022
+  pointerRayEndWidth: 0.0012
+  pointerRayIdleColor: {r: 1, g: 1, b: 1, a: 0.85}
+  pointerRayCloseLoopColor: {r: 0, g: 0.72, b: 0.58, a: 1}
+  pointerRayEditHoverColor: {r: 0.96, g: 0.62, b: 0.04, a: 1}
+  pointerRayActiveDragColor: {r: 0.22, g: 0.74, b: 0.97, a: 1}
+  pointerRayAxisHoverColor: {r: 0.22, g: 0.74, b: 0.97, a: 0.95}
+  pointerRayAxisDragColor: {r: 0, g: 0.72, b: 0.58, a: 1}
+  closeLoopHaloColor: {r: 0, g: 0.72, b: 0.58, a: 1}
+  closeLoopHaloScaleMult: 1
+  closeLoopHaloThicknessMult: 1.35
+  closeLoopHaloSurfaceOffsetMult: 0.12
+  closeLoopPulseSpeed: 1.75
+  closeLoopSplinePulseMinMult: 1
+  closeLoopSplinePulseMaxMult: 1.75
+  closeLoopHaloPulseMinMult: 0.9
+  closeLoopHaloPulseMaxMult: 1.5
+  editReticleHoverColor: {r: 0.8862745, g: 0.49803922, b: 0.09803922, a: 1}
+  editReticleDragColor: {r: 0.8901961, g: 0.22352941, b: 0.62352943, a: 1}
+  editReticleScaleMult: 1
+  editReticleThicknessMult: 2.5
+  editReticleSurfaceOffsetMult: 0.12
+  hoveredPointScaleMult: 1.12
 --- !u!114 &2129132400
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -59,9 +59,21 @@ public class AnnotationXRMarker : MonoBehaviour
 	}
 
 	private GameObject _ghostMark;
-	private GameObject _closingGhostMark;
 	private AnnotationManager _currentSpline;
 	private ScanController _hoveredScan;
+
+	// Procedural VR CAD gizmos (zero prefabs required, cleanly destroyed in OnDestroy)
+	private GameObject _closeHaloObj;
+	private Mesh _closeHaloMesh;
+	private Material _closeHaloMat;
+	private float _builtCloseHaloThicknessMult = -1f;
+	private AnnotationManager _pulsingSpline;
+
+	private GameObject _editReticleObj;
+	private Mesh _editReticleMesh;
+	private Material _editReticleMat;
+	private float _builtEditReticleThicknessMult = -1f;
+	private bool _editReticleUsesDragColor;
 
 	// Current surface raycast state (kept even when _ghostMark is hidden while hovering a point)
 	private bool _hasSurfaceHit;
@@ -77,6 +89,7 @@ public class AnnotationXRMarker : MonoBehaviour
 	// Unified point hover & dual-button (Trigger + Undo) drag
 	private EditablePointTarget _hoveredPoint;
 	private Vector3 _hoveredPointOriginalScale;
+	private float _hoveredPointAppliedScaleMult = 1f;
 	private bool _hasSavedHoverScale;
 
 	// Prevents a freshly placed point from immediately snapping into hover/enlarge until the ray leaves it
@@ -106,9 +119,29 @@ public class AnnotationXRMarker : MonoBehaviour
 	private readonly List<LineRenderer> _suppressedDefaultRays = new();
 	private bool _defaultRaysHidden = false;
 
-	private static readonly Color RayIdleColor = new(1f, 1f, 1f, 0.85f);
-	private static readonly Color RayHoverHandleColor = new(0.20f, 0.90f, 1.00f, 0.95f);
-	private static readonly Color RayDragHandleColor = new(0.20f, 1.00f, 0.45f, 1.00f);
+	private static Color RayIdleColor => Config.Instance != null ? Config.Instance.pointerRayIdleColor : new Color(1f, 1f, 1f, 0.85f);
+	private static Color RayCloseLoopColor => Config.Instance != null ? Config.Instance.pointerRayCloseLoopColor : new Color(0.00f, 0.72f, 0.58f, 1.00f);
+	private static Color RayEditHoverColor => Config.Instance != null ? Config.Instance.pointerRayEditHoverColor : new Color(0.96f, 0.62f, 0.04f, 1.00f);
+	private static Color RayActiveDragColor => Config.Instance != null ? Config.Instance.pointerRayActiveDragColor : new Color(0.22f, 0.74f, 0.97f, 1.00f);
+	private static Color RayAxisHoverColor => Config.Instance != null ? Config.Instance.pointerRayAxisHoverColor : new Color(0.22f, 0.74f, 0.97f, 0.95f);
+	private static Color RayAxisDragColor => Config.Instance != null ? Config.Instance.pointerRayAxisDragColor : new Color(0.00f, 0.72f, 0.58f, 1.00f);
+
+	private static Color CloseHaloColor => Config.Instance != null ? Config.Instance.closeLoopHaloColor : new Color(0.00f, 0.72f, 0.58f, 1.00f);
+	private static float CloseHaloScaleMult => Config.Instance != null ? Config.Instance.closeLoopHaloScaleMult : 1.00f;
+	private static float CloseHaloThicknessMult => Config.Instance != null ? Config.Instance.closeLoopHaloThicknessMult : 1.00f;
+	private static float CloseHaloSurfaceOffsetMult => Config.Instance != null ? Config.Instance.closeLoopHaloSurfaceOffsetMult : 0.12f;
+	private static float ClosePulseSpeed => Config.Instance != null ? Config.Instance.closeLoopPulseSpeed : 2.4f;
+	private static float CloseSplineMinPulseMult => Config.Instance != null ? Config.Instance.closeLoopSplinePulseMinMult : 1.00f;
+	private static float CloseSplineMaxPulseMult => Config.Instance != null ? Config.Instance.closeLoopSplinePulseMaxMult : 1.65f;
+	private static float CloseHaloMinPulseMult => Config.Instance != null ? Config.Instance.closeLoopHaloPulseMinMult : 0.95f;
+	private static float CloseHaloMaxPulseMult => Config.Instance != null ? Config.Instance.closeLoopHaloPulseMaxMult : 1.14f;
+
+	private static Color EditReticleHoverColor => Config.Instance != null ? Config.Instance.editReticleHoverColor : new Color(0.96f, 0.62f, 0.04f, 1.00f);
+	private static Color EditReticleDragColor => Config.Instance != null ? Config.Instance.editReticleDragColor : new Color(0.22f, 0.74f, 0.97f, 1.00f);
+	private static float EditReticleScaleMult => Config.Instance != null ? Config.Instance.editReticleScaleMult : 1.00f;
+	private static float EditReticleThicknessMult => Config.Instance != null ? Config.Instance.editReticleThicknessMult : 1.00f;
+	private static float EditReticleSurfaceOffsetMult => Config.Instance != null ? Config.Instance.editReticleSurfaceOffsetMult : 0.12f;
+	private static float HoveredPointScaleMult => Config.Instance != null ? Config.Instance.hoveredPointScaleMult : 1.12f;
 
 	private bool IsTriggerHeld => triggerAction != null && triggerAction.action.IsPressed();
 	private bool IsUndoHeld => undoAction != null && undoAction.action.IsPressed();
@@ -140,14 +173,322 @@ public class AnnotationXRMarker : MonoBehaviour
 			_ghostMark.transform.localScale = Config.Instance.ghostMarkPrefab.transform.localScale * Config.Instance.scanScale;
 			_ghostMark.SetActive(false);
 		}
-		if (Config.Instance.closingGhostMarkPrefab != null)
-		{
-			_closingGhostMark = Instantiate(Config.Instance.closingGhostMarkPrefab);
-			_closingGhostMark.transform.localScale = Config.Instance.closingGhostMarkPrefab.transform.localScale * Config.Instance.scanScale;
-			_closingGhostMark.SetActive(false);
-		}
 
 		CreatePersistentPointerRay();
+		CreatePersistentGizmos();
+	}
+
+	private void CreatePersistentGizmos()
+	{
+		Shader gizmoShader = Shader.Find("Universal Render Pipeline/Unlit")
+			?? Shader.Find("Sprites/Default")
+			?? Shader.Find("Unlit/Color");
+
+		// 1. Halo Torus for Snap-to-Close Loop
+		_closeHaloMesh = new Mesh { name = "SegGizmo_CloseHaloTorus" };
+		RebuildCloseHaloMeshIfNeeded(force: true);
+		_closeHaloMat = CreateUnlitGizmoMaterial(gizmoShader, "SegGizmo_CloseHaloMat", CloseHaloColor);
+
+		_closeHaloObj = new GameObject("CloseLoopHaloGizmo");
+		_closeHaloObj.transform.SetParent(transform, false);
+		MeshFilter haloMf = _closeHaloObj.AddComponent<MeshFilter>();
+		haloMf.sharedMesh = _closeHaloMesh;
+		MeshRenderer haloMr = _closeHaloObj.AddComponent<MeshRenderer>();
+		haloMr.sharedMaterial = _closeHaloMat;
+		haloMr.shadowCastingMode = ShadowCastingMode.Off;
+		haloMr.receiveShadows = false;
+		_closeHaloObj.SetActive(false);
+
+		// 2. CAD Diamond + 4-Prong Crosshair Reticle for Edit Hover & Active Drag
+		_editReticleMesh = new Mesh { name = "SegGizmo_EditDiamondCrosshair" };
+		RebuildEditReticleMeshIfNeeded(force: true);
+		_editReticleMat = CreateUnlitGizmoMaterial(gizmoShader, "SegGizmo_EditReticleMat", EditReticleHoverColor);
+		_editReticleUsesDragColor = false;
+
+		_editReticleObj = new GameObject("EditPointReticleGizmo");
+		_editReticleObj.transform.SetParent(transform, false);
+		MeshFilter retMf = _editReticleObj.AddComponent<MeshFilter>();
+		retMf.sharedMesh = _editReticleMesh;
+		MeshRenderer retMr = _editReticleObj.AddComponent<MeshRenderer>();
+		retMr.sharedMaterial = _editReticleMat;
+		retMr.shadowCastingMode = ShadowCastingMode.Off;
+		retMr.receiveShadows = false;
+		_editReticleObj.SetActive(false);
+	}
+
+	private static Material CreateUnlitGizmoMaterial(Shader shader, string matName, Color color)
+	{
+		Material mat = new(shader) { name = matName };
+		ApplyGizmoColor(mat, color);
+		if (mat.HasProperty("_Cull")) mat.SetFloat("_Cull", (float)CullMode.Off);
+		if (mat.HasProperty("_Surface")) mat.SetFloat("_Surface", 0f);
+		return mat;
+	}
+
+	private static void ApplyGizmoColor(Material mat, Color color)
+	{
+		if (mat == null) return;
+		mat.color = color;
+		if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
+		if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);
+	}
+
+	private void RebuildCloseHaloMeshIfNeeded(bool force = false)
+	{
+		if (_closeHaloMesh == null) return;
+		float thicknessMult = Mathf.Clamp(CloseHaloThicknessMult, 0.15f, 3.0f);
+		if (!force && Mathf.Approximately(thicknessMult, _builtCloseHaloThicknessMult))
+			return;
+
+		_builtCloseHaloThicknessMult = thicknessMult;
+		const float majorRadius = 0.92f;
+		float minorRadius = Mathf.Clamp(0.13f * thicknessMult, 0.015f, majorRadius * 0.85f);
+		PopulateTorusMesh(_closeHaloMesh, majorRadius, minorRadius, majorSegs: 28, minorSegs: 12);
+	}
+
+	private void RebuildEditReticleMeshIfNeeded(bool force = false)
+	{
+		if (_editReticleMesh == null) return;
+		float thicknessMult = Mathf.Clamp(EditReticleThicknessMult, 0.15f, 5.0f);
+		if (!force && Mathf.Approximately(thicknessMult, _builtEditReticleThicknessMult))
+			return;
+
+		_builtEditReticleThicknessMult = thicknessMult;
+		PopulateDiamondCrosshairReticleMesh(_editReticleMesh, thicknessMult);
+	}
+
+	private static void PopulateTorusMesh(Mesh targetMesh, float majorRadius, float minorRadius, int majorSegs, int minorSegs)
+	{
+		int vertCount = majorSegs * minorSegs;
+		Vector3[] verts = new Vector3[vertCount];
+		Vector3[] norms = new Vector3[vertCount];
+		int[] tris = new int[majorSegs * minorSegs * 6];
+
+		// Torus lies in the XY plane so Quaternion.LookRotation(surfaceNormal) aligns it tangent to the tooth surface
+		for (int i = 0; i < majorSegs; i++)
+		{
+			float u = (i / (float)majorSegs) * Mathf.PI * 2f;
+			float cosU = Mathf.Cos(u);
+			float sinU = Mathf.Sin(u);
+			Vector3 radialDir = new(cosU, sinU, 0f);
+			Vector3 ringCenter = radialDir * majorRadius;
+
+			for (int j = 0; j < minorSegs; j++)
+			{
+				float v = (j / (float)minorSegs) * Mathf.PI * 2f;
+				Vector3 tubeNorm = (radialDir * Mathf.Cos(v)) + (Vector3.forward * Mathf.Sin(v));
+				int idx = i * minorSegs + j;
+				verts[idx] = ringCenter + (tubeNorm * minorRadius);
+				norms[idx] = tubeNorm.normalized;
+			}
+		}
+
+		int t = 0;
+		for (int i = 0; i < majorSegs; i++)
+		{
+			int iNext = (i + 1) % majorSegs;
+			for (int j = 0; j < minorSegs; j++)
+			{
+				int jNext = (j + 1) % minorSegs;
+				int a = i * minorSegs + j;
+				int b = iNext * minorSegs + j;
+				int c = iNext * minorSegs + jNext;
+				int d = i * minorSegs + jNext;
+
+				tris[t++] = a; tris[t++] = b; tris[t++] = c;
+				tris[t++] = a; tris[t++] = c; tris[t++] = d;
+			}
+		}
+
+		targetMesh.Clear();
+		targetMesh.SetVertices(verts);
+		targetMesh.SetNormals(norms);
+		targetMesh.SetTriangles(tris, 0);
+		targetMesh.RecalculateBounds();
+	}
+
+	private static void PopulateDiamondCrosshairReticleMesh(Mesh targetMesh, float thicknessMult)
+	{
+		// Solid 3D extruded hollow diamond + 4 cardinal crosshair prongs in the XY plane.
+		// Keeps the diamond centerline fixed at midR so thicknessMult adjusts stroke width & depth without changing overall size.
+		List<Vector3> verts = new(256);
+		List<int> tris = new(512);
+
+		const float midR = 1.11f;
+		float halfBandR = Mathf.Min(0.09f * thicknessMult, 0.36f);
+		float innerR = midR - halfBandR;
+		float outerR = midR + halfBandR;
+
+		float halfZ = 0.045f * thicknessMult;
+		float prongHalfW = 0.065f * thicknessMult;
+		float overlap = Mathf.Min(halfBandR * 0.65f, prongHalfW + 0.02f);
+		float prongStart = Mathf.Max(innerR + (halfBandR * 0.25f), outerR - overlap);
+		float prongEnd = Mathf.Max(1.68f, outerR + 0.30f);
+
+		Vector2[] outerCorners =
+		{
+			new(0f, outerR),
+			new(outerR, 0f),
+			new(0f, -outerR),
+			new(-outerR, 0f)
+		};
+		Vector2[] innerCorners =
+		{
+			new(0f, innerR),
+			new(innerR, 0f),
+			new(0f, -innerR),
+			new(-innerR, 0f)
+		};
+
+		// 4 extruded trapezoid segments forming the hollow diamond frame
+		for (int i = 0; i < 4; i++)
+		{
+			int next = (i + 1) % 4;
+			AddExtrudedQuad2D(verts, tris, innerCorners[i], outerCorners[i], outerCorners[next], innerCorners[next], halfZ);
+		}
+
+		// 4 cardinal crosshair prongs extending outward from the diamond tips (+Y, +X, -Y, -X)
+		AddExtrudedQuad2D(verts, tris,
+			new Vector2(-prongHalfW, prongStart), new Vector2(-prongHalfW, prongEnd),
+			new Vector2(prongHalfW, prongEnd), new Vector2(prongHalfW, prongStart), halfZ);
+		AddExtrudedQuad2D(verts, tris,
+			new Vector2(prongStart, prongHalfW), new Vector2(prongEnd, prongHalfW),
+			new Vector2(prongEnd, -prongHalfW), new Vector2(prongStart, -prongHalfW), halfZ);
+		AddExtrudedQuad2D(verts, tris,
+			new Vector2(prongHalfW, -prongStart), new Vector2(prongHalfW, -prongEnd),
+			new Vector2(-prongHalfW, -prongEnd), new Vector2(-prongHalfW, -prongStart), halfZ);
+		AddExtrudedQuad2D(verts, tris,
+			new Vector2(-prongStart, -prongHalfW), new Vector2(-prongEnd, -prongHalfW),
+			new Vector2(-prongEnd, prongHalfW), new Vector2(-prongStart, prongHalfW), halfZ);
+
+		targetMesh.Clear();
+		targetMesh.SetVertices(verts);
+		targetMesh.SetTriangles(tris, 0);
+		targetMesh.RecalculateNormals();
+		targetMesh.RecalculateBounds();
+	}
+
+	private static void AddExtrudedQuad2D(List<Vector3> verts, List<int> tris, Vector2 p0, Vector2 p1, Vector2 p2, Vector2 p3, float halfZ)
+	{
+		int b = verts.Count;
+		// Front face (+Z)
+		verts.Add(new Vector3(p0.x, p0.y, halfZ));
+		verts.Add(new Vector3(p1.x, p1.y, halfZ));
+		verts.Add(new Vector3(p2.x, p2.y, halfZ));
+		verts.Add(new Vector3(p3.x, p3.y, halfZ));
+		// Back face (-Z)
+		verts.Add(new Vector3(p0.x, p0.y, -halfZ));
+		verts.Add(new Vector3(p1.x, p1.y, -halfZ));
+		verts.Add(new Vector3(p2.x, p2.y, -halfZ));
+		verts.Add(new Vector3(p3.x, p3.y, -halfZ));
+
+		// Front & back faces
+		tris.Add(b + 0); tris.Add(b + 1); tris.Add(b + 2);
+		tris.Add(b + 0); tris.Add(b + 2); tris.Add(b + 3);
+		tris.Add(b + 4); tris.Add(b + 6); tris.Add(b + 5);
+		tris.Add(b + 4); tris.Add(b + 7); tris.Add(b + 6);
+
+		// 4 side walls
+		for (int e = 0; e < 4; e++)
+		{
+			int eNext = (e + 1) % 4;
+			int f0 = b + e;
+			int f1 = b + eNext;
+			int k0 = b + 4 + e;
+			int k1 = b + 4 + eNext;
+			tris.Add(f0); tris.Add(k0); tris.Add(k1);
+			tris.Add(f0); tris.Add(k1); tris.Add(f1);
+		}
+	}
+
+	private void HandleVisualConfigChanged()
+	{
+		if (_pointerRay != null && Config.Instance != null)
+		{
+			_pointerRay.startWidth = Config.Instance.pointerRayStartWidth;
+			_pointerRay.endWidth = Config.Instance.pointerRayEndWidth;
+		}
+		ApplyGizmoColor(_closeHaloMat, CloseHaloColor);
+		ApplyGizmoColor(_editReticleMat, _editReticleUsesDragColor ? EditReticleDragColor : EditReticleHoverColor);
+		RebuildCloseHaloMeshIfNeeded();
+		RebuildEditReticleMeshIfNeeded();
+	}
+
+	private void ShowCloseLoopVisual(AnnotationManager spline, Vector3 worldPos, Vector3 worldNormal, float markWorldDiameter)
+	{
+		HideEditReticleVisual();
+
+		float speed = ClosePulseSpeed;
+		float breath = speed > 1e-4f
+			? Mathf.SmoothStep(0f, 1f, Mathf.PingPong(Time.time * speed, 1f))
+			: 0f;
+
+		if (_pulsingSpline != null && _pulsingSpline != spline)
+		{
+			_pulsingSpline.SetClosePreviewPulse(1f);
+		}
+		_pulsingSpline = spline;
+		if (_pulsingSpline != null)
+		{
+			_pulsingSpline.SetClosePreviewPulse(Mathf.Lerp(CloseSplineMinPulseMult, CloseSplineMaxPulseMult, breath));
+		}
+
+		if (_closeHaloObj != null)
+		{
+			Vector3 safeNormal = worldNormal.sqrMagnitude > 1e-6f ? worldNormal.normalized : Vector3.up;
+			float haloPulse = Mathf.Lerp(CloseHaloMinPulseMult, CloseHaloMaxPulseMult, breath);
+			_closeHaloObj.SetActive(true);
+			_closeHaloObj.transform.SetPositionAndRotation(
+				worldPos + (safeNormal * (markWorldDiameter * CloseHaloSurfaceOffsetMult)),
+				Quaternion.LookRotation(safeNormal));
+			_closeHaloObj.transform.localScale = Vector3.one * (markWorldDiameter * CloseHaloScaleMult * haloPulse);
+		}
+	}
+
+	private void HideCloseLoopVisual()
+	{
+		if (_pulsingSpline != null)
+		{
+			_pulsingSpline.SetClosePreviewPulse(1f);
+			_pulsingSpline = null;
+		}
+		if (_closeHaloObj != null && _closeHaloObj.activeSelf)
+		{
+			_closeHaloObj.SetActive(false);
+		}
+	}
+
+	private void ShowEditReticleVisual(GameObject markObj, bool isDragging)
+	{
+		HideCloseLoopVisual();
+		if (_editReticleObj == null || markObj == null) return;
+
+		if (_editReticleUsesDragColor != isDragging)
+		{
+			_editReticleUsesDragColor = isDragging;
+			ApplyGizmoColor(_editReticleMat, isDragging ? EditReticleDragColor : EditReticleHoverColor);
+		}
+
+		float currentWorldSize = markObj.transform.lossyScale.x;
+		float divisor = _hasSavedHoverScale ? Mathf.Max(_hoveredPointAppliedScaleMult, 0.01f) : 1f;
+		float baseWorldDiameter = currentWorldSize / divisor;
+		Vector3 surfaceNormal = markObj.transform.forward;
+		if (surfaceNormal.sqrMagnitude < 1e-6f) surfaceNormal = Vector3.up;
+		else surfaceNormal.Normalize();
+
+		_editReticleObj.SetActive(true);
+		_editReticleObj.transform.SetPositionAndRotation(
+			markObj.transform.position + (surfaceNormal * (baseWorldDiameter * EditReticleSurfaceOffsetMult)),
+			markObj.transform.rotation);
+		_editReticleObj.transform.localScale = Vector3.one * (baseWorldDiameter * EditReticleScaleMult);
+	}
+
+	private void HideEditReticleVisual()
+	{
+		if (_editReticleObj != null && _editReticleObj.activeSelf)
+		{
+			_editReticleObj.SetActive(false);
+		}
 	}
 
 	private void CreatePersistentPointerRay()
@@ -158,8 +499,8 @@ public class AnnotationXRMarker : MonoBehaviour
 		_pointerRay = rayObj.AddComponent<LineRenderer>();
 		_pointerRay.useWorldSpace = true;
 		_pointerRay.positionCount = 2;
-		_pointerRay.startWidth = 0.0022f;
-		_pointerRay.endWidth = 0.0012f;
+		_pointerRay.startWidth = Config.Instance != null ? Config.Instance.pointerRayStartWidth : 0.0022f;
+		_pointerRay.endWidth = Config.Instance != null ? Config.Instance.pointerRayEndWidth : 0.0012f;
 		_pointerRay.shadowCastingMode = ShadowCastingMode.Off;
 		_pointerRay.receiveShadows = false;
 		_pointerRay.numCapVertices = 4;
@@ -279,6 +620,9 @@ public class AnnotationXRMarker : MonoBehaviour
 
 	private void OnEnable()
 	{
+		Config.OnVisualConfigChanged += HandleVisualConfigChanged;
+		HandleVisualConfigChanged();
+
 		if (triggerAction != null)
 		{
 			triggerAction.action.Enable();
@@ -295,8 +639,12 @@ public class AnnotationXRMarker : MonoBehaviour
 
 	private void OnDisable()
 	{
+		Config.OnVisualConfigChanged -= HandleVisualConfigChanged;
+
 		StopDraggingPoint();
 		ClearHoveredEditablePoint();
+		HideCloseLoopVisual();
+		HideEditReticleVisual();
 		_ignoredUntilLeftMarkObj = null;
 		_pendingHoverAction = PendingHoverAction.None;
 		UpdatePointerRayVisual(null, false, Vector3.zero, Vector3.zero, RayIdleColor);
@@ -318,8 +666,15 @@ public class AnnotationXRMarker : MonoBehaviour
 	private void OnDestroy()
 	{
 		ClearHoveredEditablePoint();
+		HideCloseLoopVisual();
+		HideEditReticleVisual();
 		SetDefaultRaysSuppressed(false);
-		if (_pointerRayMat != null) Destroy(_pointerRayMat);
+
+		if (_pointerRayMat != null) { Destroy(_pointerRayMat); _pointerRayMat = null; }
+		if (_closeHaloMesh != null) { Destroy(_closeHaloMesh); _closeHaloMesh = null; }
+		if (_closeHaloMat != null) { Destroy(_closeHaloMat); _closeHaloMat = null; }
+		if (_editReticleMesh != null) { Destroy(_editReticleMesh); _editReticleMesh = null; }
+		if (_editReticleMat != null) { Destroy(_editReticleMat); _editReticleMat = null; }
 	}
 
 	// =========================================================================
@@ -328,13 +683,14 @@ public class AnnotationXRMarker : MonoBehaviour
 
 	private void SetHoveredEditablePoint(EditablePointTarget target, bool enlargeMark = true)
 	{
+		float appliedMult = enlargeMark ? HoveredPointScaleMult : 1f;
+
 		if (_hoveredPoint.IsValid && _hoveredPoint.Matches(target))
 		{
 			if (_hasSavedHoverScale && target.markObj != null)
 			{
-				target.markObj.transform.localScale = enlargeMark
-					? _hoveredPointOriginalScale * 1.38f
-					: _hoveredPointOriginalScale;
+				_hoveredPointAppliedScaleMult = appliedMult;
+				target.markObj.transform.localScale = _hoveredPointOriginalScale * appliedMult;
 			}
 			return;
 		}
@@ -345,11 +701,9 @@ public class AnnotationXRMarker : MonoBehaviour
 		{
 			_hoveredPoint = target;
 			_hoveredPointOriginalScale = target.markObj.transform.localScale;
+			_hoveredPointAppliedScaleMult = appliedMult;
 			_hasSavedHoverScale = true;
-			if (enlargeMark)
-			{
-				target.markObj.transform.localScale = _hoveredPointOriginalScale * 1.38f;
-			}
+			target.markObj.transform.localScale = _hoveredPointOriginalScale * appliedMult;
 		}
 	}
 
@@ -360,6 +714,7 @@ public class AnnotationXRMarker : MonoBehaviour
 			_hoveredPoint.markObj.transform.localScale = _hoveredPointOriginalScale;
 		}
 		_hoveredPoint = default;
+		_hoveredPointAppliedScaleMult = 1f;
 		_hasSavedHoverScale = false;
 	}
 
@@ -527,7 +882,8 @@ public class AnnotationXRMarker : MonoBehaviour
 
 		if (_hasSavedHoverScale && _draggedPoint.markObj != null)
 		{
-			_draggedPoint.markObj.transform.localScale = _hoveredPointOriginalScale * 1.45f;
+			_hoveredPointAppliedScaleMult = HoveredPointScaleMult;
+			_draggedPoint.markObj.transform.localScale = _hoveredPointOriginalScale * _hoveredPointAppliedScaleMult;
 		}
 
 		switch (_draggedPoint.kind)
@@ -607,10 +963,12 @@ public class AnnotationXRMarker : MonoBehaviour
 		}
 
 		Transform currentOrigin = ActivePointerOrigin;
-		if (currentOrigin == null || _ghostMark == null || _closingGhostMark == null)
+		if (currentOrigin == null || _ghostMark == null)
 		{
 			if (_isDraggingPoint) StopDraggingPoint();
 			ClearHoveredEditablePoint();
+			HideCloseLoopVisual();
+			HideEditReticleVisual();
 			UpdatePointerRayVisual(null, false, Vector3.zero, Vector3.zero, RayIdleColor);
 			return;
 		}
@@ -670,11 +1028,11 @@ public class AnnotationXRMarker : MonoBehaviour
 				}
 
 				_ghostMark.SetActive(false);
-				_closingGhostMark.SetActive(false);
+				ShowEditReticleVisual(_draggedPoint.markObj, isDragging: true);
 				Vector3 rayEnd = _draggedPoint.markObj != null
 					? _draggedPoint.markObj.transform.position
 					: currentOrigin.position + (currentOrigin.forward * 0.5f);
-				UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, rayEnd, RayDragHandleColor);
+				UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, rayEnd, RayActiveDragColor);
 				return;
 			}
 		}
@@ -718,8 +1076,9 @@ public class AnnotationXRMarker : MonoBehaviour
 					ToothSegmentationManager.Instance.DragToothAxisTowardWorldPoint(
 						_draggedAxisHandle.Scan, _draggedAxisHandle.FdiNumber, targetWorld);
 					_ghostMark.SetActive(false);
-					_closingGhostMark.SetActive(false);
-					UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, _draggedAxisHandle.transform.position, RayDragHandleColor);
+					HideCloseLoopVisual();
+					HideEditReticleVisual();
+					UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, _draggedAxisHandle.transform.position, RayAxisDragColor);
 					return;
 				}
 				else
@@ -749,8 +1108,9 @@ public class AnnotationXRMarker : MonoBehaviour
 					_surfaceIsClosingSnap = false;
 					ToothSegmentationManager.Instance.SetHoveredAxisHandle(hitHandle.FdiNumber);
 					_ghostMark.SetActive(false);
-					_closingGhostMark.SetActive(false);
-					UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, hitHandle.transform.position, RayHoverHandleColor);
+					HideCloseLoopVisual();
+					HideEditReticleVisual();
+					UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, hitHandle.transform.position, RayAxisHoverColor);
 					return;
 				}
 			}
@@ -917,33 +1277,36 @@ public class AnnotationXRMarker : MonoBehaviour
 				float roleScale = (_currentSpline.role == AnnotationManager.SplineRole.ToothMargin)
 					? Config.Instance.toothSplineRadiusMult
 					: 1f;
-				_closingGhostMark.transform.localScale = Config.Instance.closingGhostMarkPrefab.transform.localScale * (_currentSpline.transform.lossyScale.x * roleScale);
+				float markWorldDia = hoveredPt.markObj != null
+					? hoveredPt.markObj.transform.lossyScale.x
+					: ((Config.Instance.markPrefab != null ? Config.Instance.markPrefab.transform.localScale.x : 0.002f) * _currentSpline.transform.lossyScale.x * roleScale);
+
 				_ghostMark.SetActive(false);
-				_closingGhostMark.SetActive(true);
-				_closingGhostMark.transform.SetPositionAndRotation(startWorldPos, Quaternion.LookRotation(startWorldNorm));
-				UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, startWorldPos, RayHoverHandleColor);
+				ShowCloseLoopVisual(_currentSpline, startWorldPos, startWorldNorm, markWorldDia);
+				UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, startWorldPos, RayCloseLoopColor);
 				return;
 			}
 
-			// Hovering a non-start placed point -> do not snap-close onto a different point
+			// Hovering a placed point to edit/move -> Warm Amber diamond crosshair reticle + Warm Amber ray
 			_surfaceIsClosingSnap = false;
 			SetHoveredEditablePoint(hoveredPt, enlargeMark: true);
 			_ghostMark.SetActive(false);
-			_closingGhostMark.SetActive(false);
-			UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, hoveredPt.markObj.transform.position, RayHoverHandleColor);
+			ShowEditReticleVisual(hoveredPt.markObj, isDragging: false);
+			UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, hoveredPt.markObj.transform.position, RayEditHoverColor);
 			return;
 		}
 
 		ClearHoveredEditablePoint();
+		HideEditReticleVisual();
 
 		// Standard non-hovered visuals
 		if (segActive && _hoveredScan != null)
 		{
 			if (segStage == SegmentationStage.MarkPairs || segStage == SegmentationStage.EditAxes)
 			{
+				HideCloseLoopVisual();
 				_ghostMark.transform.localScale = Config.Instance.ghostMarkPrefab.transform.localScale * (_hoveredScan.transform.lossyScale.x * 0.65f);
 				_ghostMark.SetActive(true);
-				_closingGhostMark.SetActive(false);
 				_ghostMark.transform.SetPositionAndRotation(_surfacePos, Quaternion.LookRotation(_surfaceNormal));
 				UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, rawHitPoint, RayIdleColor);
 				return;
@@ -956,64 +1319,64 @@ public class AnnotationXRMarker : MonoBehaviour
 					float roleScale = Config.Instance.toothSplineRadiusMult;
 					float hostScale = (_currentSpline != null ? _currentSpline.transform.lossyScale.x : _hoveredScan.transform.lossyScale.x);
 					_ghostMark.transform.localScale = Config.Instance.ghostMarkPrefab.transform.localScale * (hostScale * roleScale);
-					_closingGhostMark.transform.localScale = Config.Instance.closingGhostMarkPrefab.transform.localScale * (hostScale * roleScale);
 
 					if (_surfaceIsClosingSnap)
 					{
+						float markWorldDia = (Config.Instance.markPrefab != null ? Config.Instance.markPrefab.transform.localScale.x : 0.002f) * hostScale * roleScale;
 						_ghostMark.SetActive(false);
-						_closingGhostMark.SetActive(true);
-						_closingGhostMark.transform.SetPositionAndRotation(_surfacePos, Quaternion.LookRotation(_surfaceNormal));
-						UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, _surfacePos, RayHoverHandleColor);
+						ShowCloseLoopVisual(_currentSpline, _surfacePos, _surfaceNormal, markWorldDia);
+						UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, _surfacePos, RayCloseLoopColor);
 						return;
 					}
 					else
 					{
+						HideCloseLoopVisual();
 						_ghostMark.SetActive(true);
-						_closingGhostMark.SetActive(false);
 						_ghostMark.transform.SetPositionAndRotation(_surfacePos, Quaternion.LookRotation(_surfaceNormal));
 						UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, rawHitPoint, RayIdleColor);
 						return;
 					}
 				}
 
+				HideCloseLoopVisual();
 				_ghostMark.SetActive(false);
-				_closingGhostMark.SetActive(false);
 				UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, rawHitPoint, RayIdleColor);
 				return;
 			}
 
 			// Stage 4 (ExtractedMeshes): restore normal ray so user can grab individual teeth freely
+			HideCloseLoopVisual();
 			_ghostMark.SetActive(false);
-			_closingGhostMark.SetActive(false);
 			UpdatePointerRayVisual(currentOrigin, false, Vector3.zero, Vector3.zero, RayIdleColor);
 			return;
 		}
 
-		// Standard BaseBuilder Planes & GumSkirt Spline: use normal ray
-		UpdatePointerRayVisual(currentOrigin, false, Vector3.zero, Vector3.zero, RayIdleColor);
-
+		// Standard BaseBuilder Planes & GumSkirt Spline
 		if (!segActive && _currentSpline != null && _hasSurfaceHit)
 		{
-			_ghostMark.transform.localScale = Config.Instance.ghostMarkPrefab.transform.localScale * _currentSpline.transform.lossyScale.x;
-			_closingGhostMark.transform.localScale = Config.Instance.closingGhostMarkPrefab.transform.localScale * _currentSpline.transform.lossyScale.x;
+			float hostScale = _currentSpline.transform.lossyScale.x;
+			_ghostMark.transform.localScale = Config.Instance.ghostMarkPrefab.transform.localScale * hostScale;
 
 			if (_surfaceIsClosingSnap)
 			{
+				float markWorldDia = (Config.Instance.markPrefab != null ? Config.Instance.markPrefab.transform.localScale.x : 0.002f) * hostScale;
 				_ghostMark.SetActive(false);
-				_closingGhostMark.SetActive(true);
-				_closingGhostMark.transform.SetPositionAndRotation(_surfacePos, Quaternion.LookRotation(_surfaceNormal));
+				ShowCloseLoopVisual(_currentSpline, _surfacePos, _surfaceNormal, markWorldDia);
+				UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, _surfacePos, RayCloseLoopColor);
 			}
 			else
 			{
+				HideCloseLoopVisual();
 				_ghostMark.SetActive(true);
-				_closingGhostMark.SetActive(false);
 				_ghostMark.transform.SetPositionAndRotation(_surfacePos, Quaternion.LookRotation(_surfaceNormal));
+				UpdatePointerRayVisual(currentOrigin, false, Vector3.zero, Vector3.zero, RayIdleColor);
 			}
 			return;
 		}
 
+		HideCloseLoopVisual();
+		UpdatePointerRayVisual(currentOrigin, false, Vector3.zero, Vector3.zero, RayIdleColor);
 		_ghostMark.SetActive(false);
-		_closingGhostMark.SetActive(false);
 	}
 
 	// =========================================================================

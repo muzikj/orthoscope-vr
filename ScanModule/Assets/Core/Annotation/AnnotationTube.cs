@@ -6,6 +6,10 @@ using UnityEngine;
 public class AnnotationTube : MonoBehaviour
 {
     private Mesh _mesh;
+    private Vector3[] _baseVertices;
+    private Vector3[] _radialOffsets;
+    private Vector3[] _animatedVertices;
+    private float _currentPulseScale = 1f;
 
     // helper struct to hold the exact position and rotation for each slice of the tube
     private struct OrientedPoint
@@ -34,6 +38,10 @@ public class AnnotationTube : MonoBehaviour
             Destroy(_mesh);
             _mesh = null;
         }
+
+        _baseVertices = null;
+        _radialOffsets = null;
+        _animatedVertices = null;
     }
 
     public void RenderTube(List<Vector3> points, bool bClosed)
@@ -43,12 +51,47 @@ public class AnnotationTube : MonoBehaviour
         if (points == null || points.Count < 2)
         {
             _mesh.Clear();
+            _baseVertices = null;
+            _radialOffsets = null;
+            _animatedVertices = null;
+            _currentPulseScale = 1f;
 
             return;
         }
 
         OrientedPoint[] path = CalculateParallelTransportPath(points);
         GenerateMeshGeometry(path, bClosed);
+    }
+
+    /// <summary>
+    /// Smoothly inflates or deflates the tube radius in-place around its spine with zero per-frame
+    /// heap allocations or raycasts (used to ping-pong pulse an open spline when snapping to close).
+    /// </summary>
+    public void SetPulseRadiusScale(float radiusScale)
+    {
+        radiusScale = Mathf.Max(0.1f, radiusScale);
+        if (_mesh == null || _baseVertices == null || _radialOffsets == null || _animatedVertices == null)
+            return;
+
+        if (Mathf.Approximately(radiusScale, _currentPulseScale))
+            return;
+
+        _currentPulseScale = radiusScale;
+
+        if (Mathf.Approximately(radiusScale, 1f))
+        {
+            _mesh.SetVertices(_baseVertices);
+            return;
+        }
+
+        float delta = radiusScale - 1f;
+        int count = _baseVertices.Length;
+        for (int i = 0; i < count; i++)
+        {
+            _animatedVertices[i] = _baseVertices[i] + (_radialOffsets[i] * delta);
+        }
+
+        _mesh.SetVertices(_animatedVertices);
     }
 
     private OrientedPoint[] CalculateParallelTransportPath(List<Vector3> points)
@@ -95,13 +138,20 @@ public class AnnotationTube : MonoBehaviour
 
     private void GenerateMeshGeometry(OrientedPoint[] path, bool bClosed)
     {
-        int ringCount = bClosed ? path.Length - 1: path.Length;
-        int verticesCount = ringCount * Config.Instance.splineRadialResolution;
+        int ringCount = bClosed ? path.Length - 1 : path.Length;
+        int radialRes = Config.Instance.splineRadialResolution;
+        int verticesCount = ringCount * radialRes;
 
         int stitchCount = bClosed ? ringCount : ringCount - 1;
-        int trianglesCount = stitchCount * Config.Instance.splineRadialResolution * 6;
+        int trianglesCount = stitchCount * radialRes * 6;
 
-        Vector3[] vertices = new Vector3[verticesCount];
+        if (_baseVertices == null || _baseVertices.Length != verticesCount)
+        {
+            _baseVertices = new Vector3[verticesCount];
+            _radialOffsets = new Vector3[verticesCount];
+            _animatedVertices = new Vector3[verticesCount];
+        }
+
         int[] triangles = new int[trianglesCount];
 
         float radiusMult = (TryGetComponent<AnnotationManager>(out var mgr) && mgr.role == AnnotationManager.SplineRole.ToothMargin)
@@ -114,12 +164,14 @@ public class AnnotationTube : MonoBehaviour
         {
             Vector3 right = Vector3.Cross(path[i].Up, path[i].Forward).normalized;
 
-            for (int j = 0; j < Config.Instance.splineRadialResolution; j++)
+            for (int j = 0; j < radialRes; j++)
             {
-                float angle = (float)j / Config.Instance.splineRadialResolution * Mathf.PI * 2f;
-                Vector3 localPos = (Mathf.Cos(angle) * right + Mathf.Sin(angle) * path[i].Up) * actualRadius;
+                float angle = (float)j / radialRes * Mathf.PI * 2f;
+                Vector3 radialOffset = (Mathf.Cos(angle) * right + Mathf.Sin(angle) * path[i].Up) * actualRadius;
 
-                vertices[i * Config.Instance.splineRadialResolution + j] = path[i].Position + localPos;
+                int vIdx = i * radialRes + j;
+                _radialOffsets[vIdx] = radialOffset;
+                _baseVertices[vIdx] = path[i].Position + radialOffset;
             }
         }
 
@@ -127,23 +179,22 @@ public class AnnotationTube : MonoBehaviour
         int triIndex = 0;
         for (int i = 0; i < stitchCount; i++)
         {
-            for (int j = 0; j < Config.Instance.splineRadialResolution; j++)
+            for (int j = 0; j < radialRes; j++)
             {
-                int current = i * Config.Instance.splineRadialResolution + j;
-                int currentPlus1 = i * Config.Instance.splineRadialResolution + ((j + 1) % Config.Instance.splineRadialResolution);
-                
-                
+                int current = i * radialRes + j;
+                int currentPlus1 = i * radialRes + ((j + 1) % radialRes);
+
                 int next, nextPlus1;
 
                 if (bClosed && i == ringCount - 1) // if it's closed and we're at the last ring, wrap around to the first ring for stitching
                 {
                     next = j;
-                    nextPlus1 = (j + 1) % Config.Instance.splineRadialResolution;
+                    nextPlus1 = (j + 1) % radialRes;
                 }
                 else
                 {
-                    next = current + Config.Instance.splineRadialResolution;
-                    nextPlus1 = next - j + ((j + 1) % Config.Instance.splineRadialResolution);
+                    next = current + radialRes;
+                    nextPlus1 = next - j + ((j + 1) % radialRes);
                 }
 
                 triangles[triIndex++] = current;
@@ -156,8 +207,9 @@ public class AnnotationTube : MonoBehaviour
             }
         }
 
+        _currentPulseScale = 1f;
         _mesh.Clear();
-        _mesh.SetVertices(vertices);
+        _mesh.SetVertices(_baseVertices);
         _mesh.SetTriangles(triangles, 0);
         _mesh.RecalculateNormals();
         _mesh.RecalculateBounds();
