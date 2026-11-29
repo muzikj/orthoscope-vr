@@ -108,21 +108,28 @@ public class ToothData
 	{
 		if (segmentedToothObject != null)
 		{
-			Mesh ownedMesh = null;
+			Mesh ownedVisualMesh = null;
+			Mesh ownedColliderMesh = null;
+
 			if (segmentedToothObject.TryGetComponent<MeshFilter>(out var mf))
 			{
-				ownedMesh = mf.sharedMesh;
+				ownedVisualMesh = mf.sharedMesh;
 				mf.sharedMesh = null;
 			}
 			if (segmentedToothObject.TryGetComponent<MeshCollider>(out var mc))
 			{
+				ownedColliderMesh = mc.sharedMesh;
 				mc.sharedMesh = null;
 			}
 
 			UnityEngine.Object.Destroy(segmentedToothObject);
-			if (ownedMesh != null)
+			if (ownedColliderMesh != null && ownedColliderMesh != ownedVisualMesh)
 			{
-				UnityEngine.Object.Destroy(ownedMesh);
+				UnityEngine.Object.Destroy(ownedColliderMesh);
+			}
+			if (ownedVisualMesh != null)
+			{
+				UnityEngine.Object.Destroy(ownedVisualMesh);
 			}
 			segmentedToothObject = null;
 		}

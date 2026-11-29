@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
@@ -71,6 +72,12 @@ public class ScanController : MonoBehaviour
 	private MeshRenderer _renderer;
 	private XRGrabInteractable _grabInteractable;
 
+	private Material _baseMaterialOverride;
+	private Material _runtimeDefaultMat;
+	private Material _runtimeDefaultSource;
+	private Material _runtimeHighlightedMat;
+	private Material _runtimeHighlightedSource;
+
 	public Vector3 OriginalPosition { get; private set; }
 	public Vector3 OriginalScale { get; private set; }
 	public Quaternion OriginalRotation { get; private set; }
@@ -99,13 +106,7 @@ public class ScanController : MonoBehaviour
 
 	private void Start()
 	{
-		MakeDefault();
-
-		// make culling double-sided
-		if (_renderer.material.HasProperty("_Cull"))
-		{
-			_renderer.material.SetFloat("_Cull", 0f);
-		}
+		ApplySelectionMaterial();
 	}
 
 	private void Update()
@@ -177,6 +178,17 @@ public class ScanController : MonoBehaviour
 		}
 
 		ToothSegmentationManager.Instance?.HandleScanDestroyed(this);
+
+		if (_runtimeDefaultMat != null)
+		{
+			Destroy(_runtimeDefaultMat);
+			_runtimeDefaultMat = null;
+		}
+		if (_runtimeHighlightedMat != null)
+		{
+			Destroy(_runtimeHighlightedMat);
+			_runtimeHighlightedMat = null;
+		}
 	}
 
 	private void OnTriggerPulled(ActivateEventArgs args)
@@ -203,40 +215,78 @@ public class ScanController : MonoBehaviour
 		Debug.Log($"Context Menu toggled ON for: {gameObject.name}!");
 	}
 
+	/// <summary>
+	/// Sets a resting base material override (e.g., Stage 4 segmented gingiva) while preserving
+	/// selection state: if currently Selected, the scan stays highlighted until deselected.
+	/// </summary>
+	public void SetBaseMaterialOverride(Material overrideMat)
+	{
+		_baseMaterialOverride = overrideMat;
+		ApplySelectionMaterial();
+	}
+
+	public void ClearBaseMaterialOverride()
+	{
+		_baseMaterialOverride = null;
+		ApplySelectionMaterial();
+	}
+
 	private void ToggleSelection(bool? forceSelected = null)
 	{
 		Selected = forceSelected ?? !Selected;
+		ApplySelectionMaterial();
+	}
+
+	private void ApplySelectionMaterial()
+	{
+		if (_renderer == null) return;
 
 		if (Selected)
 		{
-			MakeHighlighted();
+			Material hiMat = (modelTheme != null)
+				? GetOrCreateDoubleSidedMaterial(modelTheme.highlightedMaterial, ref _runtimeHighlightedSource, ref _runtimeHighlightedMat)
+				: null;
+			if (hiMat != null)
+			{
+				_renderer.sharedMaterial = hiMat;
+			}
+		}
+		else if (_baseMaterialOverride != null)
+		{
+			_renderer.sharedMaterial = _baseMaterialOverride;
 		}
 		else
 		{
-			MakeDefault();
+			Material defMat = (modelTheme != null)
+				? GetOrCreateDoubleSidedMaterial(modelTheme.defaultMaterial, ref _runtimeDefaultSource, ref _runtimeDefaultMat)
+				: null;
+			if (defMat != null)
+			{
+				_renderer.sharedMaterial = defMat;
+			}
 		}
 	}
 
-	private void MakeHighlighted()
+	private static Material GetOrCreateDoubleSidedMaterial(Material source, ref Material cachedSource, ref Material cachedClone)
 	{
-		if (modelTheme != null && modelTheme.highlightedMaterial != null)
+		if (source == null) return null;
+
+		if (cachedClone == null || cachedSource != source)
 		{
-			float currentCull = _renderer.material.HasProperty("_Cull") ? _renderer.material.GetFloat("_Cull") : 2f;
-
-			_renderer.sharedMaterial = modelTheme.highlightedMaterial;
-			_renderer.material.SetFloat("_Cull", currentCull);
+			if (cachedClone != null) Destroy(cachedClone);
+			cachedSource = source;
+			cachedClone = new Material(source)
+			{
+				name = source.name + "_ScanDoubleSided"
+			};
+			if (cachedClone.HasProperty("_Cull")) cachedClone.SetFloat("_Cull", (float)CullMode.Off);
+			if (cachedClone.HasProperty("_CullMode")) cachedClone.SetFloat("_CullMode", (float)CullMode.Off);
+			if (cachedClone.HasProperty("_RenderFace")) cachedClone.SetFloat("_RenderFace", 0f);
+			if (cachedClone.HasProperty("_DoubleSidedEnable")) cachedClone.SetFloat("_DoubleSidedEnable", 1f);
+			cachedClone.doubleSidedGI = true;
 		}
-	}
 
-	private void MakeDefault()
-	{
-		if (modelTheme != null && modelTheme.defaultMaterial != null)
-		{
-			float currentCull = _renderer.material.HasProperty("_Cull") ? _renderer.material.GetFloat("_Cull") : 2f;
-
-			_renderer.sharedMaterial = modelTheme.defaultMaterial;
-			_renderer.material.SetFloat("_Cull", currentCull);
-		}
+		return cachedClone;
 	}
 
 	private void HandleDeleteRequested()

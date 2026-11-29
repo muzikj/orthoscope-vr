@@ -27,6 +27,7 @@ namespace ScanModule.Segmentation
 			public Material doubleSidedOriginalMaterial;
 			public Vector3 archUpLocal;
 			public MeshCollider tightGrabCollider;
+			public Mesh doubleSidedGrabMesh;
 			public XRBaseInteractable.MovementType originalMovementType;
 			public bool hasSavedMovementType;
 		}
@@ -149,6 +150,45 @@ namespace ScanModule.Segmentation
 			return scan.GetComponentInChildren<MeshCollider>();
 		}
 
+		/// <summary>
+		/// Builds or updates a double-sided collision-only Mesh for the Stage 4 tight grab MeshCollider
+		/// so VR Grab (G) works from both the front and the hollow underside of the remaining gingiva.
+		/// Caller is responsible for baking the returned Mesh on a background thread before assigning it.
+		/// </summary>
+		public Mesh PrepareDoubleSidedGrabMesh(ScanController scan, Vector3[] vertices, int[] triangles)
+		{
+			if (scan == null || vertices == null || triangles == null || triangles.Length < 3)
+				return null;
+			if (!_scanBackups.TryGetValue(scan, out OriginalScanBackup backup))
+				return null;
+
+			int srcLen = triangles.Length;
+			int[] doubleTris = new int[srcLen * 2];
+			Array.Copy(triangles, 0, doubleTris, 0, srcLen);
+			for (int i = 0; i < srcLen; i += 3)
+			{
+				doubleTris[srcLen + i] = triangles[i];
+				doubleTris[srcLen + i + 1] = triangles[i + 2];
+				doubleTris[srcLen + i + 2] = triangles[i + 1];
+			}
+
+			if (backup.doubleSidedGrabMesh == null)
+			{
+				backup.doubleSidedGrabMesh = new Mesh
+				{
+					name = $"{scan.name}_DoubleSidedGrabCollision"
+				};
+			}
+
+			Mesh grabMesh = backup.doubleSidedGrabMesh;
+			grabMesh.Clear();
+			grabMesh.indexFormat = vertices.Length > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16;
+			grabMesh.SetVertices(vertices);
+			grabMesh.SetTriangles(doubleTris, 0);
+			grabMesh.RecalculateBounds();
+			return grabMesh;
+		}
+
 		public void SetScanTightMeshGrabCollider(ScanController scan, bool useTightMeshCollider)
 		{
 			if (scan == null || !_scanBackups.TryGetValue(scan, out OriginalScanBackup backup)) return;
@@ -167,10 +207,14 @@ namespace ScanModule.Segmentation
 					backup.tightGrabCollider.convex = false;
 				}
 
-				if (mf != null && mf.sharedMesh != null)
+				Mesh targetGrabMesh = backup.doubleSidedGrabMesh != null
+					? backup.doubleSidedGrabMesh
+					: (mf != null ? mf.sharedMesh : null);
+
+				if (targetGrabMesh != null)
 				{
 					backup.tightGrabCollider.sharedMesh = null;
-					backup.tightGrabCollider.sharedMesh = mf.sharedMesh;
+					backup.tightGrabCollider.sharedMesh = targetGrabMesh;
 				}
 				backup.tightGrabCollider.enabled = true;
 
@@ -260,7 +304,10 @@ namespace ScanModule.Segmentation
 				if (col != null) col.sharedMesh = m;
 			}
 
-			if (mr != null && backup.originalMaterial != null)
+			ReleaseDoubleSidedGrabMesh(backup);
+
+			scan.ClearBaseMaterialOverride();
+			if (!scan.Selected && scan.modelTheme == null && mr != null && backup.originalMaterial != null)
 			{
 				mr.sharedMaterial = backup.originalMaterial;
 			}
@@ -271,6 +318,7 @@ namespace ScanModule.Segmentation
 			if (scan == null) return;
 			if (_scanBackups.TryGetValue(scan, out OriginalScanBackup backup))
 			{
+				ReleaseDoubleSidedGrabMesh(backup);
 				if (backup.doubleSidedOriginalMaterial != null)
 				{
 					UnityEngine.Object.Destroy(backup.doubleSidedOriginalMaterial);
@@ -284,6 +332,7 @@ namespace ScanModule.Segmentation
 		{
 			foreach (var kvp in _scanBackups)
 			{
+				ReleaseDoubleSidedGrabMesh(kvp.Value);
 				if (kvp.Value.doubleSidedOriginalMaterial != null)
 				{
 					UnityEngine.Object.Destroy(kvp.Value.doubleSidedOriginalMaterial);
@@ -291,6 +340,20 @@ namespace ScanModule.Segmentation
 				}
 			}
 			_scanBackups.Clear();
+		}
+
+		private static void ReleaseDoubleSidedGrabMesh(OriginalScanBackup backup)
+		{
+			if (backup == null) return;
+			if (backup.tightGrabCollider != null && backup.tightGrabCollider.sharedMesh == backup.doubleSidedGrabMesh)
+			{
+				backup.tightGrabCollider.sharedMesh = null;
+			}
+			if (backup.doubleSidedGrabMesh != null)
+			{
+				UnityEngine.Object.Destroy(backup.doubleSidedGrabMesh);
+				backup.doubleSidedGrabMesh = null;
+			}
 		}
 
 		private static Vector3 ComputeTrueArchOcclusalUpLocal(ScanController scan, Mesh mesh, Vector3[] verts, Vector3[] normals)

@@ -9,7 +9,7 @@ public static class MeshTopologyUtil
 		public int v1, v2;
 		public Edge(int a, int b) { v1 = Mathf.Min(a, b); v2 = Mathf.Max(a, b); }
 		public readonly bool Equals(Edge other) => v1 == other.v1 && v2 == other.v2;
-		public override readonly int GetHashCode() => (v1 * 397) ^ v2;
+		public override readonly int GetHashCode() => HashCode.Combine(v1, v2);
 	}
 
 	/// <summary>
@@ -76,18 +76,16 @@ public static class MeshTopologyUtil
 			}
 		}
 
-		// chain edges into continuous loops
+		// chain edges into continuous loops using exact directed-edge keys (zero hash-collision breakouts)
 		List<List<int>> loops = new();
-		HashSet<int> visitedEdges = new();
+		HashSet<(int from, int to)> visitedEdges = new();
 
 		foreach (int startNode in boundaryLinks.Keys)
 		{
 			// try starting a new loop from each available outgoing edge
 			foreach (int initialNextNode in boundaryLinks[startNode])
 			{
-				// unique hash for the directed edge to ensure we don't walk the same path twice
-				int initialEdgeHash = (startNode * 397) ^ initialNextNode;
-				if (visitedEdges.Contains(initialEdgeHash)) continue;
+				if (visitedEdges.Contains((startNode, initialNextNode))) continue;
 
 				List<int> currentLoop = new();
 				int curr = startNode;
@@ -95,12 +93,9 @@ public static class MeshTopologyUtil
 
 				while (true)
 				{
-					int edgeHash = (curr * 397) ^ next;
-					if (visitedEdges.Contains(edgeHash)) break; // we have closed the loop
+					if (!visitedEdges.Add((curr, next))) break; // we have closed the loop
 
-					visitedEdges.Add(edgeHash);
 					currentLoop.Add(curr);
-
 					curr = next;
 
 					// find the next unvisited outgoing edge from the current node
@@ -109,8 +104,7 @@ public static class MeshTopologyUtil
 					{
 						foreach (int potentialNext in nextNodes)
 						{
-							int nextEdgeHash = (curr * 397) ^ potentialNext;
-							if (!visitedEdges.Contains(nextEdgeHash))
+							if (!visitedEdges.Contains((curr, potentialNext)))
 							{
 								next = potentialNext;
 								foundNext = true;
@@ -140,16 +134,25 @@ public static class MeshTopologyUtil
 	}
 
 	/// <summary>
-	/// Seals the cervical root opening of an extracted tooth mesh using its longest boundary loop
-	/// so the resulting tooth is a closed manifold solid.
+	/// Seals the cervical root opening of an extracted tooth mesh using its longest boundary loop.
+	/// Duplicates the rim ring for the cap fan so the 90-degree cervical edge has crisp split normals
+	/// (preserving intact crown wall normals with zero dark shading seam) and true averaged rim color.
 	/// </summary>
-	public static void CapToothBottomOpening(List<Vector3> verts, List<int> tris, List<Color> colors, bool hasColors)
+	public static void CapToothBottomOpening(
+		List<Vector3> verts,
+		List<int> tris,
+		List<Color> colors,
+		bool hasColors,
+		List<Vector3> normals = null,
+		bool hasNormals = false,
+		List<Vector2> uvs = null,
+		bool hasUvs = false)
 	{
 		List<int> rimLoop = GetLongestBoundaryLoop(tris.ToArray());
 		if (rimLoop.Count < 3) return;
 
 		Vector3 rimCentroid = Vector3.zero;
-		Color avgColor = Color.white;
+		Color avgColor = hasColors ? Color.clear : Color.white;
 
 		foreach (int vIdx in rimLoop)
 		{
@@ -159,17 +162,40 @@ public static class MeshTopologyUtil
 		rimCentroid /= rimLoop.Count;
 		if (hasColors) avgColor /= rimLoop.Count;
 
+		// Compute flat cap normal matching the cap fan's winding (next -> curr -> center)
+		Vector3 capNormalSum = Vector3.zero;
+		for (int i = 0; i < rimLoop.Count; i++)
+		{
+			Vector3 vCurr = verts[rimLoop[i]];
+			Vector3 vNext = verts[rimLoop[(i + 1) % rimLoop.Count]];
+			capNormalSum += Vector3.Cross(vCurr - vNext, rimCentroid - vNext);
+		}
+		Vector3 capNormal = capNormalSum.sqrMagnitude > 1e-10f ? capNormalSum.normalized : Vector3.down;
+
+		// Duplicate rim vertices so the cap's flat normal never blends across the 90-degree crown wall seam
+		int capRimStart = verts.Count;
+		for (int i = 0; i < rimLoop.Count; i++)
+		{
+			int origV = rimLoop[i];
+			verts.Add(verts[origV]);
+			if (hasColors && colors != null) colors.Add(colors[origV]);
+			if (hasNormals && normals != null) normals.Add(capNormal);
+			if (hasUvs && uvs != null) uvs.Add(origV < uvs.Count ? uvs[origV] : Vector2.zero);
+		}
+
 		int centerVertIdx = verts.Count;
 		verts.Add(rimCentroid);
-		if (hasColors) colors.Add(avgColor);
+		if (hasColors && colors != null) colors.Add(avgColor);
+		if (hasNormals && normals != null) normals.Add(capNormal);
+		if (hasUvs && uvs != null) uvs.Add(Vector2.zero);
 
 		for (int i = 0; i < rimLoop.Count; i++)
 		{
-			int curr = rimLoop[i];
-			int next = rimLoop[(i + 1) % rimLoop.Count];
+			int capCurr = capRimStart + i;
+			int capNext = capRimStart + ((i + 1) % rimLoop.Count);
 			// Reverse winding relative to boundary edge so cap normal faces root-ward
-			tris.Add(next);
-			tris.Add(curr);
+			tris.Add(capNext);
+			tris.Add(capCurr);
 			tris.Add(centerVertIdx);
 		}
 	}

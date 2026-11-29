@@ -8,6 +8,7 @@ public class SegmentedToothController : MonoBehaviour
 	public Vector3 InitialLocalPosition { get; private set; }
 	public Quaternion InitialLocalRotation { get; private set; }
 
+	private ScanController _parentScan;
 	private XRGrabInteractable _grab;
 
 	public void Initialize(int fdiNumber, Vector3 initialLocalPos)
@@ -15,6 +16,7 @@ public class SegmentedToothController : MonoBehaviour
 		FdiNumber = fdiNumber;
 		InitialLocalPosition = initialLocalPos;
 		InitialLocalRotation = Quaternion.identity;
+		_parentScan = GetComponentInParent<ScanController>();
 
 		_grab = GetComponent<XRGrabInteractable>();
 		if (_grab != null)
@@ -49,6 +51,9 @@ public class SegmentedToothController : MonoBehaviour
 
 	private void HandleResetRequested()
 	{
+		if (_parentScan == null) _parentScan = GetComponentInParent<ScanController>();
+		if (_parentScan != null && !_parentScan.Selected) return;
+
 		transform.SetLocalPositionAndRotation(InitialLocalPosition, InitialLocalRotation);
 	}
 }

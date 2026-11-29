@@ -301,18 +301,36 @@ public class AnnotationManager : MonoBehaviour
 	private Vector3 ProjectOntoSurface(Vector3 localPoint, Vector3 localNormal)
 	{
 		Vector3 worldPoint = transform.TransformPoint(localPoint);
-		Vector3 worldNormal = transform.TransformDirection(localNormal);
+		Vector3 worldNormal = transform.TransformDirection(localNormal).normalized;
+		if (worldNormal.sqrMagnitude < 1e-6f) worldNormal = Vector3.up;
 
-		float projDist = (role == SplineRole.ToothMargin)
+		float scaleRatio = (Config.Instance != null && Config.Instance.scanScale > 1e-6f)
+			? Mathf.Max(transform.lossyScale.x / Config.Instance.scanScale, 0.05f)
+			: 1f;
+
+		float baseProjDist = (role == SplineRole.ToothMargin)
 			? Config.Instance.toothProjectionDistance
 			: Config.Instance.projectionDistance;
+
+		float projDist = baseProjDist * scaleRatio;
+		float surfaceOffset = Config.Instance.splineSurfaceOffset * scaleRatio;
 
 		Vector3 rayStart = worldPoint + (worldNormal * projDist);
 		if (Physics.Raycast(rayStart, -worldNormal, out RaycastHit hit, projDist * 2f, Config.Instance.scanRaycastLayer))
 		{
-			Vector3 surfacePoint = hit.point + (hit.normal * Config.Instance.splineSurfaceOffset);
+			Vector3 surfacePoint = hit.point + (hit.normal * surfaceOffset);
 			return transform.InverseTransformPoint(surfacePoint);
 		}
+
+		// Wider fallback ray catches sharp convex/concave curves where Catmull-Rom bows slightly past projDist
+		float fallbackDist = projDist * 2.5f;
+		Vector3 fallbackStart = worldPoint + (worldNormal * fallbackDist);
+		if (Physics.Raycast(fallbackStart, -worldNormal, out hit, fallbackDist * 2f, Config.Instance.scanRaycastLayer))
+		{
+			Vector3 surfacePoint = hit.point + (hit.normal * surfaceOffset);
+			return transform.InverseTransformPoint(surfacePoint);
+		}
+
 		return localPoint;
 	}
 

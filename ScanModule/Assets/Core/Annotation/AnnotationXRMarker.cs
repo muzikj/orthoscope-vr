@@ -363,10 +363,56 @@ public class AnnotationXRMarker : MonoBehaviour
 		_hasSavedHoverScale = false;
 	}
 
-	private bool TryFindHoveredEditablePoint(Vector3 rayOrigin, Vector3 rayDir, bool segActive, SegmentationStage segStage, out EditablePointTarget target)
+	private static float GetScanScaleRatio(ScanController scan)
+	{
+		if (scan == null || Config.Instance == null || Config.Instance.scanScale <= 1e-6f)
+			return 1f;
+		return Mathf.Max(scan.transform.lossyScale.x / Config.Instance.scanScale, 0.05f);
+	}
+
+	private static float GetScaledSurfaceOffset(ScanController scan)
+	{
+		return Config.Instance.splineSurfaceOffset * GetScanScaleRatio(scan);
+	}
+
+	private static bool RaycastScanIncludingBackfaces(Vector3 rayOrigin, Vector3 rayDir, float maxDist, out RaycastHit hit)
+	{
+		bool prevBackfaces = Physics.queriesHitBackfaces;
+		Physics.queriesHitBackfaces = true;
+		try
+		{
+			return Physics.Raycast(rayOrigin, rayDir, out hit, maxDist, Config.Instance.scanRaycastLayer);
+		}
+		finally
+		{
+			Physics.queriesHitBackfaces = prevBackfaces;
+		}
+	}
+
+	private static bool IsWorldPointOccludedByScan(Vector3 rayOrigin, Vector3 pointWorldPos, float clearance)
+	{
+		Vector3 toPoint = pointWorldPos - rayOrigin;
+		float dist = toPoint.magnitude;
+		float checkDist = dist - clearance;
+		if (checkDist <= 1e-4f) return false;
+
+		return RaycastScanIncludingBackfaces(rayOrigin, toPoint / dist, checkDist, out _);
+	}
+
+	private bool TryFindHoveredEditablePoint(
+		Vector3 rayOrigin, Vector3 rayDir, bool segActive, SegmentationStage segStage,
+		bool hasSurfaceHit, float surfaceHitDist, float surfaceScaleRatio,
+		out EditablePointTarget target)
 	{
 		target = default;
-		float maxDist = Config.Instance.raycastMaxDistance;
+		float frontGrace = (segActive && segStage == SegmentationStage.DefineBounds)
+			? (0.0018f * surfaceScaleRatio)
+			: (0.0030f * surfaceScaleRatio);
+		float maxDist = hasSurfaceHit
+			? Mathf.Min(Config.Instance.raycastMaxDistance, surfaceHitDist + frontGrace)
+			: Config.Instance.raycastMaxDistance;
+
+		bool found = false;
 
 		if (segActive)
 		{
@@ -384,12 +430,10 @@ public class AnnotationXRMarker : MonoBehaviour
 						flag = isDistal,
 						markObj = markObj
 					};
-					return true;
+					found = true;
 				}
-				return false;
 			}
-
-			if (segStage == SegmentationStage.DefineBounds)
+			else if (segStage == SegmentationStage.DefineBounds)
 			{
 				if (ToothSegmentationManager.Instance.TryRaycastToothMarginPoint(
 					rayOrigin, rayDir, maxDist,
@@ -404,17 +448,13 @@ public class AnnotationXRMarker : MonoBehaviour
 						pointIndex = ptIdx,
 						markObj = markObj
 					};
-					return true;
+					found = true;
 				}
-				return false;
 			}
-
-			return false;
 		}
-
-		// BaseBuilder: Occlusal (3) & Sagittal (2) planar points
-		if (IsMarkingPlanes && BaseBuilder.Instance != null)
+		else if (IsMarkingPlanes && BaseBuilder.Instance != null)
 		{
+			// BaseBuilder: Occlusal (3) & Sagittal (2) planar points
 			if (BaseBuilder.Instance.TryRaycastPlanarPoint(
 				rayOrigin, rayDir, maxDist,
 				out bool isSagittal, out int ptIdx, out _, out _, out GameObject markObj))
@@ -427,37 +467,48 @@ public class AnnotationXRMarker : MonoBehaviour
 					flag = isSagittal,
 					markObj = markObj
 				};
-				return true;
+				found = true;
 			}
-			return false;
+		}
+		else
+		{
+			// BaseBuilder: GumSkirt outline spline points (open OR closed)
+			AnnotationManager[] splines = FindObjectsByType<AnnotationManager>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+			float bestDist = float.MaxValue;
+			float bestPerpSq = float.MaxValue;
+
+			foreach (var sp in splines)
+			{
+				if (sp == null || sp.role != AnnotationManager.SplineRole.GumSkirt) continue;
+				if (sp.TryRaycastPoint(rayOrigin, rayDir, maxDist, out int idx, out float dist, out float perpSq, out GameObject markObj))
+				{
+					bool isBetter = !found || (Mathf.Abs(dist - bestDist) < 0.025f ? perpSq < bestPerpSq : dist < bestDist);
+					if (isBetter)
+					{
+						found = true;
+						bestDist = dist;
+						bestPerpSq = perpSq;
+						target = new EditablePointTarget
+						{
+							kind = EditablePointKind.BaseGumSpline,
+							scan = sp.GetComponentInParent<ScanController>(),
+							spline = sp,
+							pointIndex = idx,
+							markObj = markObj
+						};
+					}
+				}
+			}
 		}
 
-		// BaseBuilder: GumSkirt outline spline points (open OR closed)
-		AnnotationManager[] splines = FindObjectsByType<AnnotationManager>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-		float bestDist = float.MaxValue;
-		float bestPerpSq = float.MaxValue;
-		bool found = false;
-
-		foreach (var sp in splines)
+		if (found && target.markObj != null)
 		{
-			if (sp == null || sp.role != AnnotationManager.SplineRole.GumSkirt) continue;
-			if (sp.TryRaycastPoint(rayOrigin, rayDir, maxDist, out int idx, out float dist, out float perpSq, out GameObject markObj))
+			float markScaleRatio = GetScanScaleRatio(target.scan);
+			float clearance = Mathf.Max(target.markObj.transform.lossyScale.x * 0.75f, 0.0008f * markScaleRatio);
+			if (IsWorldPointOccludedByScan(rayOrigin, target.markObj.transform.position, clearance))
 			{
-				bool isBetter = !found || (Mathf.Abs(dist - bestDist) < 0.025f ? perpSq < bestPerpSq : dist < bestDist);
-				if (isBetter)
-				{
-					found = true;
-					bestDist = dist;
-					bestPerpSq = perpSq;
-					target = new EditablePointTarget
-					{
-						kind = EditablePointKind.BaseGumSpline,
-						scan = sp.GetComponentInParent<ScanController>(),
-						spline = sp,
-						pointIndex = idx,
-						markObj = markObj
-					};
-				}
+				target = default;
+				return false;
 			}
 		}
 
@@ -602,11 +653,18 @@ public class AnnotationXRMarker : MonoBehaviour
 			{
 				if (Physics.Raycast(currentOrigin.position, currentOrigin.forward, out RaycastHit dragHit, Config.Instance.raycastMaxDistance, Config.Instance.scanRaycastLayer))
 				{
-					ScanController dragScan = dragHit.collider.GetComponentInParent<ScanController>();
-					if (_draggedPoint.scan == null || dragScan == _draggedPoint.scan)
+					bool dragOccludedByBackface = RaycastScanIncludingBackfaces(
+						currentOrigin.position, currentOrigin.forward, dragHit.distance, out RaycastHit dragOccHit)
+						&& dragOccHit.distance < dragHit.distance - 1e-4f;
+
+					if (!dragOccludedByBackface)
 					{
-						Vector3 newPos = dragHit.point + (dragHit.normal * Config.Instance.splineSurfaceOffset);
-						MoveDraggedPoint(newPos, dragHit.normal);
+						ScanController dragScan = dragHit.collider.GetComponentInParent<ScanController>();
+						if (_draggedPoint.scan == null || dragScan == _draggedPoint.scan)
+						{
+							Vector3 newPos = dragHit.point + (dragHit.normal * GetScaledSurfaceOffset(dragScan));
+							MoveDraggedPoint(newPos, dragHit.normal);
+						}
 					}
 				}
 
@@ -622,6 +680,28 @@ public class AnnotationXRMarker : MonoBehaviour
 
 		bool segActive = IsSegmentingTeeth;
 		SegmentationStage segStage = segActive ? ToothSegmentationManager.Instance.CurrentStage : SegmentationStage.Inactive;
+
+		// Raycast the scan surface (front-only for valid placement, plus double-sided for occlusion)
+		// so Stage 1-3 & BaseBuilder hover checks and clicks never x-ray through front OR hollow back faces.
+		bool hasFrontSurfaceHit = Physics.Raycast(
+			currentOrigin.position,
+			currentOrigin.forward,
+			out RaycastHit hit,
+			Config.Instance.raycastMaxDistance,
+			Config.Instance.scanRaycastLayer);
+
+		bool hasOcclusionHit = RaycastScanIncludingBackfaces(
+			currentOrigin.position,
+			currentOrigin.forward,
+			Config.Instance.raycastMaxDistance,
+			out RaycastHit occlusionHit);
+
+		bool frontOccludedByBackface = hasFrontSurfaceHit && hasOcclusionHit && (occlusionHit.distance < hit.distance - 1e-4f);
+		bool hasRawSurfaceHit = hasFrontSurfaceHit && !frontOccludedByBackface;
+
+		ScanController rawHitScan = hasRawSurfaceHit ? hit.collider.GetComponentInParent<ScanController>() : null;
+		ScanController occlusionHitScan = hasOcclusionHit ? occlusionHit.collider.GetComponentInParent<ScanController>() : null;
+		float surfaceScaleRatio = GetScanScaleRatio(hasRawSurfaceHit ? rawHitScan : occlusionHitScan);
 
 		// Stage 2 (EditAxes): prioritize direct pointer hover & trigger-drag on Red Axis Handles
 		if (segActive && segStage == SegmentationStage.EditAxes)
@@ -648,23 +728,33 @@ public class AnnotationXRMarker : MonoBehaviour
 				}
 			}
 
+			float axisMaxDist = hasOcclusionHit
+				? Mathf.Min(Config.Instance.raycastMaxDistance, occlusionHit.distance + (0.005f * surfaceScaleRatio))
+				: Config.Instance.raycastMaxDistance;
+
 			if (ToothSegmentationManager.Instance.TryRaycastAxisHandle(
-				currentOrigin.position, currentOrigin.forward, Config.Instance.raycastMaxDistance,
+				currentOrigin.position, currentOrigin.forward, axisMaxDist,
 				out ToothAxisHandle hitHandle, out float hitDist))
 			{
-				_hoveredAxisHandle = hitHandle;
-				_axisDragDistance = hitDist;
-				_hoveredScan = hitHandle.Scan;
-				_currentSpline = null;
-				_hasSurfaceHit = false;
-				_surfaceIsClosingSnap = false;
-				ToothSegmentationManager.Instance.SetHoveredAxisHandle(hitHandle.FdiNumber);
-				_ghostMark.SetActive(false);
-				_closingGhostMark.SetActive(false);
-				UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, hitHandle.transform.position, RayHoverHandleColor);
-				return;
+				float handleScaleRatio = GetScanScaleRatio(hitHandle.Scan);
+				float handleClearance = Mathf.Max(hitHandle.transform.lossyScale.x * 0.75f, 0.002f * handleScaleRatio);
+				if (!IsWorldPointOccludedByScan(currentOrigin.position, hitHandle.transform.position, handleClearance))
+				{
+					_hoveredAxisHandle = hitHandle;
+					_axisDragDistance = hitDist;
+					_hoveredScan = hitHandle.Scan;
+					_currentSpline = null;
+					_hasSurfaceHit = false;
+					_surfaceIsClosingSnap = false;
+					ToothSegmentationManager.Instance.SetHoveredAxisHandle(hitHandle.FdiNumber);
+					_ghostMark.SetActive(false);
+					_closingGhostMark.SetActive(false);
+					UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, hitHandle.transform.position, RayHoverHandleColor);
+					return;
+				}
 			}
-			else if (_hoveredAxisHandle != null)
+
+			if (_hoveredAxisHandle != null)
 			{
 				_hoveredAxisHandle = null;
 				ToothSegmentationManager.Instance.SetHoveredAxisHandle(-1);
@@ -680,24 +770,25 @@ public class AnnotationXRMarker : MonoBehaviour
 			}
 		}
 
-		// Raycast scan surface first so we know current scan, spline, and closing-loop snap state
+		// Resolve scan surface hit state (scan, active spline, and closing-loop snap state)
 		_hasSurfaceHit = false;
 		_hoveredScan = null;
 		_currentSpline = null;
 		_surfaceIsClosingSnap = false;
 		Vector3 rawHitPoint = Vector3.zero;
 
-		if (Physics.Raycast(currentOrigin.position, currentOrigin.forward, out RaycastHit hit, Config.Instance.raycastMaxDistance, Config.Instance.scanRaycastLayer))
+		if (hasRawSurfaceHit)
 		{
-			_hoveredScan = hit.collider.GetComponentInParent<ScanController>();
+			_hoveredScan = rawHitScan;
 			rawHitPoint = hit.point;
+			float scaledSurfaceOffset = GetScaledSurfaceOffset(_hoveredScan);
 
 			if (segActive && _hoveredScan != null && ToothSegmentationManager.Instance.IsScanInActiveContext(_hoveredScan))
 			{
 				if (segStage == SegmentationStage.MarkPairs || segStage == SegmentationStage.EditAxes)
 				{
 					_hasSurfaceHit = true;
-					_surfacePos = hit.point + (hit.normal * Config.Instance.splineSurfaceOffset);
+					_surfacePos = hit.point + (hit.normal * scaledSurfaceOffset);
 					_surfaceNormal = hit.normal;
 				}
 				else if (segStage == SegmentationStage.DefineBounds)
@@ -705,7 +796,7 @@ public class AnnotationXRMarker : MonoBehaviour
 					_currentSpline = ToothSegmentationManager.Instance.GetOrCreateActiveToothSpline(_hoveredScan);
 					if (_currentSpline != null && !_currentSpline.bClosed)
 					{
-						Vector3 potentialPosition = hit.point + (hit.normal * Config.Instance.splineSurfaceOffset);
+						Vector3 potentialPosition = hit.point + (hit.normal * scaledSurfaceOffset);
 						if (_currentSpline.WillSnapToStart(potentialPosition, out Vector3 snapPos, out Vector3 snapNorm))
 						{
 							_hasSurfaceHit = true;
@@ -724,7 +815,7 @@ public class AnnotationXRMarker : MonoBehaviour
 					{
 						// Allow clicking directly onto the paired partner jaw (or advancing past a closed loop)
 						_hasSurfaceHit = true;
-						_surfacePos = hit.point + (hit.normal * Config.Instance.splineSurfaceOffset);
+						_surfacePos = hit.point + (hit.normal * scaledSurfaceOffset);
 						_surfaceNormal = hit.normal;
 					}
 				}
@@ -742,7 +833,7 @@ public class AnnotationXRMarker : MonoBehaviour
 
 				if (_currentSpline != null && (IsMarkingPlanes || !_currentSpline.bClosed))
 				{
-					Vector3 potentialPosition = hit.point + (hit.normal * Config.Instance.splineSurfaceOffset);
+					Vector3 potentialPosition = hit.point + (hit.normal * scaledSurfaceOffset);
 					if (!IsMarkingPlanes && _currentSpline.WillSnapToStart(potentialPosition, out Vector3 snapPos, out Vector3 snapNorm))
 					{
 						_hasSurfaceHit = true;
@@ -760,8 +851,16 @@ public class AnnotationXRMarker : MonoBehaviour
 			}
 		}
 
-		// Check if aiming at any movable placed point (BaseBuilder planes/gum outline OR Segmentation Stage 1/3 points)
-		bool foundEditable = TryFindHoveredEditablePoint(currentOrigin.position, currentOrigin.forward, segActive, segStage, out EditablePointTarget hoveredPt);
+		// Check if aiming at any unoccluded movable placed point (BaseBuilder planes/gum outline OR Segmentation Stage 1/3 points)
+		bool foundEditable = TryFindHoveredEditablePoint(
+			currentOrigin.position,
+			currentOrigin.forward,
+			segActive,
+			segStage,
+			hasOcclusionHit,
+			hasOcclusionHit ? occlusionHit.distance : Config.Instance.raycastMaxDistance,
+			surfaceScaleRatio,
+			out EditablePointTarget hoveredPt);
 
 		// Ignore a freshly placed point until the pointer leaves it once (eliminates instant bloat/laggy feel)
 		if (_ignoredUntilLeftMarkObj != null)

@@ -146,7 +146,7 @@ public class ToothSegmentationManager : MonoBehaviour
 
 		if (_context.IsActive && currentScans.Count > 0)
 		{
-			bool needsTightGrab = (_context.CurrentStage == SegmentationStage.EditAxes || _context.CurrentStage == SegmentationStage.ExtractedMeshes);
+			bool needsTightGrab = (_context.CurrentStage == SegmentationStage.ExtractedMeshes);
 			foreach (var scan in currentScans)
 			{
 				_backupStore.SetScanTightMeshGrabCollider(scan, needsTightGrab || ScanMeshBackupStore.ScanHasAnySegmentedTeeth(scan));
@@ -256,7 +256,7 @@ public class ToothSegmentationManager : MonoBehaviour
 		_context.CurrentStage = newStage;
 		_context.HoveredAxisFdi = -1;
 
-		bool needsTightGrab = (newStage == SegmentationStage.EditAxes || newStage == SegmentationStage.ExtractedMeshes);
+		bool needsTightGrab = (newStage == SegmentationStage.ExtractedMeshes);
 		foreach (var scan in activeScans)
 		{
 			_backupStore.SetScanTightMeshGrabCollider(scan, needsTightGrab || ScanMeshBackupStore.ScanHasAnySegmentedTeeth(scan));

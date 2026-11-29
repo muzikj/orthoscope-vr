@@ -1489,7 +1489,9 @@ namespace ScanModule.Segmentation
 
 				if (capBottoms)
 				{
-					MeshTopologyUtil.CapToothBottomOpening(subVerts, subTris, subColors, hasColors);
+					MeshTopologyUtil.CapToothBottomOpening(
+						subVerts, subTris, subColors, hasColors,
+						subNormals, hasNormals, subUvs, hasUvs);
 					while (hasNormals && subNormals.Count < subVerts.Count) subNormals.Add(-job.yAxisLocal);
 					while (hasUvs && subUvs.Count < subVerts.Count) subUvs.Add(Vector2.zero);
 				}
