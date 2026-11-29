@@ -8,10 +8,12 @@ namespace ScanModule.Segmentation
 	/// <summary>
 	/// Lazily creates, caches, and disposes all runtime fallback Materials, double-sided Material clones,
 	/// TMP outline runtime materials, and procedural Meshes used across Stages 1-4.
-	/// Plugs native Material/Mesh leaks both on runtime Config swaps and on scene teardown.
+	/// Fallback materials are only allocated if the corresponding Config slot is unassigned.
 	/// </summary>
 	public sealed class SegmentationVisualResources : IDisposable
 	{
+		private Shader _cachedBaseShader;
+
 		private Material _fallbackDiskMat;
 		private Material _fallbackDiskSelectedMat;
 		private Material _fallbackCaliperMat;
@@ -37,23 +39,8 @@ namespace ScanModule.Segmentation
 		private Mesh _sharedDiskMesh;
 		private Mesh _sharedArrowheadMesh;
 
-		public Mesh SharedDiskMesh
-		{
-			get
-			{
-				EnsureInitialized();
-				return _sharedDiskMesh;
-			}
-		}
-
-		public Mesh SharedArrowheadMesh
-		{
-			get
-			{
-				EnsureInitialized();
-				return _sharedArrowheadMesh;
-			}
-		}
+		public Mesh SharedDiskMesh => _sharedDiskMesh ??= CreateDoubleSidedDiskMesh(24);
+		public Mesh SharedArrowheadMesh => _sharedArrowheadMesh ??= CreateConeArrowheadMesh(20);
 
 		public Material MesialPointMaterial =>
 			Config.Instance.toothMesialMat != null ? Config.Instance.toothMesialMat : Config.Instance.markProgressMat;
@@ -61,14 +48,10 @@ namespace ScanModule.Segmentation
 		public Material DistalPointMaterial =>
 			Config.Instance.toothDistalMat != null ? Config.Instance.toothDistalMat : Config.Instance.markCompleteMat;
 
-		public Material AxisRodMaterial
-		{
-			get
-			{
-				EnsureInitialized();
-				return Config.Instance.toothAxisMat != null ? Config.Instance.toothAxisMat : _fallbackAxisMat;
-			}
-		}
+		public Material AxisRodMaterial =>
+			Config.Instance.toothAxisMat != null
+				? Config.Instance.toothAxisMat
+				: (_fallbackAxisMat ??= CreateSolidFallbackMaterial("SegFallback_Axis", new Color(0.95f, 0.15f, 0.15f, 1f)));
 
 		public Material AxisHandleMaterial =>
 			Config.Instance.toothAxisHandleMat != null ? Config.Instance.toothAxisHandleMat : AxisRodMaterial;
@@ -80,100 +63,46 @@ namespace ScanModule.Segmentation
 		{
 			get
 			{
-				EnsureInitialized();
-				return Config.Instance.toothAxisHoverHighlightMat != null
-					? Config.Instance.toothAxisHoverHighlightMat
-					: (Config.Instance.selectedToothHighlightMaterial != null
-						? Config.Instance.selectedToothHighlightMaterial
-						: _fallbackSelectedCyanMat);
+				if (Config.Instance.toothAxisHoverHighlightMat != null)
+					return Config.Instance.toothAxisHoverHighlightMat;
+				if (Config.Instance.selectedToothHighlightMaterial != null)
+					return Config.Instance.selectedToothHighlightMaterial;
+				return GetFallbackSelectedCyanMaterial();
 			}
 		}
 
-		public Material CrownAnchorMaterial
-		{
-			get
-			{
-				EnsureInitialized();
-				return Config.Instance.toothCrownAnchorMat != null ? Config.Instance.toothCrownAnchorMat : _fallbackCrownDotMat;
-			}
-		}
+		public Material CrownAnchorMaterial =>
+			Config.Instance.toothCrownAnchorMat != null
+				? Config.Instance.toothCrownAnchorMat
+				: (_fallbackCrownDotMat ??= CreateSolidFallbackMaterial("SegFallback_CrownDot", new Color(0.15f, 0.90f, 0.30f, 1f)));
 
-		public Material DiskNormalMaterial
-		{
-			get
-			{
-				EnsureInitialized();
-				return Config.Instance.toothDiskMat != null ? Config.Instance.toothDiskMat : _fallbackDiskMat;
-			}
-		}
+		public Material DiskNormalMaterial =>
+			Config.Instance.toothDiskMat != null
+				? Config.Instance.toothDiskMat
+				: (_fallbackDiskMat ??= CreateTranslucentFallbackMaterial("SegFallback_Disk", new Color(0.82f, 0.84f, 0.88f, 0.48f)));
 
-		public Material DiskSelectedMaterial
-		{
-			get
-			{
-				EnsureInitialized();
-				return Config.Instance.toothDiskSelectedMat != null ? Config.Instance.toothDiskSelectedMat : _fallbackDiskSelectedMat;
-			}
-		}
+		public Material DiskSelectedMaterial =>
+			Config.Instance.toothDiskSelectedMat != null
+				? Config.Instance.toothDiskSelectedMat
+				: (_fallbackDiskSelectedMat ??= CreateTranslucentFallbackMaterial("SegFallback_DiskSelected", new Color(0.25f, 0.85f, 0.95f, 0.62f)));
 
-		public Material CaliperNormalMaterial
-		{
-			get
-			{
-				EnsureInitialized();
-				return Config.Instance.toothCaliperBracketMat != null ? Config.Instance.toothCaliperBracketMat : _fallbackCaliperMat;
-			}
-		}
+		public Material CaliperNormalMaterial =>
+			Config.Instance.toothCaliperBracketMat != null
+				? Config.Instance.toothCaliperBracketMat
+				: (_fallbackCaliperMat ??= CreateSolidFallbackMaterial("SegFallback_Caliper", new Color(0.12f, 0.12f, 0.15f, 1f)));
 
-		public Material CaliperSelectedMaterial
-		{
-			get
-			{
-				EnsureInitialized();
-				return Config.Instance.toothCaliperBracketSelectedMat != null ? Config.Instance.toothCaliperBracketSelectedMat : _fallbackCaliperSelectedMat;
-			}
-		}
+		public Material CaliperSelectedMaterial =>
+			Config.Instance.toothCaliperBracketSelectedMat != null
+				? Config.Instance.toothCaliperBracketSelectedMat
+				: (_fallbackCaliperSelectedMat ??= CreateSolidFallbackMaterial("SegFallback_CaliperSelected", new Color(0.35f, 0.45f, 0.98f, 1f)));
 
+		/// <summary>
+		/// Preserved for call-site compatibility; resources are now created lazily on demand
+		/// so unused fallback materials are never allocated.
+		/// </summary>
 		public void EnsureInitialized()
 		{
-			Shader baseShader = Shader.Find("Universal Render Pipeline/Lit")
-				?? Shader.Find("Universal Render Pipeline/Simple Lit")
-				?? (Config.Instance != null && Config.Instance.baseMaterial != null ? Config.Instance.baseMaterial.shader : null)
-				?? Shader.Find("Standard");
-
-			if (_fallbackAxisMat == null)
-				_fallbackAxisMat = CreateSolidFallbackMaterial(baseShader, new Color(0.95f, 0.15f, 0.15f, 1f));
-			if (_fallbackCrownDotMat == null)
-				_fallbackCrownDotMat = CreateSolidFallbackMaterial(baseShader, new Color(0.15f, 0.90f, 0.30f, 1f));
-			if (_fallbackCaliperMat == null)
-				_fallbackCaliperMat = CreateSolidFallbackMaterial(baseShader, new Color(0.12f, 0.12f, 0.15f, 1f));
-			if (_fallbackCaliperSelectedMat == null)
-				_fallbackCaliperSelectedMat = CreateSolidFallbackMaterial(baseShader, new Color(0.35f, 0.45f, 0.98f, 1f));
-
-			if (_fallbackTeethWhiteMat == null)
-			{
-				_fallbackTeethWhiteMat = CreateSolidFallbackMaterial(baseShader, new Color(0.96f, 0.95f, 0.90f, 1f));
-				ForceMaterialDoubleSided(_fallbackTeethWhiteMat);
-			}
-			if (_fallbackGingivaPinkMat == null)
-			{
-				_fallbackGingivaPinkMat = CreateSolidFallbackMaterial(baseShader, new Color(0.85f, 0.52f, 0.55f, 1f));
-				ForceMaterialDoubleSided(_fallbackGingivaPinkMat);
-			}
-			if (_fallbackSelectedCyanMat == null)
-			{
-				_fallbackSelectedCyanMat = CreateSolidFallbackMaterial(baseShader, new Color(0.30f, 0.82f, 0.92f, 1f));
-				ForceMaterialDoubleSided(_fallbackSelectedCyanMat);
-			}
-			if (_fallbackDiskMat == null)
-				_fallbackDiskMat = CreateTranslucentFallbackMaterial(baseShader, new Color(0.82f, 0.84f, 0.88f, 0.48f));
-			if (_fallbackDiskSelectedMat == null)
-				_fallbackDiskSelectedMat = CreateTranslucentFallbackMaterial(baseShader, new Color(0.25f, 0.85f, 0.95f, 0.62f));
-
-			if (_sharedDiskMesh == null)
-				_sharedDiskMesh = CreateDoubleSidedDiskMesh(24);
-			if (_sharedArrowheadMesh == null)
-				_sharedArrowheadMesh = CreateConeArrowheadMesh(20);
+			ResolveBaseShader();
 		}
 
 		public Material GetOrCreateFdiLabelRuntimeMaterial(Material sourceTmpMat)
@@ -195,8 +124,6 @@ namespace ScanModule.Segmentation
 
 		public Material ResolveSegmentedGingivaMaterial(Material backupDoubleSidedOriginalMat, Material fallbackRendererSharedMat)
 		{
-			EnsureInitialized();
-
 			if (Config.Instance.preserveOriginalJawAppearance)
 			{
 				if (backupDoubleSidedOriginalMat != null)
@@ -216,13 +143,11 @@ namespace ScanModule.Segmentation
 				ref _doubleSidedGingivaMatSource,
 				ref _doubleSidedGingivaMatCache);
 
-			return customGingiva != null ? customGingiva : _fallbackGingivaPinkMat;
+			return customGingiva != null ? customGingiva : GetFallbackGingivaPinkMaterial();
 		}
 
 		public Material ResolveSegmentedToothNormalMaterial(Material backupDoubleSidedOriginalMat)
 		{
-			EnsureInitialized();
-
 			if (Config.Instance.preserveOriginalJawAppearance && backupDoubleSidedOriginalMat != null)
 				return backupDoubleSidedOriginalMat;
 
@@ -231,19 +156,17 @@ namespace ScanModule.Segmentation
 				ref _doubleSidedToothMatSource,
 				ref _doubleSidedToothMatCache);
 
-			return customTooth != null ? customTooth : _fallbackTeethWhiteMat;
+			return customTooth != null ? customTooth : GetFallbackTeethWhiteMaterial();
 		}
 
 		public Material ResolveSegmentedToothHighlightMaterial()
 		{
-			EnsureInitialized();
-
 			Material customHighlight = GetOrUpdateDoubleSidedClone(
 				Config.Instance.selectedToothHighlightMaterial,
 				ref _doubleSidedHighlightMatSource,
 				ref _doubleSidedHighlightMatCache);
 
-			return customHighlight != null ? customHighlight : _fallbackSelectedCyanMat;
+			return customHighlight != null ? customHighlight : GetFallbackSelectedCyanMaterial();
 		}
 
 		public static float GetMarkBaseScale()
@@ -310,6 +233,50 @@ namespace ScanModule.Segmentation
 
 			DestroyUnityObject(ref _sharedDiskMesh);
 			DestroyUnityObject(ref _sharedArrowheadMesh);
+
+			_cachedBaseShader = null;
+		}
+
+		private Shader ResolveBaseShader()
+		{
+			if (_cachedBaseShader == null)
+			{
+				_cachedBaseShader = Shader.Find("Universal Render Pipeline/Lit")
+					?? Shader.Find("Universal Render Pipeline/Simple Lit")
+					?? (Config.Instance != null && Config.Instance.baseMaterial != null ? Config.Instance.baseMaterial.shader : null)
+					?? Shader.Find("Standard");
+			}
+			return _cachedBaseShader;
+		}
+
+		private Material GetFallbackTeethWhiteMaterial()
+		{
+			if (_fallbackTeethWhiteMat == null)
+			{
+				_fallbackTeethWhiteMat = CreateSolidFallbackMaterial("SegFallback_TeethWhite", new Color(0.96f, 0.95f, 0.90f, 1f));
+				ForceMaterialDoubleSided(_fallbackTeethWhiteMat);
+			}
+			return _fallbackTeethWhiteMat;
+		}
+
+		private Material GetFallbackGingivaPinkMaterial()
+		{
+			if (_fallbackGingivaPinkMat == null)
+			{
+				_fallbackGingivaPinkMat = CreateSolidFallbackMaterial("SegFallback_GingivaPink", new Color(0.85f, 0.52f, 0.55f, 1f));
+				ForceMaterialDoubleSided(_fallbackGingivaPinkMat);
+			}
+			return _fallbackGingivaPinkMat;
+		}
+
+		private Material GetFallbackSelectedCyanMaterial()
+		{
+			if (_fallbackSelectedCyanMat == null)
+			{
+				_fallbackSelectedCyanMat = CreateSolidFallbackMaterial("SegFallback_SelectedCyan", new Color(0.30f, 0.82f, 0.92f, 1f));
+				ForceMaterialDoubleSided(_fallbackSelectedCyanMat);
+			}
+			return _fallbackSelectedCyanMat;
 		}
 
 		private static Material GetOrUpdateDoubleSidedClone(Material source, ref Material cachedSource, ref Material cachedClone)
@@ -340,21 +307,25 @@ namespace ScanModule.Segmentation
 			}
 		}
 
-		private static Material CreateSolidFallbackMaterial(Shader shader, Color color)
+		private Material CreateSolidFallbackMaterial(string materialName, Color color)
 		{
-			Material mat = new(shader);
+			Material mat = new(ResolveBaseShader())
+			{
+				name = materialName
+			};
 			mat.color = color;
 			if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
 			if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);
 			return mat;
 		}
 
-		private static Material CreateTranslucentFallbackMaterial(Shader shader, Color color)
+		private Material CreateTranslucentFallbackMaterial(string materialName, Color color)
 		{
 			Material mat = Config.Instance != null && Config.Instance.occlusalPlaneMaterial != null
 				? new Material(Config.Instance.occlusalPlaneMaterial)
-				: new Material(shader);
+				: new Material(ResolveBaseShader());
 
+			mat.name = materialName;
 			mat.color = color;
 			if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
 			if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);

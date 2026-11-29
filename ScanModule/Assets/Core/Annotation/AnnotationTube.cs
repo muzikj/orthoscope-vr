@@ -23,8 +23,23 @@ public class AnnotationTube : MonoBehaviour
         GetComponent<MeshFilter>().sharedMesh = _mesh;
     }
 
+    private void OnDestroy()
+    {
+        if (_mesh != null)
+        {
+            if (TryGetComponent<MeshFilter>(out var mf) && mf.sharedMesh == _mesh)
+            {
+                mf.sharedMesh = null;
+            }
+            Destroy(_mesh);
+            _mesh = null;
+        }
+    }
+
     public void RenderTube(List<Vector3> points, bool bClosed)
     {
+        if (_mesh == null) return;
+
         if (points == null || points.Count < 2)
         {
             _mesh.Clear();

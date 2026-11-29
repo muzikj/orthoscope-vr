@@ -53,9 +53,9 @@ public class ScanSpawner : MonoBehaviour
             scan.transform.localScale = Config.Instance.scanScale * Vector3.one;
             scan.layer = LayerMask.NameToLayer("ScanGrab");
 
-            // set the mesh geometry
+            // set the mesh geometry (assign sharedMesh so Unity never silently clones a duplicate Instance mesh)
             MeshFilter filter = scan.AddComponent<MeshFilter>();
-            filter.mesh = mesh;
+            filter.sharedMesh = mesh;
 
             // add a dummy renderer
             scan.AddComponent<MeshRenderer>();
@@ -91,8 +91,9 @@ public class ScanSpawner : MonoBehaviour
             rigidbody.isKinematic = true;
             rigidbody.useGravity = false;
 
-            // apply the corect model theme (for materials)
+            // apply the corect model theme (for materials) and register runtime mesh ownership for cleanup
             ScanController scanController = scan.AddComponent<ScanController>();
+            scanController.SetOwnedMesh(mesh);
             if (mesh.HasVertexAttribute(VertexAttribute.Color))
             {
                 if (modelThemeVertexColor != null) scanController.modelTheme = modelThemeVertexColor;

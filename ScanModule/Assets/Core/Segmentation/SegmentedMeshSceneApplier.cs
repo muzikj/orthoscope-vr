@@ -37,7 +37,8 @@ namespace ScanModule.Segmentation
 
 			MeshFilter scanFilter = scan.GetComponent<MeshFilter>();
 			MeshRenderer scanRenderer = scan.GetComponent<MeshRenderer>();
-			Mesh scanMesh = scanFilter.mesh;
+			Mesh scanMesh = scanFilter != null ? scanFilter.sharedMesh : null;
+			if (scanMesh == null) return;
 
 			bool hasColors = batch.remainingGingivaColors != null && batch.remainingGingivaColors.Length == batch.remainingGingivaVertices.Length;
 			bool hasNormals = batch.remainingGingivaNormals != null && batch.remainingGingivaNormals.Length == batch.remainingGingivaVertices.Length;
@@ -135,7 +136,12 @@ namespace ScanModule.Segmentation
 			swStep.Restart();
 
 			MeshCollider raycastCol = ScanMeshBackupStore.GetScanRaycastCollider(scan);
-			if (raycastCol != null) raycastCol.sharedMesh = scanMesh;
+			if (raycastCol != null)
+			{
+				// Force PhysX rebind when mutating the same sharedMesh instance in place
+				raycastCol.sharedMesh = null;
+				raycastCol.sharedMesh = scanMesh;
+			}
 
 			backupStore.SetScanTightMeshGrabCollider(scan, true);
 

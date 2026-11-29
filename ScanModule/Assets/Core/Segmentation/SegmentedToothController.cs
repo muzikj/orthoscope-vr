@@ -42,6 +42,31 @@ public class SegmentedToothController : MonoBehaviour
 		{
 			_grab.selectEntered.RemoveListener(OnToothGrabbed);
 		}
+
+		// Clean up procedural visual & collider meshes if this tooth was destroyed directly
+		// (e.g., deleting the parent scan in Stage 4 without calling ToothData.ClearSegmentedMesh).
+		Mesh ownedVisualMesh = null;
+		Mesh ownedColliderMesh = null;
+
+		if (TryGetComponent<MeshFilter>(out var mf))
+		{
+			ownedVisualMesh = mf.sharedMesh;
+			mf.sharedMesh = null;
+		}
+		if (TryGetComponent<MeshCollider>(out var mc))
+		{
+			ownedColliderMesh = mc.sharedMesh;
+			mc.sharedMesh = null;
+		}
+
+		if (ownedColliderMesh != null && ownedColliderMesh != ownedVisualMesh)
+		{
+			Destroy(ownedColliderMesh);
+		}
+		if (ownedVisualMesh != null)
+		{
+			Destroy(ownedVisualMesh);
+		}
 	}
 
 	private void OnToothGrabbed(SelectEnterEventArgs args)

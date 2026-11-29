@@ -71,6 +71,7 @@ public class ScanController : MonoBehaviour
 
 	private MeshRenderer _renderer;
 	private XRGrabInteractable _grabInteractable;
+	private Mesh _ownedScanMesh;
 
 	private Material _baseMaterialOverride;
 	private Material _runtimeDefaultMat;
@@ -189,6 +190,60 @@ public class ScanController : MonoBehaviour
 			Destroy(_runtimeHighlightedMat);
 			_runtimeHighlightedMat = null;
 		}
+
+		DestroyOwnedScanMesh();
+	}
+
+	public void SetOwnedMesh(Mesh mesh)
+	{
+		_ownedScanMesh = mesh;
+	}
+
+	private void DestroyOwnedScanMesh()
+	{
+		Mesh filterMesh = null;
+		if (TryGetComponent<MeshFilter>(out var mf))
+		{
+			filterMesh = mf.sharedMesh;
+			if (filterMesh != null && (filterMesh == _ownedScanMesh || IsRuntimeMeshInstance(filterMesh)))
+			{
+				mf.sharedMesh = null;
+			}
+		}
+
+		Mesh extraInstanceMesh = (filterMesh != null && filterMesh != _ownedScanMesh && IsRuntimeMeshInstance(filterMesh))
+			? filterMesh
+			: null;
+
+		if (_ownedScanMesh == null && extraInstanceMesh == null) return;
+
+		// Detach any MeshColliders in this scan hierarchy (e.g., RaycastHitBox, tightGrabCollider) before destroying
+		MeshCollider[] colliders = GetComponentsInChildren<MeshCollider>(true);
+		for (int i = 0; i < colliders.Length; i++)
+		{
+			MeshCollider col = colliders[i];
+			if (col == null) continue;
+			if ((_ownedScanMesh != null && col.sharedMesh == _ownedScanMesh) ||
+				(extraInstanceMesh != null && col.sharedMesh == extraInstanceMesh))
+			{
+				col.sharedMesh = null;
+			}
+		}
+
+		if (extraInstanceMesh != null)
+		{
+			Destroy(extraInstanceMesh);
+		}
+		if (_ownedScanMesh != null)
+		{
+			Destroy(_ownedScanMesh);
+			_ownedScanMesh = null;
+		}
+	}
+
+	private static bool IsRuntimeMeshInstance(Mesh mesh)
+	{
+		return mesh != null && mesh.name.EndsWith(" Instance", System.StringComparison.Ordinal);
 	}
 
 	private void OnTriggerPulled(ActivateEventArgs args)

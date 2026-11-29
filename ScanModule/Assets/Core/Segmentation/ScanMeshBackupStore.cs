@@ -283,9 +283,9 @@ namespace ScanModule.Segmentation
 
 			MeshFilter mf = scan.GetComponent<MeshFilter>();
 			MeshRenderer mr = scan.GetComponent<MeshRenderer>();
-			if (mf != null && mf.mesh != null)
+			if (mf != null && mf.sharedMesh != null)
 			{
-				Mesh m = mf.mesh;
+				Mesh m = mf.sharedMesh;
 				m.Clear();
 				m.indexFormat = backup.vertices.Length > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16;
 				m.SetVertices(backup.vertices);
@@ -301,7 +301,12 @@ namespace ScanModule.Segmentation
 				EntityId meshId = m.GetEntityId();
 				await Task.Run(() => Physics.BakeMesh(meshId, false));
 				MeshCollider col = GetScanRaycastCollider(scan);
-				if (col != null) col.sharedMesh = m;
+				if (col != null)
+				{
+					// Force PhysX rebind when restoring the same sharedMesh instance in place
+					col.sharedMesh = null;
+					col.sharedMesh = m;
+				}
 			}
 
 			ReleaseDoubleSidedGrabMesh(backup);
