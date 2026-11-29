@@ -227,6 +227,10 @@ namespace ScanModule.Segmentation
 					}
 					scanGrab.movementType = XRBaseInteractable.MovementType.Instantaneous;
 
+					// Disable BEFORE mutating colliders so XRInteractionManager unregisters old colliders cleanly
+					bool wasEnabled = scanGrab.enabled;
+					if (wasEnabled) scanGrab.enabled = false;
+
 					scanGrab.colliders.Clear();
 					scanGrab.colliders.Add(backup.tightGrabCollider);
 
@@ -236,12 +240,7 @@ namespace ScanModule.Segmentation
 						scanGrab.colliders.Add(baseCol);
 					}
 
-					// Load-bearing XRIT quirk: toggle enabled so XRInteractionManager re-registers updated colliders
-					if (scanGrab.enabled)
-					{
-						scanGrab.enabled = false;
-						scanGrab.enabled = true;
-					}
+					if (wasEnabled) scanGrab.enabled = true;
 				}
 			}
 			else
@@ -260,14 +259,14 @@ namespace ScanModule.Segmentation
 						scanGrab.movementType = backup.originalMovementType;
 					}
 
+					// Disable BEFORE mutating colliders so XRInteractionManager unregisters tightGrabCollider cleanly
+					bool wasEnabled = scanGrab.enabled;
+					if (wasEnabled) scanGrab.enabled = false;
+
 					scanGrab.colliders.Clear();
 					if (boxCol != null) scanGrab.colliders.Add(boxCol);
 
-					if (scanGrab.enabled)
-					{
-						scanGrab.enabled = false;
-						scanGrab.enabled = true;
-					}
+					if (wasEnabled) scanGrab.enabled = true;
 				}
 			}
 		}

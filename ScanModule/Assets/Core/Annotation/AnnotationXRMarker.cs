@@ -473,12 +473,13 @@ public class AnnotationXRMarker : MonoBehaviour
 		else
 		{
 			// BaseBuilder: GumSkirt outline spline points (open OR closed)
-			AnnotationManager[] splines = FindObjectsByType<AnnotationManager>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+			IReadOnlyList<AnnotationManager> splines = AnnotationManager.ActiveInstances;
 			float bestDist = float.MaxValue;
 			float bestPerpSq = float.MaxValue;
 
-			foreach (var sp in splines)
+			for (int i = 0; i < splines.Count; i++)
 			{
+				AnnotationManager sp = splines[i];
 				if (sp == null || sp.role != AnnotationManager.SplineRole.GumSkirt) continue;
 				if (sp.TryRaycastPoint(rayOrigin, rayDir, maxDist, out int idx, out float dist, out float perpSq, out GameObject markObj))
 				{
@@ -822,12 +823,18 @@ public class AnnotationXRMarker : MonoBehaviour
 			}
 			else if (!segActive)
 			{
-				foreach (var spline in hit.collider.transform.parent.GetComponentsInChildren<AnnotationManager>())
+				Transform hitParent = hit.collider.transform.parent;
+				if (hitParent != null)
 				{
-					if (spline.role == AnnotationManager.SplineRole.GumSkirt)
+					IReadOnlyList<AnnotationManager> splines = AnnotationManager.ActiveInstances;
+					for (int i = 0; i < splines.Count; i++)
 					{
-						_currentSpline = spline;
-						break;
+						AnnotationManager spline = splines[i];
+						if (spline != null && spline.role == AnnotationManager.SplineRole.GumSkirt && spline.transform.IsChildOf(hitParent))
+						{
+							_currentSpline = spline;
+							break;
+						}
 					}
 				}
 

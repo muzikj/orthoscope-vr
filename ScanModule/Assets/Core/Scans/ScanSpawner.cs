@@ -76,12 +76,15 @@ public class ScanSpawner : MonoBehaviour
             await Task.Run(() => Physics.BakeMesh(meshEntityId, false));
             raycastCollider.sharedMesh = mesh;
 
-            // make it grabbable in VR (with snap-to-hand behavior off, throwing off, and with the simple BoxCollider)
+            // make it grabbable in VR (with snap-to-hand behavior off, throwing off, and with the simple BoxCollider).
+            // Toggle enabled around collider mutation so XRInteractionManager cleanly unregisters RaycastHitBox's MeshCollider.
             XRGrabInteractable grabInteractable = scan.AddComponent<XRGrabInteractable>();
+            grabInteractable.enabled = false;
             grabInteractable.useDynamicAttach = true;
             grabInteractable.throwOnDetach = false;
             grabInteractable.colliders.Clear();
             grabInteractable.colliders.Add(collider);
+            grabInteractable.enabled = true;
 
             // disable collisions and disable gravity
             if (!scan.TryGetComponent<Rigidbody>(out var rigidbody))

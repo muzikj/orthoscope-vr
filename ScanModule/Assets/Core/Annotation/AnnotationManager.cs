@@ -4,6 +4,9 @@ using System.Collections.Generic;
 [RequireComponent(typeof(AnnotationTube))]
 public class AnnotationManager : MonoBehaviour
 {
+	private static readonly List<AnnotationManager> _activeInstances = new();
+	public static IReadOnlyList<AnnotationManager> ActiveInstances => _activeInstances;
+
 	public bool bClosed = false;
 	public int PointCount => _markLocations.Count;
 	public GameObject LastPlacedMarkObj { get; private set; }
@@ -32,12 +35,20 @@ public class AnnotationManager : MonoBehaviour
 
 	private void OnEnable()
 	{
+		if (!_activeInstances.Contains(this))
+			_activeInstances.Add(this);
 		UIEvents.OnScaleRequested += HandleScaleRequested;
 	}
 
 	private void OnDisable()
 	{
+		_activeInstances.Remove(this);
 		UIEvents.OnScaleRequested -= HandleScaleRequested;
+	}
+
+	private void OnDestroy()
+	{
+		_activeInstances.Remove(this);
 	}
 
 	public bool WillSnapToStart(Vector3 position, out Vector3 snapPosition, out Vector3 snapNormal)
