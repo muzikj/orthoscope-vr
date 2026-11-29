@@ -78,9 +78,12 @@ public class ScanSpawner : MonoBehaviour
 
             // make it grabbable in VR (with snap-to-hand behavior off, throwing off, and with the simple BoxCollider).
             // Toggle enabled around collider mutation so XRInteractionManager cleanly unregisters RaycastHitBox's MeshCollider.
+            // Disable snapToColliderVolume & ColliderVolume distance mode so non-convex MeshColliders never trigger Physics.ClosestPoint errors.
             XRGrabInteractable grabInteractable = scan.AddComponent<XRGrabInteractable>();
             grabInteractable.enabled = false;
             grabInteractable.useDynamicAttach = true;
+            grabInteractable.snapToColliderVolume = false;
+            grabInteractable.distanceCalculationMode = XRBaseInteractable.DistanceCalculationMode.ColliderPosition;
             grabInteractable.throwOnDetach = false;
             grabInteractable.colliders.Clear();
             grabInteractable.colliders.Add(collider);

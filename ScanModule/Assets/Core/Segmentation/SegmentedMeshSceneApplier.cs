@@ -181,20 +181,22 @@ namespace ScanModule.Segmentation
 				rb.isKinematic = true;
 				rb.useGravity = false;
 
+				// Disable around setup so XRInteractionManager registers the final collider/layer config cleanly once.
+				// Disable snapToColliderVolume & ColliderVolume distance mode because extracted teeth use non-convex MeshColliders.
 				XRGrabInteractable grab = toothObj.AddComponent<XRGrabInteractable>();
+				grab.enabled = false;
 				if (scanGrab != null)
 				{
 					grab.interactionLayers = scanGrab.interactionLayers;
 				}
 				grab.movementType = XRBaseInteractable.MovementType.Instantaneous;
 				grab.useDynamicAttach = true;
+				grab.snapToColliderVolume = false;
+				grab.distanceCalculationMode = XRBaseInteractable.DistanceCalculationMode.ColliderPosition;
 				grab.throwOnDetach = false;
 				grab.retainTransformParent = true;
 				grab.colliders.Clear();
 				grab.colliders.Add(mc);
-
-				// Load-bearing XRIT quirk: toggle enabled so XRInteractionManager registers the newly added MeshCollider
-				grab.enabled = false;
 				grab.enabled = true;
 
 				SegmentedToothController toothCtrl = toothObj.AddComponent<SegmentedToothController>();

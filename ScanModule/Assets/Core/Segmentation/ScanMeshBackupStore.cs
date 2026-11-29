@@ -226,6 +226,8 @@ namespace ScanModule.Segmentation
 						backup.hasSavedMovementType = true;
 					}
 					scanGrab.movementType = XRBaseInteractable.MovementType.Instantaneous;
+					scanGrab.snapToColliderVolume = false;
+					scanGrab.distanceCalculationMode = XRBaseInteractable.DistanceCalculationMode.ColliderPosition;
 
 					// Disable BEFORE mutating colliders so XRInteractionManager unregisters old colliders cleanly
 					bool wasEnabled = scanGrab.enabled;
