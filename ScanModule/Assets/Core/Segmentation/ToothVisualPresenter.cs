@@ -37,8 +37,14 @@ namespace ScanModule.Segmentation
 		public void ApplyStageVisualVisibility(ScanController scan, SegmentationStage currentStage)
 		{
 			if (scan == null) return;
-
 			SegmentationVisualComponents mask = GetStageVisualMask(currentStage);
+			bool handlesInteractable = (currentStage == SegmentationStage.EditAxes) && ((mask & SegmentationVisualComponents.AxisHandle) != 0);
+			ApplyVisualMask(scan, mask, handlesInteractable);
+		}
+
+		public void ApplyVisualMask(ScanController scan, SegmentationVisualComponents mask, bool handlesInteractable = false)
+		{
+			if (scan == null) return;
 
 			bool showPairPoints = (mask & SegmentationVisualComponents.MesialDistalPoints) != 0;
 			bool showDisks      = (mask & SegmentationVisualComponents.SeparatingDisks) != 0;
@@ -52,7 +58,6 @@ namespace ScanModule.Segmentation
 
 			bool anyPairRootChild = showDisks || showCaliper || showNumbers;
 			bool anyAxisRootChild = showCrownDot || showAxisRod || showAxisHandle || showAxisArrow;
-			bool handlesInteractable = (currentStage == SegmentationStage.EditAxes) && showAxisHandle;
 
 			foreach (var kvp in scan.TeethData)
 			{

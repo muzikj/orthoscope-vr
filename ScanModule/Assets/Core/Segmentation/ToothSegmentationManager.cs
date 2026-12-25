@@ -113,6 +113,58 @@ public class ToothSegmentationManager : MonoBehaviour
 	public SegmentationVisualComponents GetActiveStageVisualMask() => _visualPresenter.GetStageVisualMask(_context.CurrentStage);
 	public void SyncToothButtonUI(ToothButtonUI button) => _odontogram.SyncToothButtonUI(button);
 
+	public bool TryGetActivePairedScans(out ScanController upper, out ScanController lower)
+	{
+		upper = null;
+		lower = null;
+		if (!_context.IsPairedContext) return false;
+
+		ScanController a = _context.ActiveScan;
+		ScanController b = _context.PairedSecondaryScan;
+		if (a == null || b == null) return false;
+
+		if (a.jawType == ScanController.JawType.Upper && b.jawType == ScanController.JawType.Lower)
+		{
+			upper = a;
+			lower = b;
+			return true;
+		}
+		if (a.jawType == ScanController.JawType.Lower && b.jawType == ScanController.JawType.Upper)
+		{
+			upper = b;
+			lower = a;
+			return true;
+		}
+		return false;
+	}
+
+	public void ApplyExternalVisualMask(ScanController scan, SegmentationVisualComponents mask)
+	{
+		if (scan == null || _visualPresenter == null) return;
+		_visualPresenter.ApplyVisualMask(scan, mask, handlesInteractable: false);
+	}
+
+	public void SuspendForAnalysisMode(SegmentationVisualComponents overlayMask)
+	{
+		foreach (var scan in _context.GetActiveScans())
+		{
+			_visualPresenter.SetAxisHandlesInteractable(scan, false);
+			if (_context.CurrentStage != SegmentationStage.ExtractedMeshes && !ScanMeshBackupStore.ScanHasAnySegmentedTeeth(scan))
+			{
+				_backupStore.SetScanTightMeshGrabCollider(scan, false);
+			}
+		}
+
+		_context.HoveredAxisFdi = -1;
+		_context.CurrentStage = SegmentationStage.Inactive;
+		_context.CurrentToothFDI = -1;
+
+		foreach (var scan in _context.GetActiveScans())
+			_visualPresenter.ApplyVisualMask(scan, overlayMask, handlesInteractable: false);
+
+		_odontogram.RefreshOdontogramColorsForCurrentStage();
+	}
+
 	public void HandleScanDestroyed(ScanController scan)
 	{
 		if (scan == null) return;
@@ -235,6 +287,11 @@ public class ToothSegmentationManager : MonoBehaviour
 			_odontogram.RefreshOdontogramColorsForCurrentStage();
 			UIEvents.RequestUIMessage("Tooth segmentation mode OFF.");
 			return;
+		}
+
+		if (OrthodonticAnalysisManager.Instance != null && OrthodonticAnalysisManager.Instance.IsActive)
+		{
+			OrthodonticAnalysisManager.Instance.ExitAnalysisMode(silent: true);
 		}
 
 		if (!_context.TryResolveContextFromSelection(out ScanController primary, out ScanController secondary, out string error))

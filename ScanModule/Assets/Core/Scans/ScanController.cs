@@ -11,6 +11,12 @@ public class ScanController : MonoBehaviour
 
 	public int ImportOrder { get; private set; }
 	public ScanController PairedScan { get; private set; }
+	public AnatomicalReferenceFrame ReferenceFrame { get; private set; }
+
+	public void SetReferenceFrame(AnatomicalReferenceFrame frame)
+	{
+		ReferenceFrame = frame;
+	}
 
 	public Dictionary<int, ToothData> TeethData { get; private set; } = new();
 
@@ -178,6 +184,7 @@ public class ScanController : MonoBehaviour
 				partner.ClearPairedScan();
 		}
 
+		OrthodonticAnalysisManager.Instance?.HandleScanDestroyed(this);
 		ToothSegmentationManager.Instance?.HandleScanDestroyed(this);
 
 		if (_runtimeDefaultMat != null)

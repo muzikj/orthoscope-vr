@@ -299,6 +299,63 @@ public class Config : MonoBehaviour
 	[Min(0.5f)]
 	public float hoveredPointScaleMult = 1.12f;
 
+	[Header("Orthodontic Analysis: Units & Calibration")]
+	[Tooltip("True = Metric (mm), False = Imperial (in).")]
+	public bool isMetric = true;
+	[Tooltip("Scale ratio between raw scan-local coordinates and real clinical units (default 1:10x).")]
+	public MeasurementScaleRatio measurementScaleRatio = MeasurementScaleRatio.Ratio1To1;
+	[Tooltip("Inverts the scale ratio (e.g., 1:10x becomes 10x:1, dividing raw scan units by 10 when scans are 10x larger than real mm).")]
+	public bool isInverseScaleRatio = true;
+	[Tooltip("True = Degrees (deg), False = Radians (rad).")]
+	public bool useDegrees = true;
+
+	[Header("Orthodontic Analysis: Clinical Norms & Constants")]
+	[Tooltip("Overall 12-tooth Bolton normal mean percentage (standard = 91.3%).")]
+	public float boltonOverallMeanPercent = 91.3f;
+	[Tooltip("Overall 12-tooth Bolton standard deviation percentage (standard = 1.91%).")]
+	public float boltonOverallStdDevPercent = 1.91f;
+	[Tooltip("Anterior 6-tooth Bolton normal mean percentage (standard = 77.2%).")]
+	public float boltonAnteriorMeanPercent = 77.2f;
+	[Tooltip("Anterior 6-tooth Bolton standard deviation percentage (standard = 1.65%).")]
+	public float boltonAnteriorStdDevPercent = 1.65f;
+
+	[Tooltip("WALA Option B (Andrews Element III): mandibular FA-to-WALA offset subtracted from W_WALA (standard = 4.0 mm).")]
+	public float walaOptionBManOffsetMm = 4.0f;
+	[Tooltip("WALA Option B (Andrews Element III): maxillary-to-mandibular FA expansion offset added (standard = 5.0 mm; net ideal W_max_FA = W_WALA - 4 + 5).")]
+	public float walaOptionBMaxOffsetMm = 5.0f;
+	[Tooltip("WALA Option C (Hybrid): normalization constant subtracted from W_WALA to approximate lower central fossae (standard = 13.0 mm).")]
+	public float walaOptionCNormalizationOffsetMm = 13.0f;
+	[Tooltip("Project WALA upper/lower width pairs onto the Occlusal plane so accidental vertical height differences do not skew transversal widths.")]
+	public bool walaProjectOntoOcclusalPlane = true;
+	[Tooltip("Guide and restrict WALA / analysis landmark placement to the anatomically valid jaw (Upper vs Lower) before clicking.")]
+	public bool analysisRestrictToValidJaw = true;
+	[Tooltip("When teeth are segmented (Stage 4), restrict tooth-specific landmarks (e.g., 16/26/46/36) strictly to the target tooth collider.")]
+	public bool analysisRestrictToSegmentedToothColliders = false;
+
+	[Tooltip("Show the smaller diagonal hypotenuse alongside the horizontal (overjet) and vertical (overbite) right-triangle legs.")]
+	public bool showOverjetOverbiteHypotenuse = true;
+	[Tooltip("Automatically snap paired casts to Occluded pose for Overjet/Overbite and Book-Open Face-Up pose for WALA Ridge.")]
+	public bool autoSnapPoseForAnalysisTools = true;
+
+	[Header("Orthodontic Analysis: Visibility & Visuals")]
+	[Tooltip("Analysis visual overlays displayed while Orthodontic Analysis mode is active.")]
+	public AnalysisVisualComponents analysisVisuals =
+		AnalysisVisualComponents.DistanceAnnotations |
+		AnalysisVisualComponents.AngleAnnotations |
+		AnalysisVisualComponents.CrossSectionSlicePlane |
+		AnalysisVisualComponents.OverjetOverbiteVisuals |
+		AnalysisVisualComponents.WalaRidgeVisuals |
+		AnalysisVisualComponents.MeasurementLabels3D;
+	[Tooltip("Segmentation overlays kept visible while Orthodontic Analysis mode is active (default: FDI numbers only).")]
+	public SegmentationVisualComponents analysisSegmentationOverlayVisuals = SegmentationVisualComponents.FdiNumbers;
+
+	[Tooltip("Translucent color for the Occlusal reference plane in Analysis mode.")]
+	public Color analysisOcclusalPlaneColor = new(0.10f, 0.45f, 0.91f, 0.16f);
+	[Tooltip("Translucent color for the Sagittal reference plane in Analysis mode.")]
+	public Color analysisSagittalPlaneColor = new(0.90f, 0.54f, 0.00f, 0.16f);
+	[Tooltip("Translucent color for the Frontal (ABO back-wall) reference plane in Analysis mode.")]
+	public Color analysisFrontalPlaneColor  = new(0.00f, 0.62f, 0.45f, 0.16f);
+
 	private void Awake()
 	{
 		if (Instance != null && Instance != this)

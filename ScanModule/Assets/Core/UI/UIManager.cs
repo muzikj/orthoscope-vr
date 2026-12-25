@@ -184,4 +184,23 @@ public class UIManager : MonoBehaviour
 	public void ClickPairSelectedScans() => UIEvents.RequestPairSelectedScans();
 	public void ClickUnpairSelectedScans() => UIEvents.RequestUnpairSelectedScans();
 	public void ClickRepaintSegmentationUI() => UIEvents.RequestRepaintSegmentationUI();
+
+	// Orthodontic Analysis controls
+	public void ClickStartAnalysisMode() => UIEvents.RequestToggleAnalysisMode(true);
+	public void ClickStopAnalysisMode() => UIEvents.RequestToggleAnalysisMode(false);
+	public void ClickStopAnalysisTool() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.None);
+	public void ClickSetAnalysisToolMode(int toolModeIndex) => UIEvents.RequestSetAnalysisToolMode((AnalysisToolMode)toolModeIndex);
+
+	public void ClickSetAnalysisProjection3D() => UIEvents.RequestSetAnalysisProjectionPlane(ProjectionPlaneMode.None3D);
+	public void ClickSetAnalysisProjectionOcclusal() => UIEvents.RequestSetAnalysisProjectionPlane(ProjectionPlaneMode.Occlusal);
+	public void ClickSetAnalysisProjectionSagittal() => UIEvents.RequestSetAnalysisProjectionPlane(ProjectionPlaneMode.Sagittal);
+	public void ClickSetAnalysisProjectionFrontal() => UIEvents.RequestSetAnalysisProjectionPlane(ProjectionPlaneMode.Frontal);
+
+	public void ClickSetAnalysisTargetOcclusal() => UIEvents.RequestSetAnalysisTargetPlane(AnatomicalPlane.Occlusal);
+	public void ClickSetAnalysisTargetSagittal() => UIEvents.RequestSetAnalysisTargetPlane(AnatomicalPlane.Sagittal);
+	public void ClickSetAnalysisTargetFrontal() => UIEvents.RequestSetAnalysisTargetPlane(AnatomicalPlane.Frontal);
+
+	public void ClickSetAnalysisPoseOccluded() => UIEvents.RequestSetAnalysisPoseMode(AnalysisPoseMode.Occluded);
+	public void ClickSetAnalysisPoseBookOpen() => UIEvents.RequestSetAnalysisPoseMode(AnalysisPoseMode.BookOpenFaceUp);
+	public void ClickExportAnalysisJson() => UIEvents.RequestExportAnalysisJson();
 }

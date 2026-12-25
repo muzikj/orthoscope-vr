@@ -108,4 +108,23 @@ public class UIEvents
 
 	public static event Action<int, ToothStatus> OnToothStatusUpdated;
 	public static void NotifyToothStatusUpdated(int fdiNumber, ToothStatus status) => OnToothStatusUpdated?.Invoke(fdiNumber, status);
+
+	// orthodontic analysis events
+	public static event Action<bool> OnToggleAnalysisModeRequested;
+	public static void RequestToggleAnalysisMode(bool active) => OnToggleAnalysisModeRequested?.Invoke(active);
+
+	public static event Action<AnalysisToolMode> OnSetAnalysisToolModeRequested;
+	public static void RequestSetAnalysisToolMode(AnalysisToolMode mode) => OnSetAnalysisToolModeRequested?.Invoke(mode);
+
+	public static event Action<ProjectionPlaneMode> OnSetAnalysisProjectionPlaneRequested;
+	public static void RequestSetAnalysisProjectionPlane(ProjectionPlaneMode mode) => OnSetAnalysisProjectionPlaneRequested?.Invoke(mode);
+
+	public static event Action<AnatomicalPlane> OnSetAnalysisTargetPlaneRequested;
+	public static void RequestSetAnalysisTargetPlane(AnatomicalPlane plane) => OnSetAnalysisTargetPlaneRequested?.Invoke(plane);
+
+	public static event Action<AnalysisPoseMode> OnSetAnalysisPoseModeRequested;
+	public static void RequestSetAnalysisPoseMode(AnalysisPoseMode pose) => OnSetAnalysisPoseModeRequested?.Invoke(pose);
+
+	public static event Action OnExportAnalysisJsonRequested;
+	public static void RequestExportAnalysisJson() => OnExportAnalysisJsonRequested?.Invoke();
 }

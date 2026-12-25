@@ -35,6 +35,9 @@ public class BaseBuilder : MonoBehaviour
 	private bool _bUpperJaw = true;
 
 	private Quaternion _baseRotation;
+	private Vector3 _savedOcclusalCentroidLocal;
+	private Vector3 _savedSagittalMidpointLocal;
+	private bool _hasSavedPlaneOrigins = false;
 
 	private float _masterMinX = 0f;
 	private float _masterMaxX = 0f;
@@ -133,6 +136,9 @@ public class BaseBuilder : MonoBehaviour
 			DestroyPlanePreviews();
 
 			_baseRotation = CalculateRotation();
+			_savedOcclusalCentroidLocal = (_occlusalPoints[0] + _occlusalPoints[1] + _occlusalPoints[2]) / 3f;
+			_savedSagittalMidpointLocal = (_sagittalPoints[0] + _sagittalPoints[1]) * 0.5f;
+			_hasSavedPlaneOrigins = true;
 
 			DestroyPlanePoints();
 
@@ -462,7 +468,22 @@ public class BaseBuilder : MonoBehaviour
 
 		if (spline.transform.parent.TryGetComponent<ScanController>(out var controller))
 		{
-			controller.jawType = _bUpperJaw ? ScanController.JawType.Upper : ScanController.JawType.Lower;
+			ScanController.JawType builtType = _bUpperJaw ? ScanController.JawType.Upper : ScanController.JawType.Lower;
+			controller.jawType = builtType;
+
+			if (_hasSavedPlaneOrigins)
+			{
+				AnatomicalReferenceFrame refFrame = AnatomicalReferenceFrame.CreateFromBaseBuilder(
+					builtType,
+					_baseRotation,
+					_savedOcclusalCentroidLocal,
+					_savedSagittalMidpointLocal,
+					_masterMinX,
+					_masterMaxX,
+					_masterMinZ,
+					_masterMaxZ);
+				controller.SetReferenceFrame(refFrame);
+			}
 
 			controller.UpdateOriginalState();
 			controller.InitializeTeethDictionary();
@@ -1412,6 +1433,7 @@ public class BaseBuilder : MonoBehaviour
 
 		// reset main flag and state
 		_bUpperJaw = true;
+		_hasSavedPlaneOrigins = false;
 
 		currentState = BuilderState.MarkOcclusal;
 
