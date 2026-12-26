@@ -53,6 +53,13 @@ public enum AnalysisPoseMode
 	BookOpenFaceUp = 1  // Both casts rotated face-up with flush back walls (ideal for occlusal widths & WALA)
 }
 
+public enum CrossSectionPlaneManipulationMode
+{
+	Locked                     = 0, // Plane cannot move or rotate while placing/editing points
+	SlideMesialDistal          = 1, // Slide plane strictly along the tooth's Mesial-Distal vector (rotation locked)
+	RotateAroundOcclusalNormal = 2  // Rotate plane strictly around the Occlusal vertical axis (position locked)
+}
+
 [Flags]
 public enum AnalysisVisualComponents
 {

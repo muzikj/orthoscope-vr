@@ -142,4 +142,26 @@ public class UIEvents
 
 	public static event Action OnClearAllAnalysisAnnotationsRequested;
 	public static void RequestClearAllAnalysisAnnotations() => OnClearAllAnalysisAnnotationsRequested?.Invoke();
+
+	// orthodontic analysis: 2D cross-section + overjet/overbite events
+	public static event Action<int> OnSelectCrossSectionIncisorRequested;
+	public static void RequestSelectCrossSectionIncisor(int incisorFdi) => OnSelectCrossSectionIncisorRequested?.Invoke(incisorFdi);
+
+	public static event Action<CrossSectionPlaneManipulationMode> OnSetCrossSectionPlaneModeRequested;
+	public static void RequestSetCrossSectionPlaneMode(CrossSectionPlaneManipulationMode mode) => OnSetCrossSectionPlaneModeRequested?.Invoke(mode);
+
+	public static event Action OnToggleCrossSectionPerpendicularToMDRequested;
+	public static void RequestToggleCrossSectionPerpendicularToMD() => OnToggleCrossSectionPerpendicularToMDRequested?.Invoke();
+
+	public static event Action OnResetCrossSectionPlaneRequested;
+	public static void RequestResetCrossSectionPlane() => OnResetCrossSectionPlaneRequested?.Invoke();
+
+	public static event Action<float> OnNudgeCrossSectionSlideRequested;
+	public static void RequestNudgeCrossSectionSlide(float deltaMm) => OnNudgeCrossSectionSlideRequested?.Invoke(deltaMm);
+
+	public static event Action<float> OnNudgeCrossSectionRotateRequested;
+	public static void RequestNudgeCrossSectionRotate(float deltaDegrees) => OnNudgeCrossSectionRotateRequested?.Invoke(deltaDegrees);
+
+	public static event Action OnClearOverjetOverbitePointsRequested;
+	public static void RequestClearOverjetOverbitePoints() => OnClearOverjetOverbitePointsRequested?.Invoke();
 }

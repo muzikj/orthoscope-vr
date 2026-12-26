@@ -218,4 +218,17 @@ public class UIManager : MonoBehaviour
 	public void ClickSelectAnalysisAnnotation(string annotationId) => UIEvents.RequestSelectAnalysisAnnotation(annotationId);
 	public void ClickDeleteSelectedAnalysisAnnotation() => UIEvents.RequestDeleteSelectedAnalysisAnnotation();
 	public void ClickClearAllAnalysisAnnotations() => UIEvents.RequestClearAllAnalysisAnnotations();
+
+	// Orthodontic Analysis: 2D Cross-Section + Overjet / Overbite
+	public void ClickStartOverjetMode() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.Overjet);
+	public void ClickStartOverbiteMode() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.Overbite);
+	public void ClickSelectCrossSectionIncisor(int incisorFdi) => UIEvents.RequestSelectCrossSectionIncisor(incisorFdi);
+	public void ClickToggleCrossSectionPerpendicularToMD() => UIEvents.RequestToggleCrossSectionPerpendicularToMD();
+	public void ClickLockCrossSectionPlane() => UIEvents.RequestSetCrossSectionPlaneMode(CrossSectionPlaneManipulationMode.Locked);
+	public void ClickUnlockSlideCrossSectionPlane() => UIEvents.RequestSetCrossSectionPlaneMode(CrossSectionPlaneManipulationMode.SlideMesialDistal);
+	public void ClickUnlockRotateCrossSectionPlane() => UIEvents.RequestSetCrossSectionPlaneMode(CrossSectionPlaneManipulationMode.RotateAroundOcclusalNormal);
+	public void ClickResetCrossSectionPlane() => UIEvents.RequestResetCrossSectionPlane();
+	public void ClickNudgeCrossSectionSlide(float deltaMm) => UIEvents.RequestNudgeCrossSectionSlide(deltaMm);
+	public void ClickNudgeCrossSectionRotate(float deltaDegrees) => UIEvents.RequestNudgeCrossSectionRotate(deltaDegrees);
+	public void ClickClearOverjetOverbitePoints() => UIEvents.RequestClearOverjetOverbitePoints();
 }

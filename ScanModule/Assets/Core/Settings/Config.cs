@@ -390,6 +390,43 @@ public class Config : MonoBehaviour
 	[Tooltip("Subtle color for flattened projection drop lines and quad-angle extension guides.")]
 	public Color analysisHelperLineColor = new(0.39f, 0.45f, 0.55f, 0.75f);
 
+	[Header("Orthodontic Analysis: 2D Cross-Section & Overjet/Overbite")]
+	[Tooltip("Normal clinical Overjet minimum (mm, standard = 1.0 mm).")]
+	public float overjetNormalMinMm = 1.0f;
+	[Tooltip("Normal clinical Overjet maximum (mm, standard = 4.0 mm).")]
+	public float overjetNormalMaxMm = 4.0f;
+	[Tooltip("Normal clinical Overbite minimum (mm, standard = 1.0 mm).")]
+	public float overbiteNormalMinMm = 1.0f;
+	[Tooltip("Normal clinical Overbite maximum (mm, standard = 4.0 mm).")]
+	public float overbiteNormalMaxMm = 4.0f;
+	[Tooltip("Default half-span of the 2D cross-section viewport in clinical mm (zoom = 1x).")]
+	[Min(5f)]
+	public float crossSectionViewHalfSpanMm = 18.0f;
+	[Tooltip("Maximum manual Mesial-Distal slide offset allowed for the cross-section plane (mm).")]
+	[Min(2f)]
+	public float crossSectionMaxSlideOffsetMm = 12.0f;
+	[Tooltip("Maximum manual yaw rotation around the Occlusal vertical axis (degrees).")]
+	[Range(5f, 89f)]
+	public float crossSectionMaxYawDegrees = 75.0f;
+	[Tooltip("Translucent color for the 3D incisor slicing plane on the casts.")]
+	public Color crossSectionSlicePlaneColor = new(0.10f, 0.45f, 0.91f, 0.18f);
+	[Tooltip("Background color of the 2D Cross-Section vector viewport.")]
+	public Color crossSection2DBackgroundColor = new(0.97f, 0.98f, 0.99f, 0.96f);
+	[Tooltip("Outline color for the sliced Upper cast contour in the 2D viewport.")]
+	public Color crossSection2DUpperContourColor = new(0.12f, 0.16f, 0.24f, 1.00f);
+	[Tooltip("Outline color for the sliced Lower cast contour in the 2D viewport.")]
+	public Color crossSection2DLowerContourColor = new(0.32f, 0.39f, 0.50f, 1.00f);
+	[Tooltip("Marker color for the Upper incisor point (3D & 2D).")]
+	public Color crossSectionUpperPointColor = new(0.10f, 0.45f, 0.91f, 1.00f);
+	[Tooltip("Marker color for the Lower incisor point (3D & 2D).")]
+	public Color crossSectionLowerPointColor = new(0.90f, 0.54f, 0.00f, 1.00f);
+	[Tooltip("Primary bold color for the active critical leg (Horizontal for Overjet, Vertical for Overbite).")]
+	public Color crossSectionCriticalLegColor = new(0.00f, 0.72f, 0.58f, 1.00f);
+	[Tooltip("Muted color for the non-critical right-triangle leg.")]
+	public Color crossSectionSecondaryLegColor = new(0.39f, 0.45f, 0.55f, 1.00f);
+	[Tooltip("Subtle color for the optional smaller diagonal hypotenuse.")]
+	public Color crossSectionHypotenuseColor = new(0.58f, 0.64f, 0.72f, 0.70f);
+
 	private void Awake()
 	{
 		if (Instance != null && Instance != this)

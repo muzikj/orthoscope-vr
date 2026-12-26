@@ -27,8 +27,9 @@ public class AnnotationXRMarker : MonoBehaviour
 		BasePlanar,     // BaseBuilder Occlusal (3) & Sagittal (2) points
 		BaseGumSpline,  // BaseBuilder GumSkirt outline spline points
 		SegPairPoint,   // Tooth Segmentation Stage 1 Mesial/Distal disk pair points
-		SegToothMargin, // Tooth Segmentation Stage 3 circling tooth spline points
-		AnalysisPoint   // Orthodontic Analysis Distance & Angle measurement points
+		SegToothMargin,       // Tooth Segmentation Stage 3 circling tooth spline points
+		AnalysisPoint,        // Orthodontic Analysis Distance & Angle measurement points
+		AnalysisOverjetPoint  // Orthodontic Analysis Overjet & Overbite synced 3D/2D points
 	}
 
 	private struct EditablePointTarget
@@ -88,6 +89,11 @@ public class AnnotationXRMarker : MonoBehaviour
 	private ToothAxisHandle _hoveredAxisHandle;
 	private ToothAxisHandle _draggedAxisHandle;
 	private float _axisDragDistance;
+
+	// Analysis Cross-Section 3D slice plane handle hover/drag
+	private bool _hoveredCrossSectionHandle;
+	private bool _draggingCrossSectionHandle;
+	private float _crossSectionDragDistance;
 
 	// Unified point hover & dual-button (Trigger + Undo) drag
 	private EditablePointTarget _hoveredPoint;
@@ -795,7 +801,21 @@ public class AnnotationXRMarker : MonoBehaviour
 
 		if (analysisActive)
 		{
-			if (OrthodonticAnalysisManager.Instance.TryRaycastAnnotationPoint(
+			if (OrthodonticAnalysisManager.Instance.IsOverjetOrOverbiteActive &&
+				OrthodonticAnalysisManager.Instance.TryRaycastOverjetOverbitePoint(
+					rayOrigin, rayDir, maxDist,
+					out bool isUpperPt, out _, out _, out GameObject ojMarkObj))
+			{
+				target = new EditablePointTarget
+				{
+					kind = EditablePointKind.AnalysisOverjetPoint,
+					scan = isUpperPt ? OrthodonticAnalysisManager.Instance.UpperScan : OrthodonticAnalysisManager.Instance.LowerScan,
+					flag = isUpperPt,
+					markObj = ojMarkObj
+				};
+				found = true;
+			}
+			else if (OrthodonticAnalysisManager.Instance.TryRaycastAnnotationPoint(
 				rayOrigin, rayDir, maxDist,
 				out string annId, out int ptIdx, out ScanController ownerScan, out _, out _, out GameObject markObj))
 			{
@@ -966,6 +986,10 @@ public class AnnotationXRMarker : MonoBehaviour
 			case EditablePointKind.AnalysisPoint:
 				OrthodonticAnalysisManager.Instance?.MoveAnnotationPoint(_draggedPoint.analysisAnnotationId, _draggedPoint.pointIndex, hitScan, worldPos, worldNormal);
 				break;
+
+			case EditablePointKind.AnalysisOverjetPoint:
+				OrthodonticAnalysisManager.Instance?.MoveOverjetOverbitePoint(_draggedPoint.flag, worldPos);
+				break;
 		}
 	}
 
@@ -999,6 +1023,10 @@ public class AnnotationXRMarker : MonoBehaviour
 
 			case EditablePointKind.AnalysisPoint:
 				OrthodonticAnalysisManager.Instance?.EndMoveAnnotationPoint(finished.analysisAnnotationId);
+				break;
+
+			case EditablePointKind.AnalysisOverjetPoint:
+				OrthodonticAnalysisManager.Instance?.EndMoveOverjetOverbitePoint();
 				break;
 		}
 	}
@@ -1071,8 +1099,8 @@ public class AnnotationXRMarker : MonoBehaviour
 					if (!dragOccludedByBackface)
 					{
 						ScanController dragScan = dragHit.collider.GetComponentInParent<ScanController>();
-						bool allowDragOnScan = _draggedPoint.kind == EditablePointKind.AnalysisPoint
-							? (OrthodonticAnalysisManager.Instance != null && OrthodonticAnalysisManager.Instance.IsScanInAnalysisContext(dragScan))
+						bool allowDragOnScan = (_draggedPoint.kind == EditablePointKind.AnalysisPoint || _draggedPoint.kind == EditablePointKind.AnalysisOverjetPoint)
+							? (OrthodonticAnalysisManager.Instance != null && !OrthodonticAnalysisManager.Instance.IsCrossSection2DDragging && OrthodonticAnalysisManager.Instance.IsScanInAnalysisContext(dragScan))
 							: (_draggedPoint.scan == null || dragScan == _draggedPoint.scan);
 						if (allowDragOnScan)
 						{
@@ -1117,6 +1145,65 @@ public class AnnotationXRMarker : MonoBehaviour
 		ScanController rawHitScan = hasRawSurfaceHit ? hit.collider.GetComponentInParent<ScanController>() : null;
 		ScanController occlusionHitScan = hasOcclusionHit ? occlusionHit.collider.GetComponentInParent<ScanController>() : null;
 		float surfaceScaleRatio = GetScanScaleRatio(hasRawSurfaceHit ? rawHitScan : occlusionHitScan);
+
+		// Analysis Cross-Section: prioritize 3D Slice Plane Handle when unlocked (Slide M-D or Rotate Yaw)
+		if (analysisActive && OrthodonticAnalysisManager.Instance.IsCrossSectionPlaneHandleInteractive && !OrthodonticAnalysisManager.Instance.IsCrossSection2DDragging)
+		{
+			if (_draggingCrossSectionHandle)
+			{
+				if (IsTriggerHeld)
+				{
+					Vector3 targetWorld = currentOrigin.position + (currentOrigin.forward * _crossSectionDragDistance);
+					OrthodonticAnalysisManager.Instance.DragCrossSectionPlaneHandleToward(targetWorld);
+					_ghostMark.SetActive(false);
+					HideCloseLoopVisual();
+					HideEditReticleVisual();
+					GameObject hObj = OrthodonticAnalysisManager.Instance.CrossSectionPlaneHandleObject;
+					Vector3 hEnd = hObj != null ? hObj.transform.position : targetWorld;
+					UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, hEnd, RayAxisDragColor);
+					return;
+				}
+				else
+				{
+					_draggingCrossSectionHandle = false;
+					OrthodonticAnalysisManager.Instance.EndCrossSectionPlaneHandleDrag();
+				}
+			}
+
+			if (OrthodonticAnalysisManager.Instance.TryRaycastCrossSectionPlaneHandle(
+				currentOrigin.position, currentOrigin.forward, Config.Instance.raycastMaxDistance, out float handleDist))
+			{
+				_hoveredCrossSectionHandle = true;
+				_crossSectionDragDistance = handleDist;
+				OrthodonticAnalysisManager.Instance.SetCrossSectionPlaneHandleHovered(true);
+				ClearHoveredEditablePoint();
+				_ghostMark.SetActive(false);
+				HideCloseLoopVisual();
+				HideEditReticleVisual();
+				GameObject hObj = OrthodonticAnalysisManager.Instance.CrossSectionPlaneHandleObject;
+				Vector3 hEnd = hObj != null ? hObj.transform.position : currentOrigin.position + (currentOrigin.forward * handleDist);
+				UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, hEnd, RayAxisHoverColor);
+				return;
+			}
+			else if (_hoveredCrossSectionHandle)
+			{
+				_hoveredCrossSectionHandle = false;
+				OrthodonticAnalysisManager.Instance.SetCrossSectionPlaneHandleHovered(false);
+			}
+		}
+		else
+		{
+			if (_hoveredCrossSectionHandle)
+			{
+				_hoveredCrossSectionHandle = false;
+				OrthodonticAnalysisManager.Instance?.SetCrossSectionPlaneHandleHovered(false);
+			}
+			if (_draggingCrossSectionHandle)
+			{
+				_draggingCrossSectionHandle = false;
+				OrthodonticAnalysisManager.Instance?.EndCrossSectionPlaneHandleDrag();
+			}
+		}
 
 		// Stage 2 (EditAxes): prioritize direct pointer hover & trigger-drag on Red Axis Handles
 		if (segActive && segStage == SegmentationStage.EditAxes)
@@ -1202,7 +1289,7 @@ public class AnnotationXRMarker : MonoBehaviour
 
 			if (analysisActive && _hoveredScan != null &&
 				OrthodonticAnalysisManager.Instance.IsScanInAnalysisContext(_hoveredScan) &&
-				OrthodonticAnalysisManager.Instance.IsAnnotationToolActive)
+				OrthodonticAnalysisManager.Instance.IsPointerPlacementToolActive)
 			{
 				Vector3 potentialPosition = hit.point + (hit.normal * scaledSurfaceOffset);
 				if (OrthodonticAnalysisManager.Instance.WillSnapToActivePolylineEnd(potentialPosition, out Vector3 snapPos, out Vector3 snapNorm))
@@ -1401,7 +1488,7 @@ public class AnnotationXRMarker : MonoBehaviour
 		// Standard non-hovered visuals
 		if (analysisActive)
 		{
-			if (_hoveredScan != null && _hasSurfaceHit && OrthodonticAnalysisManager.Instance.IsAnnotationToolActive)
+			if (_hoveredScan != null && _hasSurfaceHit && OrthodonticAnalysisManager.Instance.IsPointerPlacementToolActive)
 			{
 				float pointMult = Config.Instance != null ? Config.Instance.analysisPointScaleMult : 0.50f;
 				_ghostMark.transform.localScale = Config.Instance.ghostMarkPrefab.transform.localScale * (_hoveredScan.transform.lossyScale.x * pointMult * 1.15f);
@@ -1515,6 +1602,15 @@ public class AnnotationXRMarker : MonoBehaviour
 	{
 		if (_suppressInputsUntilBothReleased || _isDraggingPoint) return;
 
+		if (IsAnalyzing && _hoveredCrossSectionHandle && OrthodonticAnalysisManager.Instance.IsCrossSectionPlaneHandleInteractive)
+		{
+			Transform curOrigin = ActivePointerOrigin;
+			Vector3 ptrWorld = curOrigin != null ? curOrigin.position + (curOrigin.forward * _crossSectionDragDistance) : Vector3.zero;
+			_draggingCrossSectionHandle = true;
+			OrthodonticAnalysisManager.Instance.BeginCrossSectionPlaneHandleDrag(ptrWorld);
+			return;
+		}
+
 		if (IsSegmentingTeeth && ToothSegmentationManager.Instance.CurrentStage == SegmentationStage.EditAxes && _hoveredAxisHandle != null)
 		{
 			_draggedAxisHandle = _hoveredAxisHandle;
@@ -1560,6 +1656,12 @@ public class AnnotationXRMarker : MonoBehaviour
 
 	private void OnTriggerReleased(InputAction.CallbackContext context)
 	{
+		if (_draggingCrossSectionHandle)
+		{
+			_draggingCrossSectionHandle = false;
+			OrthodonticAnalysisManager.Instance?.EndCrossSectionPlaneHandleDrag();
+		}
+
 		if (_draggedAxisHandle != null)
 		{
 			_draggedAxisHandle = null;

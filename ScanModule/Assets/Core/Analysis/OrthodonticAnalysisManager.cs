@@ -28,14 +28,27 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 	public OrthodonticAnalysisReport CurrentReport { get; private set; } = new();
 
 	public event Action OnAnalysisStateChanged;
+	public event Action OnCrossSectionChanged;
 
 	public bool IsAnnotationToolActive => IsActive && AnalysisAnnotationController.IsAnnotationTool(CurrentToolMode);
-	public GameObject LastPlacedAnnotationMarkObj => _annotations?.LastPlacedMarkObj;
+	public bool IsOverjetOrOverbiteActive => IsActive && OverjetOverbiteController.IsOverjetOrOverbiteTool(CurrentToolMode);
+	public bool IsPointerPlacementToolActive => IsAnnotationToolActive || IsOverjetOrOverbiteActive;
+	public bool IsCrossSection2DDragging => _overjetOverbite != null && _overjetOverbite.Is2DPanelDragging;
+	public bool IsCrossSectionPlaneHandleInteractive => IsOverjetOrOverbiteActive && _overjetOverbite != null && _overjetOverbite.IsPlaneHandleInteractive;
+	public GameObject CrossSectionPlaneHandleObject => _overjetOverbite?.PlaneHandleObject;
+	public int ActiveIncisorFdi => _overjetOverbite != null ? _overjetOverbite.ActiveIncisorFdi : 21;
+	public CrossSectionPlaneManipulationMode CurrentCrossSectionPlaneMode => _overjetOverbite != null ? _overjetOverbite.PlaneManipulationMode : CrossSectionPlaneManipulationMode.Locked;
+	public CrossSectionSliceResult LatestCrossSectionSlice => _overjetOverbite?.LatestSlice;
+	public OverjetOverbiteMeasurementPair ActiveOverjetOverbitePair => _overjetOverbite?.GetActivePair();
+
+	public GameObject LastPlacedAnnotationMarkObj =>
+		IsOverjetOrOverbiteActive ? _overjetOverbite?.LastPlacedMarkObj : _annotations?.LastPlacedMarkObj;
 	public string SelectedAnnotationId => _annotations?.SelectedAnnotationId;
 
 	private readonly ReferencePlaneVisualizer _planeVisualizer = new();
 	private readonly AnalysisVisualResources _visualResources = new();
 	private AnalysisAnnotationController _annotations;
+	private OverjetOverbiteController _overjetOverbite;
 
 	private void Awake()
 	{
@@ -45,6 +58,8 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 			return;
 		}
 		_annotations = new AnalysisAnnotationController(_visualResources);
+		_overjetOverbite = new OverjetOverbiteController(_visualResources);
+		_overjetOverbite.OnCrossSectionDataChanged += HandleCrossSectionInternalChanged;
 		Instance = this;
 	}
 
@@ -53,6 +68,7 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		if (IsActive)
 		{
 			_annotations?.RefreshDynamicVisualsIfScansMoved();
+			_overjetOverbite?.RefreshIfScansMoved(IsOverjetOrOverbiteActive);
 		}
 	}
 
@@ -69,6 +85,13 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		UIEvents.OnSelectAnalysisAnnotationRequested += HandleSelectAnnotation;
 		UIEvents.OnDeleteSelectedAnalysisAnnotationRequested += HandleDeleteSelectedAnnotation;
 		UIEvents.OnClearAllAnalysisAnnotationsRequested += HandleClearAllAnnotations;
+		UIEvents.OnSelectCrossSectionIncisorRequested += HandleSelectCrossSectionIncisor;
+		UIEvents.OnSetCrossSectionPlaneModeRequested += HandleSetCrossSectionPlaneMode;
+		UIEvents.OnToggleCrossSectionPerpendicularToMDRequested += HandleToggleCrossSectionPerpMD;
+		UIEvents.OnResetCrossSectionPlaneRequested += HandleResetCrossSectionPlane;
+		UIEvents.OnNudgeCrossSectionSlideRequested += HandleNudgeCrossSectionSlide;
+		UIEvents.OnNudgeCrossSectionRotateRequested += HandleNudgeCrossSectionRotate;
+		UIEvents.OnClearOverjetOverbitePointsRequested += HandleClearOverjetOverbitePoints;
 		Config.OnVisualConfigChanged += HandleVisualConfigChanged;
 	}
 
@@ -85,6 +108,13 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		UIEvents.OnSelectAnalysisAnnotationRequested -= HandleSelectAnnotation;
 		UIEvents.OnDeleteSelectedAnalysisAnnotationRequested -= HandleDeleteSelectedAnnotation;
 		UIEvents.OnClearAllAnalysisAnnotationsRequested -= HandleClearAllAnnotations;
+		UIEvents.OnSelectCrossSectionIncisorRequested -= HandleSelectCrossSectionIncisor;
+		UIEvents.OnSetCrossSectionPlaneModeRequested -= HandleSetCrossSectionPlaneMode;
+		UIEvents.OnToggleCrossSectionPerpendicularToMDRequested -= HandleToggleCrossSectionPerpMD;
+		UIEvents.OnResetCrossSectionPlaneRequested -= HandleResetCrossSectionPlane;
+		UIEvents.OnNudgeCrossSectionSlideRequested -= HandleNudgeCrossSectionSlide;
+		UIEvents.OnNudgeCrossSectionRotateRequested -= HandleNudgeCrossSectionRotate;
+		UIEvents.OnClearOverjetOverbitePointsRequested -= HandleClearOverjetOverbitePoints;
 		Config.OnVisualConfigChanged -= HandleVisualConfigChanged;
 	}
 
@@ -93,9 +123,20 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		if (Instance == this)
 			Instance = null;
 
+		if (_overjetOverbite != null)
+		{
+			_overjetOverbite.OnCrossSectionDataChanged -= HandleCrossSectionInternalChanged;
+			_overjetOverbite.Dispose();
+		}
 		_annotations?.Dispose();
 		_planeVisualizer.Dispose();
 		_visualResources.Dispose();
+	}
+
+	private void HandleCrossSectionInternalChanged()
+	{
+		_overjetOverbite?.SyncToReport(CurrentReport);
+		OnCrossSectionChanged?.Invoke();
 	}
 
 	public bool IsScanInAnalysisContext(ScanController scan)
@@ -120,6 +161,7 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		CurrentToolMode = AnalysisToolMode.None;
 		_annotations?.SetActivePolylinePulse(1f);
 		_annotations?.ApplyVisibility(AnalysisVisualComponents.None);
+		_overjetOverbite?.OnToolModeChanged(AnalysisToolMode.None, isAnalysisActive: false);
 		_planeVisualizer.Detach();
 
 		if (ToothSegmentationManager.Instance != null && !ToothSegmentationManager.Instance.IsActive)
@@ -175,6 +217,7 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		CurrentProjectionPlane = ProjectionPlaneMode.None3D;
 		CurrentTargetPlane = AnatomicalPlane.Occlusal;
 		_annotations?.SetActiveScans(UpperScan, LowerScan);
+		_overjetOverbite?.SetActiveScans(UpperScan, LowerScan);
 
 		// Ensure the configured segmentation overlays are applied cleanly on both scans
 		if (ToothSegmentationManager.Instance != null)
@@ -391,11 +434,14 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 			}
 		}
 
+		_overjetOverbite?.OnToolModeChanged(mode, isAnalysisActive: true);
 		RefreshReferencePlaneVisuals();
 		OnAnalysisStateChanged?.Invoke();
 
 		if (mode == AnalysisToolMode.None)
 			UIEvents.RequestUIMessage("Analysis tool stopped (Idle).");
+		else if (OverjetOverbiteController.IsOverjetOrOverbiteTool(mode) && _overjetOverbite != null)
+			UIEvents.RequestUIMessage(_overjetOverbite.GetCurrentStepPrompt());
 		else
 			UIEvents.RequestUIMessage($"Analysis tool active: {mode}");
 	}
@@ -581,6 +627,8 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 
 		_annotations?.RefreshAllVisuals();
 		_annotations?.SyncToReport(CurrentReport);
+		_overjetOverbite?.RefreshAllVisuals(IsOverjetOrOverbiteActive);
+		_overjetOverbite?.SyncToReport(CurrentReport);
 		RefreshReferencePlaneVisuals();
 		OnAnalysisStateChanged?.Invoke();
 	}
@@ -698,6 +746,16 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 			return;
 		}
 
+		if (OverjetOverbiteController.IsOverjetOrOverbiteTool(CurrentToolMode) && _overjetOverbite != null)
+		{
+			_overjetOverbite.Handle3DPointerTrigger(hitScan, worldPos, out string msg);
+			_overjetOverbite.SyncToReport(CurrentReport);
+			OnAnalysisStateChanged?.Invoke();
+			if (!string.IsNullOrEmpty(msg))
+				UIEvents.RequestUIMessage(msg);
+			return;
+		}
+
 		if (AnalysisAnnotationController.IsAnnotationTool(CurrentToolMode))
 		{
 			_annotations.HandlePointerTrigger(
@@ -792,7 +850,21 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 
 	public void UndoLastAnnotationAction()
 	{
-		if (!IsActive || _annotations == null) return;
+		if (!IsActive) return;
+
+		if (IsOverjetOrOverbiteActive && _overjetOverbite != null)
+		{
+			if (_overjetOverbite.UndoLastPoint(out string ojMsg))
+			{
+				_overjetOverbite.SyncToReport(CurrentReport);
+				OnAnalysisStateChanged?.Invoke();
+			}
+			if (!string.IsNullOrEmpty(ojMsg))
+				UIEvents.RequestUIMessage(ojMsg);
+			return;
+		}
+
+		if (_annotations == null) return;
 		if (_annotations.UndoLastAction(out string msg))
 		{
 			_annotations.SyncToReport(CurrentReport);
@@ -800,5 +872,155 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		}
 		if (!string.IsNullOrEmpty(msg))
 			UIEvents.RequestUIMessage(msg);
+	}
+
+	// =========================================================================
+	// CROSS-SECTION & OVERJET/OVERBITE FACADE (2D PANEL & 3D VR HANDLE API)
+	// =========================================================================
+
+	public bool GetActiveIncisorPlaneInfo(out bool isRotatedPerpMd, out float slideMm, out float yawDeg)
+	{
+		if (_overjetOverbite != null)
+			return _overjetOverbite.GetActiveIncisorPlaneInfo(out isRotatedPerpMd, out slideMm, out yawDeg);
+
+		isRotatedPerpMd = false;
+		slideMm = 0f;
+		yawDeg = 0f;
+		return false;
+	}
+
+	public string GetOverjetOverbitePrompt() =>
+		_overjetOverbite != null ? _overjetOverbite.GetCurrentStepPrompt() : string.Empty;
+
+	public void SetCrossSection2DDragging(bool dragging)
+	{
+		if (_overjetOverbite != null) _overjetOverbite.Is2DPanelDragging = dragging;
+	}
+
+	public void HandleCrossSection2DInteraction(Vector2 pt2DMm, bool isDrag, bool dragIsUpper, out bool resolvedIsUpper)
+	{
+		resolvedIsUpper = dragIsUpper;
+		if (!IsOverjetOrOverbiteActive || _overjetOverbite == null) return;
+		_overjetOverbite.Handle2DPanelClickOrDrag(pt2DMm, isDrag, dragIsUpper, out resolvedIsUpper, out string msg);
+		_overjetOverbite.SyncToReport(CurrentReport);
+		if (!isDrag && !string.IsNullOrEmpty(msg))
+			UIEvents.RequestUIMessage(msg);
+	}
+
+	public bool TryRaycastCrossSectionPlaneHandle(Vector3 rayOrigin, Vector3 rayDir, float maxDist, out float bestDist)
+	{
+		if (IsOverjetOrOverbiteActive && _overjetOverbite != null)
+			return _overjetOverbite.TryRaycastPlaneHandle(rayOrigin, rayDir, maxDist, out bestDist);
+		bestDist = float.MaxValue;
+		return false;
+	}
+
+	public void SetCrossSectionPlaneHandleHovered(bool hovered) =>
+		_overjetOverbite?.SetPlaneHandleHovered(hovered);
+
+	public void BeginCrossSectionPlaneHandleDrag(Vector3 pointerWorld) =>
+		_overjetOverbite?.BeginPlaneHandleDrag(pointerWorld);
+
+	public void DragCrossSectionPlaneHandleToward(Vector3 targetWorld) =>
+		_overjetOverbite?.DragPlaneHandleTowardWorldPoint(targetWorld);
+
+	public void EndCrossSectionPlaneHandleDrag() =>
+		_overjetOverbite?.EndPlaneHandleDrag();
+
+	public bool TryRaycastOverjetOverbitePoint(
+		Vector3 rayOrigin, Vector3 rayDir, float maxDist,
+		out bool isUpperPoint, out float dist, out float perpSq, out GameObject markObj)
+	{
+		if (IsOverjetOrOverbiteActive && _overjetOverbite != null)
+		{
+			return _overjetOverbite.TryRaycast3DPoint(
+				rayOrigin, rayDir, maxDist,
+				out isUpperPoint, out dist, out perpSq, out markObj);
+		}
+		isUpperPoint = true;
+		dist = float.MaxValue;
+		perpSq = float.MaxValue;
+		markObj = null;
+		return false;
+	}
+
+	public void MoveOverjetOverbitePoint(bool isUpperPoint, Vector3 worldPos)
+	{
+		if (!IsOverjetOrOverbiteActive || _overjetOverbite == null) return;
+		_overjetOverbite.Move3DPoint(isUpperPoint, worldPos);
+		_overjetOverbite.SyncToReport(CurrentReport);
+	}
+
+	public void EndMoveOverjetOverbitePoint()
+	{
+		if (!IsOverjetOrOverbiteActive || _overjetOverbite == null) return;
+		string msg = _overjetOverbite.EndMove3DPoint();
+		_overjetOverbite.SyncToReport(CurrentReport);
+		OnAnalysisStateChanged?.Invoke();
+		if (!string.IsNullOrEmpty(msg))
+			UIEvents.RequestUIMessage(msg);
+	}
+
+	private void HandleSelectCrossSectionIncisor(int fdi)
+	{
+		if (!IsActive)
+		{
+			if (!TryEnterAnalysisMode()) return;
+		}
+		if (!IsOverjetOrOverbiteActive)
+		{
+			HandleSetToolMode(AnalysisToolMode.Overjet);
+		}
+		if (_overjetOverbite != null)
+		{
+			_overjetOverbite.SelectIncisor(fdi, out string msg);
+			OnAnalysisStateChanged?.Invoke();
+			if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
+		}
+	}
+
+	private void HandleSetCrossSectionPlaneMode(CrossSectionPlaneManipulationMode mode)
+	{
+		if (!IsOverjetOrOverbiteActive || _overjetOverbite == null) return;
+		_overjetOverbite.SetPlaneManipulationMode(mode, out string msg);
+		OnAnalysisStateChanged?.Invoke();
+		if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
+	}
+
+	private void HandleToggleCrossSectionPerpMD()
+	{
+		if (!IsOverjetOrOverbiteActive || _overjetOverbite == null) return;
+		_overjetOverbite.TogglePerpendicularToMesialDistal(out string msg);
+		OnAnalysisStateChanged?.Invoke();
+		if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
+	}
+
+	private void HandleResetCrossSectionPlane()
+	{
+		if (!IsOverjetOrOverbiteActive || _overjetOverbite == null) return;
+		_overjetOverbite.ResetActivePlaneToDefault(out string msg);
+		OnAnalysisStateChanged?.Invoke();
+		if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
+	}
+
+	private void HandleNudgeCrossSectionSlide(float deltaMm)
+	{
+		if (!IsOverjetOrOverbiteActive || _overjetOverbite == null) return;
+		_overjetOverbite.NudgeSlideMm(deltaMm);
+	}
+
+	private void HandleNudgeCrossSectionRotate(float deltaDeg)
+	{
+		if (!IsOverjetOrOverbiteActive || _overjetOverbite == null) return;
+		_overjetOverbite.NudgeRotateDegrees(deltaDeg);
+	}
+
+	private void HandleClearOverjetOverbitePoints()
+	{
+		if (!IsOverjetOrOverbiteActive || _overjetOverbite == null) return;
+		_overjetOverbite.ClearCurrentModePoints(out string msg);
+		_overjetOverbite.SyncToReport(CurrentReport);
+		OnAnalysisStateChanged?.Invoke();
+		if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
 	}
 }
