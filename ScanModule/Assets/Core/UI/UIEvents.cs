@@ -127,4 +127,19 @@ public class UIEvents
 
 	public static event Action OnExportAnalysisJsonRequested;
 	public static void RequestExportAnalysisJson() => OnExportAnalysisJsonRequested?.Invoke();
+
+	public static event Action OnFinishActiveAnalysisAnnotationRequested;
+	public static void RequestFinishActiveAnalysisAnnotation() => OnFinishActiveAnalysisAnnotationRequested?.Invoke();
+
+	public static event Action OnFlipSelectedAngleSupplementRequested;
+	public static void RequestFlipSelectedAngleSupplement() => OnFlipSelectedAngleSupplementRequested?.Invoke();
+
+	public static event Action<string> OnSelectAnalysisAnnotationRequested;
+	public static void RequestSelectAnalysisAnnotation(string annotationId) => OnSelectAnalysisAnnotationRequested?.Invoke(annotationId);
+
+	public static event Action OnDeleteSelectedAnalysisAnnotationRequested;
+	public static void RequestDeleteSelectedAnalysisAnnotation() => OnDeleteSelectedAnalysisAnnotationRequested?.Invoke();
+
+	public static event Action OnClearAllAnalysisAnnotationsRequested;
+	public static void RequestClearAllAnalysisAnnotations() => OnClearAllAnalysisAnnotationsRequested?.Invoke();
 }

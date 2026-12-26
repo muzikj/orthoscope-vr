@@ -356,6 +356,40 @@ public class Config : MonoBehaviour
 	[Tooltip("Translucent color for the Frontal (ABO back-wall) reference plane in Analysis mode.")]
 	public Color analysisFrontalPlaneColor  = new(0.00f, 0.62f, 0.45f, 0.16f);
 
+	[Header("Orthodontic Analysis: 3D Annotation Visuals")]
+	[Tooltip("Scale multiplier for 3D analysis measurement points relative to markPrefab.")]
+	[Min(0.05f)]
+	public float analysisPointScaleMult = 0.50f;
+	[Tooltip("Thickness multiplier for primary measurement rods relative to splineRadius.")]
+	[Min(0.02f)]
+	public float analysisLineThicknessMult = 0.22f;
+	[Tooltip("Thickness multiplier for projection/drop helper rods relative to splineRadius.")]
+	[Min(0.02f)]
+	public float analysisHelperLineThicknessMult = 0.10f;
+	[Tooltip("Base font size for 3D floating measurement labels (in clinical mm scale).")]
+	[Min(2.0f)]
+	public float analysisLabelFontSizeMult = 22.0f;
+	[Tooltip("Radius of 3D angle arc sector fans (in clinical mm; clamped automatically to shorter arm).")]
+	[Min(0.5f)]
+	public float analysisAngleArcRadiusMm = 3.5f;
+	[Tooltip("Show the supplementary angle in parentheses alongside the active angle for Quad-Segment measurements.")]
+	public bool analysisShowDualAngleSupplement = true;
+
+	[Tooltip("Primary color for 3D Distance annotations (Cobalt Blue).")]
+	public Color analysisDistanceColor = new(0.10f, 0.45f, 0.91f, 1.00f);
+	[Tooltip("Highlight color for the currently selected 3D Distance annotation (Sky-Cyan).")]
+	public Color analysisDistanceSelectedColor = new(0.22f, 0.74f, 0.97f, 1.00f);
+	[Tooltip("Accent color for the active Polyline's last placed point (snap-to-finish target, Teal-Green).")]
+	public Color analysisPolylineTerminalColor = new(0.00f, 0.72f, 0.58f, 1.00f);
+	[Tooltip("Primary color for 3D Angle annotations (Warm Amber).")]
+	public Color analysisAngleColor = new(0.90f, 0.54f, 0.00f, 1.00f);
+	[Tooltip("Highlight color for the currently selected 3D Angle annotation (Sky-Cyan).")]
+	public Color analysisAngleSelectedColor = new(0.22f, 0.74f, 0.97f, 1.00f);
+	[Tooltip("Translucent fill color for 3D angle sector arc fans.")]
+	public Color analysisAngleArcFillColor = new(0.90f, 0.54f, 0.00f, 0.28f);
+	[Tooltip("Subtle color for flattened projection drop lines and quad-angle extension guides.")]
+	public Color analysisHelperLineColor = new(0.39f, 0.45f, 0.55f, 0.75f);
+
 	private void Awake()
 	{
 		if (Instance != null && Instance != this)

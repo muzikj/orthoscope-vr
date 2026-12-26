@@ -29,7 +29,13 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 
 	public event Action OnAnalysisStateChanged;
 
+	public bool IsAnnotationToolActive => IsActive && AnalysisAnnotationController.IsAnnotationTool(CurrentToolMode);
+	public GameObject LastPlacedAnnotationMarkObj => _annotations?.LastPlacedMarkObj;
+	public string SelectedAnnotationId => _annotations?.SelectedAnnotationId;
+
 	private readonly ReferencePlaneVisualizer _planeVisualizer = new();
+	private readonly AnalysisVisualResources _visualResources = new();
+	private AnalysisAnnotationController _annotations;
 
 	private void Awake()
 	{
@@ -38,7 +44,16 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 			Destroy(gameObject);
 			return;
 		}
+		_annotations = new AnalysisAnnotationController(_visualResources);
 		Instance = this;
+	}
+
+	private void LateUpdate()
+	{
+		if (IsActive)
+		{
+			_annotations?.RefreshDynamicVisualsIfScansMoved();
+		}
 	}
 
 	private void OnEnable()
@@ -49,6 +64,11 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		UIEvents.OnSetAnalysisTargetPlaneRequested += HandleSetTargetPlane;
 		UIEvents.OnSetAnalysisPoseModeRequested += HandleSetPoseMode;
 		UIEvents.OnExportAnalysisJsonRequested += HandleExportAnalysisJson;
+		UIEvents.OnFinishActiveAnalysisAnnotationRequested += HandleFinishActiveAnnotation;
+		UIEvents.OnFlipSelectedAngleSupplementRequested += HandleFlipSelectedAngleSupplement;
+		UIEvents.OnSelectAnalysisAnnotationRequested += HandleSelectAnnotation;
+		UIEvents.OnDeleteSelectedAnalysisAnnotationRequested += HandleDeleteSelectedAnnotation;
+		UIEvents.OnClearAllAnalysisAnnotationsRequested += HandleClearAllAnnotations;
 		Config.OnVisualConfigChanged += HandleVisualConfigChanged;
 	}
 
@@ -60,6 +80,11 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		UIEvents.OnSetAnalysisTargetPlaneRequested -= HandleSetTargetPlane;
 		UIEvents.OnSetAnalysisPoseModeRequested -= HandleSetPoseMode;
 		UIEvents.OnExportAnalysisJsonRequested -= HandleExportAnalysisJson;
+		UIEvents.OnFinishActiveAnalysisAnnotationRequested -= HandleFinishActiveAnnotation;
+		UIEvents.OnFlipSelectedAngleSupplementRequested -= HandleFlipSelectedAngleSupplement;
+		UIEvents.OnSelectAnalysisAnnotationRequested -= HandleSelectAnnotation;
+		UIEvents.OnDeleteSelectedAnalysisAnnotationRequested -= HandleDeleteSelectedAnnotation;
+		UIEvents.OnClearAllAnalysisAnnotationsRequested -= HandleClearAllAnnotations;
 		Config.OnVisualConfigChanged -= HandleVisualConfigChanged;
 	}
 
@@ -68,7 +93,9 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		if (Instance == this)
 			Instance = null;
 
+		_annotations?.Dispose();
 		_planeVisualizer.Dispose();
+		_visualResources.Dispose();
 	}
 
 	public bool IsScanInAnalysisContext(ScanController scan)
@@ -91,6 +118,8 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 
 		IsActive = false;
 		CurrentToolMode = AnalysisToolMode.None;
+		_annotations?.SetActivePolylinePulse(1f);
+		_annotations?.ApplyVisibility(AnalysisVisualComponents.None);
 		_planeVisualizer.Detach();
 
 		if (ToothSegmentationManager.Instance != null && !ToothSegmentationManager.Instance.IsActive)
@@ -145,6 +174,7 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		CurrentToolMode = AnalysisToolMode.None;
 		CurrentProjectionPlane = ProjectionPlaneMode.None3D;
 		CurrentTargetPlane = AnatomicalPlane.Occlusal;
+		_annotations?.SetActiveScans(UpperScan, LowerScan);
 
 		// Ensure the configured segmentation overlays are applied cleanly on both scans
 		if (ToothSegmentationManager.Instance != null)
@@ -346,6 +376,7 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 			if (!TryEnterAnalysisMode()) return;
 		}
 
+		_annotations?.OnToolModeChanged(mode);
 		CurrentToolMode = mode;
 
 		if (Config.Instance != null && Config.Instance.autoSnapPoseForAnalysisTools)
@@ -372,23 +403,82 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 	private void HandleSetProjectionPlane(ProjectionPlaneMode planeMode)
 	{
 		CurrentProjectionPlane = planeMode;
+		string msg = $"Measurement projection: {planeMode}";
+		if (IsActive && _annotations != null && _annotations.ApplyProjectionPlaneToSelected(planeMode, out string updatedMsg))
+		{
+			msg = updatedMsg;
+			_annotations.SyncToReport(CurrentReport);
+		}
 		RefreshReferencePlaneVisuals();
 		OnAnalysisStateChanged?.Invoke();
 		if (IsActive)
 		{
-			UIEvents.RequestUIMessage($"Measurement projection: {planeMode}");
+			UIEvents.RequestUIMessage(msg);
 		}
 	}
 
 	private void HandleSetTargetPlane(AnatomicalPlane targetPlane)
 	{
 		CurrentTargetPlane = targetPlane;
+		string msg = $"Target reference plane: {targetPlane}";
+		if (IsActive && _annotations != null && _annotations.ApplyTargetPlaneToSelected(targetPlane, out string updatedMsg))
+		{
+			msg = updatedMsg;
+			_annotations.SyncToReport(CurrentReport);
+		}
 		RefreshReferencePlaneVisuals();
 		OnAnalysisStateChanged?.Invoke();
 		if (IsActive)
 		{
-			UIEvents.RequestUIMessage($"Target reference plane: {targetPlane}");
+			UIEvents.RequestUIMessage(msg);
 		}
+	}
+
+	private void HandleFinishActiveAnnotation()
+	{
+		if (!IsActive || _annotations == null) return;
+		if (_annotations.FinishActiveAnnotation(out string msg))
+		{
+			_annotations.SyncToReport(CurrentReport);
+			OnAnalysisStateChanged?.Invoke();
+			if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
+		}
+	}
+
+	private void HandleFlipSelectedAngleSupplement()
+	{
+		if (!IsActive || _annotations == null) return;
+		_annotations.FlipSelectedAngleSupplement(out string msg);
+		_annotations.SyncToReport(CurrentReport);
+		OnAnalysisStateChanged?.Invoke();
+		if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
+	}
+
+	private void HandleSelectAnnotation(string annotationId)
+	{
+		if (!IsActive || _annotations == null) return;
+		_annotations.SelectAnnotation(annotationId);
+		OnAnalysisStateChanged?.Invoke();
+	}
+
+	private void HandleDeleteSelectedAnnotation()
+	{
+		if (!IsActive || _annotations == null) return;
+		if (_annotations.DeleteSelected(out string msg))
+		{
+			_annotations.SyncToReport(CurrentReport);
+			OnAnalysisStateChanged?.Invoke();
+		}
+		if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
+	}
+
+	private void HandleClearAllAnnotations()
+	{
+		if (!IsActive || _annotations == null) return;
+		_annotations.ClearAll();
+		_annotations.SyncToReport(CurrentReport);
+		OnAnalysisStateChanged?.Invoke();
+		UIEvents.RequestUIMessage("Cleared all distance & angle annotations.");
 	}
 
 	private void HandleSetPoseMode(AnalysisPoseMode poseMode)
@@ -449,6 +539,8 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 				UIEvents.RequestUIMessage("Casts opened Face-Up (Book Open).");
 		}
 
+		_annotations?.RefreshAllVisuals();
+		_annotations?.SyncToReport(CurrentReport);
 		OnAnalysisStateChanged?.Invoke();
 	}
 
@@ -487,6 +579,8 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		CurrentReport.rawUnitsToMillimeters = MeasurementUnits.GetRawLocalToMillimetersFactor();
 		CurrentReport.bolton = BoltonCalculator.Compute(UpperScan, LowerScan);
 
+		_annotations?.RefreshAllVisuals();
+		_annotations?.SyncToReport(CurrentReport);
 		RefreshReferencePlaneVisuals();
 		OnAnalysisStateChanged?.Invoke();
 	}
@@ -589,5 +683,122 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		foreach (char c in name)
 			sb.Append(Array.IndexOf(invalid, c) >= 0 ? '_' : c);
 		return sb.ToString();
+	}
+
+	// =========================================================================
+	// VR POINTER & EDITING FACADE (AnnotationXRMarker API)
+	// =========================================================================
+
+	public void HandlePointerTrigger(Vector3 worldPos, Vector3 worldNormal, ScanController hitScan, bool finishPolylineSnap = false)
+	{
+		if (!IsActive || _annotations == null || hitScan == null) return;
+		if (!IsScanInAnalysisContext(hitScan))
+		{
+			UIEvents.RequestUIMessage($"'{hitScan.name}' is not part of the active Analysis pair.");
+			return;
+		}
+
+		if (AnalysisAnnotationController.IsAnnotationTool(CurrentToolMode))
+		{
+			_annotations.HandlePointerTrigger(
+				CurrentToolMode,
+				CurrentProjectionPlane,
+				CurrentTargetPlane,
+				hitScan,
+				worldPos,
+				worldNormal,
+				finishPolylineSnap,
+				out string msg);
+			_annotations.SyncToReport(CurrentReport);
+			OnAnalysisStateChanged?.Invoke();
+			if (!string.IsNullOrEmpty(msg))
+				UIEvents.RequestUIMessage(msg);
+		}
+	}
+
+	public bool WillSnapToActivePolylineEnd(Vector3 worldPos, out Vector3 snapPos, out Vector3 snapNorm)
+	{
+		if (IsActive && CurrentToolMode == AnalysisToolMode.DistancePolyline && _annotations != null)
+			return _annotations.WillSnapToActivePolylineEnd(worldPos, out snapPos, out snapNorm);
+
+		snapPos = worldPos;
+		snapNorm = Vector3.up;
+		return false;
+	}
+
+	public bool IsActivePolylineEndPoint(string annotationId, int pointIndex, out Vector3 worldPos, out Vector3 worldNorm)
+	{
+		if (IsActive && CurrentToolMode == AnalysisToolMode.DistancePolyline && _annotations != null)
+			return _annotations.IsActivePolylineEndPoint(annotationId, pointIndex, out worldPos, out worldNorm);
+
+		worldPos = Vector3.zero;
+		worldNorm = Vector3.up;
+		return false;
+	}
+
+	public void SetActivePolylineClosePulse(float radiusScale)
+	{
+		_annotations?.SetActivePolylinePulse(radiusScale);
+	}
+
+	public bool TryRaycastAnnotationPoint(
+		Vector3 rayOrigin,
+		Vector3 rayDir,
+		float maxDist,
+		out string annotationId,
+		out int pointIndex,
+		out ScanController ownerScan,
+		out float dist,
+		out float perpSq,
+		out GameObject markObj)
+	{
+		if (IsActive && _annotations != null)
+		{
+			return _annotations.TryRaycastPoint(
+				rayOrigin, rayDir, maxDist,
+				out annotationId, out pointIndex, out ownerScan, out dist, out perpSq, out markObj);
+		}
+
+		annotationId = null;
+		pointIndex = -1;
+		ownerScan = null;
+		dist = float.MaxValue;
+		perpSq = float.MaxValue;
+		markObj = null;
+		return false;
+	}
+
+	public void BeginMoveAnnotationPoint(string annotationId, int pointIndex)
+	{
+		_annotations?.BeginMovePoint(annotationId, pointIndex);
+	}
+
+	public void MoveAnnotationPoint(string annotationId, int pointIndex, ScanController hitScan, Vector3 worldPos, Vector3 worldNormal)
+	{
+		if (!IsActive || _annotations == null) return;
+		_annotations.MovePoint(annotationId, pointIndex, hitScan, worldPos, worldNormal);
+		_annotations.SyncToReport(CurrentReport);
+	}
+
+	public void EndMoveAnnotationPoint(string annotationId)
+	{
+		if (!IsActive || _annotations == null) return;
+		string msg = _annotations.EndMovePoint(annotationId);
+		_annotations.SyncToReport(CurrentReport);
+		OnAnalysisStateChanged?.Invoke();
+		if (!string.IsNullOrEmpty(msg))
+			UIEvents.RequestUIMessage($"Moved point -> {msg}");
+	}
+
+	public void UndoLastAnnotationAction()
+	{
+		if (!IsActive || _annotations == null) return;
+		if (_annotations.UndoLastAction(out string msg))
+		{
+			_annotations.SyncToReport(CurrentReport);
+			OnAnalysisStateChanged?.Invoke();
+		}
+		if (!string.IsNullOrEmpty(msg))
+			UIEvents.RequestUIMessage(msg);
 	}
 }

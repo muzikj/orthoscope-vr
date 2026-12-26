@@ -203,4 +203,19 @@ public class UIManager : MonoBehaviour
 	public void ClickSetAnalysisPoseOccluded() => UIEvents.RequestSetAnalysisPoseMode(AnalysisPoseMode.Occluded);
 	public void ClickSetAnalysisPoseBookOpen() => UIEvents.RequestSetAnalysisPoseMode(AnalysisPoseMode.BookOpenFaceUp);
 	public void ClickExportAnalysisJson() => UIEvents.RequestExportAnalysisJson();
+
+	// Orthodontic Analysis: 3D Distance & Angle tools
+	public void ClickStartDistancePair() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.DistancePair);
+	public void ClickStartDistancePolyline() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.DistancePolyline);
+	public void ClickStartDistancePointToPlane() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.DistancePointToPlane);
+
+	public void ClickStartAngleTriplePoint() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.AngleTriplePoint);
+	public void ClickStartAngleQuadSegment() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.AngleQuadSegment);
+	public void ClickStartAngleLineToPlane() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.AngleLineToPlane);
+
+	public void ClickFinishActiveAnalysisAnnotation() => UIEvents.RequestFinishActiveAnalysisAnnotation();
+	public void ClickFlipSelectedAngleSupplement() => UIEvents.RequestFlipSelectedAngleSupplement();
+	public void ClickSelectAnalysisAnnotation(string annotationId) => UIEvents.RequestSelectAnalysisAnnotation(annotationId);
+	public void ClickDeleteSelectedAnalysisAnnotation() => UIEvents.RequestDeleteSelectedAnalysisAnnotation();
+	public void ClickClearAllAnalysisAnnotations() => UIEvents.RequestClearAllAnalysisAnnotations();
 }
