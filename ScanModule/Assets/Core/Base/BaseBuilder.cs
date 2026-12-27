@@ -16,6 +16,7 @@ public class BaseBuilder : MonoBehaviour
 
 	public static BaseBuilder Instance { get; private set; }
 	public GameObject LastPlacedMarkObj { get; private set; }
+	public bool IsProcessing => _bProcessing;
 
 	public enum BuilderState { MarkOcclusal, MarkSagittal, MarkUpperGums, MeshingUpper, MarkLowerGums, MeshingLower, Finished }
 	public BuilderState currentState = BuilderState.MarkOcclusal;

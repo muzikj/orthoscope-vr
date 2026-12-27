@@ -66,6 +66,10 @@ public class UIEvents
 	public static event Action<int> OnInjectSegmentationDebugDataRequested;
 	public static void RequestInjectSegmentationDebugData(int setIndex = 0) => OnInjectSegmentationDebugDataRequested?.Invoke(setIndex);
 
+	// running full one-click debug workflow (import -> base -> pair -> segmentation)
+	public static event Action<int> OnRunDebugWorkflowRequested;
+	public static void RequestRunDebugWorkflow(int presetIndex = 0) => OnRunDebugWorkflowRequested?.Invoke(presetIndex);
+
 	// tooth segmentation events
 	public static event Action<bool> OnToggleSegmentationModeRequested;
 	public static void RequestToggleSegmentationMode(bool active) => OnToggleSegmentationModeRequested?.Invoke(active);

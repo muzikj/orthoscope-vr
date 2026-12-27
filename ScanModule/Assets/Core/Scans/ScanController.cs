@@ -293,6 +293,8 @@ public class ScanController : MonoBehaviour
 		ApplySelectionMaterial();
 	}
 
+	public void SetSelected(bool selected) => ToggleSelection(selected);
+
 	private void ToggleSelection(bool? forceSelected = null)
 	{
 		Selected = forceSelected ?? !Selected;

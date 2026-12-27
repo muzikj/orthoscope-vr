@@ -159,6 +159,7 @@ public class UIManager : MonoBehaviour
 
 	public void ClickInjectDebugData(int setIndex) => UIEvents.RequestInjectDebugData(setIndex);
 	public void ClickInjectSegmentationDebugData(int setIndex) => UIEvents.RequestInjectSegmentationDebugData(setIndex);
+	public void ClickRunDebugWorkflow(int presetIndex) => UIEvents.RequestRunDebugWorkflow(presetIndex);
 
 	public void ClickStartToothSegmentation() => UIEvents.RequestToggleSegmentationMode(true);
 	public void ClickStopToothSegmentation() => UIEvents.RequestToggleSegmentationMode(false);
@@ -231,4 +232,11 @@ public class UIManager : MonoBehaviour
 	public void ClickNudgeCrossSectionSlide(float deltaMm) => UIEvents.RequestNudgeCrossSectionSlide(deltaMm);
 	public void ClickNudgeCrossSectionRotate(float deltaDegrees) => UIEvents.RequestNudgeCrossSectionRotate(deltaDegrees);
 	public void ClickClearOverjetOverbitePoints() => UIEvents.RequestClearOverjetOverbitePoints();
+
+	// Orthodontic Analysis: WALA Ridge (Transversal Analysis)
+	public void ClickStartWalaOptionA() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.WalaOptionA);
+	public void ClickStartWalaOptionB() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.WalaOptionB);
+	public void ClickStartWalaOptionC() => UIEvents.RequestSetAnalysisToolMode(AnalysisToolMode.WalaOptionC);
+	public void ClickToggleWalaOcclusalProjection() => UIEvents.RequestToggleWalaOcclusalProjection();
+	public void ClickClearActiveWalaOption() => UIEvents.RequestClearActiveWalaOption();
 }

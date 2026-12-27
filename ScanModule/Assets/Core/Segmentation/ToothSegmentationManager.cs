@@ -18,6 +18,7 @@ public class ToothSegmentationManager : MonoBehaviour
 	public int CurrentToothFDI => _context.CurrentToothFDI;
 	public GameObject LastPlacedPairMarkObj => _pairEditor?.LastPlacedPairMarkObj;
 	public bool IsPairedContext => _context.IsPairedContext;
+	public bool IsProcessing => _isProcessing;
 
 	private bool _isProcessing = false;
 
