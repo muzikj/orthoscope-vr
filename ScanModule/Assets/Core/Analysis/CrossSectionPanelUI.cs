@@ -148,8 +148,11 @@ public class CrossSectionPanelUI : MonoBehaviour
 				CrossSectionPlaneManipulationMode.RotateAroundOcclusalNormal => "UNLOCKED: Rotate Yaw",
 				_                                                            => "LOCKED"
 			};
-			planeStatusText.text =
-				$"Plane: {orient} | {lockState} | Slide {slideMm.ToString("+0.0;-0.0;0.0", CultureInfo.InvariantCulture)} mm | Yaw {yawDeg.ToString("+0.0;-0.0;0.0", CultureInfo.InvariantCulture)}\u00B0";
+			string slideStr = MeasurementUnits.FormatLengthFromMm(slideMm, includeSign: true);
+			string yawStr = MeasurementUnits.UseDegrees
+				? $"{yawDeg.ToString("+0.0;-0.0;0.0", CultureInfo.InvariantCulture)}\u00B0"
+				: $"{(yawDeg * Mathf.Deg2Rad).ToString("+0.000;-0.000;0.000", CultureInfo.InvariantCulture)} rad";
+			planeStatusText.text = $"Plane: {orient} | {lockState} | Slide {slideStr} | Yaw {yawStr}";
 		}
 
 		if (resultSummaryText != null)

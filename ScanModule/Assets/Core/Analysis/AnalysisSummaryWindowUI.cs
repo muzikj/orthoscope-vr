@@ -251,17 +251,33 @@ public class AnalysisSummaryWindowUI : MonoBehaviour
 			sb.Append($"<b>Tooth {e.incisorFdi} ({OverjetOverbiteController.GetIncisorShortName(e.incisorFdi)})</b>");
 			sb.Append(e.isRotatedPerpendicularToMesialDistal ? "  [Perp M-D]" : "  [Sagittal]");
 
-			if (e.overjet != null && e.overjet.hasUpperPoint && e.overjet.hasLowerPoint)
+			if (e.overjet != null && (e.overjet.hasUpperPoint || e.overjet.hasLowerPoint))
 			{
-				string oj = MeasurementUnits.FormatLengthFromMm(e.overjet.signedHorizontalMm, includeSign: true);
-				string hyp = showHypo ? $" (Diag {MeasurementUnits.FormatLengthFromMm(e.overjet.hypotenuseMm)})" : "";
-				sb.Append($"\n  Overjet: <b>{oj}</b>{hyp} — {e.overjet.interpretation}");
+				if (e.overjet.hasUpperPoint && e.overjet.hasLowerPoint)
+				{
+					string oj = MeasurementUnits.FormatLengthFromMm(e.overjet.signedHorizontalMm, includeSign: true);
+					string hyp = showHypo ? $" (Diag {MeasurementUnits.FormatLengthFromMm(e.overjet.hypotenuseMm)})" : "";
+					sb.Append($"\n  Overjet: <b>{oj}</b>{hyp} — {e.overjet.interpretation}");
+				}
+				else
+				{
+					string placed = e.overjet.hasUpperPoint ? "Upper placed, awaiting Lower" : "Lower placed, awaiting Upper";
+					sb.Append($"\n  Overjet: <i>In progress (1/2 — {placed})</i>");
+				}
 			}
-			if (e.overbite != null && e.overbite.hasUpperPoint && e.overbite.hasLowerPoint)
+			if (e.overbite != null && (e.overbite.hasUpperPoint || e.overbite.hasLowerPoint))
 			{
-				string ob = MeasurementUnits.FormatLengthFromMm(e.overbite.signedVerticalMm, includeSign: true);
-				string hyp = showHypo ? $" (Diag {MeasurementUnits.FormatLengthFromMm(e.overbite.hypotenuseMm)})" : "";
-				sb.Append($"\n  Overbite: <b>{ob}</b>{hyp} — {e.overbite.interpretation}");
+				if (e.overbite.hasUpperPoint && e.overbite.hasLowerPoint)
+				{
+					string ob = MeasurementUnits.FormatLengthFromMm(e.overbite.signedVerticalMm, includeSign: true);
+					string hyp = showHypo ? $" (Diag {MeasurementUnits.FormatLengthFromMm(e.overbite.hypotenuseMm)})" : "";
+					sb.Append($"\n  Overbite: <b>{ob}</b>{hyp} — {e.overbite.interpretation}");
+				}
+				else
+				{
+					string placed = e.overbite.hasUpperPoint ? "Upper placed, awaiting Lower" : "Lower placed, awaiting Upper";
+					sb.Append($"\n  Overbite: <i>In progress (1/2 — {placed})</i>");
+				}
 			}
 
 			AddClickableRow(sb.ToString(), isSelected, () =>

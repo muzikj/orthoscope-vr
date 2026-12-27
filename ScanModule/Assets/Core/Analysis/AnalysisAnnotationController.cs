@@ -816,6 +816,11 @@ namespace ScanModule.Analysis
 			bool showLabels = (visMask & AnalysisVisualComponents.MeasurementLabels3D) != 0;
 
 			ann.visualsRoot.SetActive(showThis);
+			for (int p = 0; p < ann.points.Count; p++)
+			{
+				if (ann.points[p]?.markObj != null)
+					ann.points[p].markObj.SetActive(showThis);
+			}
 			for (int i = 0; i < ann.labels.Count; i++)
 			{
 				if (ann.labels[i] != null && ann.labels[i].gameObject.activeSelf && !showLabels)

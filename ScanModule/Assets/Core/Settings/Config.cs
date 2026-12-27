@@ -304,7 +304,7 @@ public class Config : MonoBehaviour
 	[Header("Orthodontic Analysis: Units & Calibration")]
 	[Tooltip("True = Metric (mm), False = Imperial (in).")]
 	public bool isMetric = true;
-	[Tooltip("Scale ratio between raw scan-local coordinates and real clinical units (default 1:10x).")]
+	[Tooltip("Scale ratio between raw scan-local coordinates and real clinical units (default 1:1).")]
 	public MeasurementScaleRatio measurementScaleRatio = MeasurementScaleRatio.Ratio1To1;
 	[Tooltip("Inverts the scale ratio (e.g., 1:10x becomes 10x:1, dividing raw scan units by 10 when scans are 10x larger than real mm).")]
 	public bool isInverseScaleRatio = true;

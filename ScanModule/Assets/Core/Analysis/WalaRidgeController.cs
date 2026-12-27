@@ -61,7 +61,6 @@ namespace ScanModule.Analysis
 
 		private Material _upperMat;
 		private Material _lowerMat;
-		private Material _deltaMat;
 
 		public event Action OnWalaDataChanged;
 
@@ -490,7 +489,6 @@ namespace ScanModule.Analysis
 			ClearAll();
 			DestroyObj(ref _upperMat);
 			DestroyObj(ref _lowerMat);
-			DestroyObj(ref _deltaMat);
 			_upperScan = null;
 			_lowerScan = null;
 		}
@@ -598,13 +596,9 @@ namespace ScanModule.Analysis
 			Shader lit = Shader.Find("Universal Render Pipeline/Simple Lit")
 				?? Shader.Find("Universal Render Pipeline/Lit")
 				?? Shader.Find("Standard");
-			Shader unlit = Shader.Find("Universal Render Pipeline/Unlit")
-				?? Shader.Find("Sprites/Default")
-				?? Shader.Find("Unlit/Color");
 
 			_upperMat ??= CreateOpaqueMat(lit, "WalaMat_Upper");
 			_lowerMat ??= CreateOpaqueMat(lit, "WalaMat_Lower");
-			_deltaMat ??= CreateOpaqueMat(unlit, "WalaMat_Delta");
 			RefreshMaterialsFromConfig();
 
 			if (_upperRootObj == null || _upperRootObj.transform.parent != _upperScan.transform)

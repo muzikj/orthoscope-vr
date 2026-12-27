@@ -760,16 +760,10 @@ namespace ScanModule.Analysis
 		// PLANE MATH & ASYNC SLICING
 		// =========================================================================
 
-		private void RecomputePlaneAndTriggerSlice(bool forceMeshRefresh)
+		private CrossSectionPlaneFrame BuildPlaneFrameForState(IncisorState st)
 		{
-			if (_upperScan == null || _lowerScan == null || !_upperScan.ReferenceFrame.isValid)
-			{
-				_currentPlaneFrame = default;
-				return;
-			}
-
-			if (!_states.TryGetValue(_activeIncisorFdi, out IncisorState st))
-				return;
+			if (st == null || _upperScan == null || !_upperScan.ReferenceFrame.isValid)
+				return default;
 
 			AnatomicalReferenceFrame rf = _upperScan.ReferenceFrame;
 			Vector3 superior = rf.superiorAxisLocal.normalized;
@@ -780,7 +774,7 @@ namespace ScanModule.Analysis
 			Vector3 mdSlideAxis = baseLateral;
 
 			if (_upperScan.TeethData != null &&
-				_upperScan.TeethData.TryGetValue(_activeIncisorFdi, out ToothData tooth) &&
+				_upperScan.TeethData.TryGetValue(st.fdi, out ToothData tooth) &&
 				tooth != null && tooth.HasWidthPair)
 			{
 				Vector3 m = tooth.mesialPointLocal.Value;
@@ -810,7 +804,7 @@ namespace ScanModule.Analysis
 			float slideRaw = MeasurementUnits.MillimetersToRawLocal(st.slideOffsetMm);
 			Vector3 finalOrigin = toothCenterLocal + (mdSlideAxis * slideRaw);
 
-			_currentPlaneFrame = new CrossSectionPlaneFrame
+			return new CrossSectionPlaneFrame
 			{
 				isValid = true,
 				originLocal = finalOrigin,
@@ -820,6 +814,20 @@ namespace ScanModule.Analysis
 				slideAxisLocal = mdSlideAxis,
 				rawToMmFactor = MeasurementUnits.GetRawLocalToMillimetersFactor()
 			};
+		}
+
+		private void RecomputePlaneAndTriggerSlice(bool forceMeshRefresh)
+		{
+			if (_upperScan == null || _lowerScan == null || !_upperScan.ReferenceFrame.isValid)
+			{
+				_currentPlaneFrame = default;
+				return;
+			}
+
+			if (!_states.TryGetValue(_activeIncisorFdi, out IncisorState st))
+				return;
+
+			_currentPlaneFrame = BuildPlaneFrameForState(st);
 
 			_slicer.CaptureOrRefreshMeshSnapshots(_upperScan, _lowerScan, forceMeshRefresh);
 			_lastUpperMatrix = _upperScan.transform.localToWorldMatrix;
@@ -927,14 +935,20 @@ namespace ScanModule.Analysis
 		{
 			foreach (var kvp in _states)
 			{
-				RecalculatePairMetrics(kvp.Value.overjet, isOverbite: false);
-				RecalculatePairMetrics(kvp.Value.overbite, isOverbite: true);
+				CrossSectionPlaneFrame frame = BuildPlaneFrameForState(kvp.Value);
+				RecalculatePairMetrics(kvp.Value.overjet, frame, isOverbite: false);
+				RecalculatePairMetrics(kvp.Value.overbite, frame, isOverbite: true);
 			}
 		}
 
 		private void RecalculatePairMetrics(OverjetOverbiteMeasurementPair pair, bool isOverbite)
 		{
-			if (pair == null || !pair.hasUpperPoint || !pair.hasLowerPoint || !_currentPlaneFrame.isValid)
+			RecalculatePairMetrics(pair, _currentPlaneFrame, isOverbite);
+		}
+
+		private void RecalculatePairMetrics(OverjetOverbiteMeasurementPair pair, CrossSectionPlaneFrame planeFrame, bool isOverbite)
+		{
+			if (pair == null || !pair.hasUpperPoint || !pair.hasLowerPoint || !planeFrame.isValid)
 			{
 				if (pair != null)
 				{
@@ -947,8 +961,8 @@ namespace ScanModule.Analysis
 			}
 
 			float toMm = MeasurementUnits.GetRawLocalToMillimetersFactor();
-			Vector3 ant = _currentPlaneFrame.anteriorAxisLocal;
-			Vector3 sup = _currentPlaneFrame.superiorAxisLocal;
+			Vector3 ant = planeFrame.anteriorAxisLocal;
+			Vector3 sup = planeFrame.superiorAxisLocal;
 
 			// Positive Overjet: upper incisal edge is ANTERIOR to lower labial surface
 			pair.signedHorizontalMm = Vector3.Dot(pair.upperPointLocal - pair.lowerPointLocal, ant) * toMm;

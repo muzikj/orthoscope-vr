@@ -214,9 +214,13 @@ public class BaseBuilder : MonoBehaviour
 			currentState = BuilderState.Finished;
 			UIEvents.RequestUIMessage("Success!\nLower Base Complete!\nABO Base Finished!");
 
-			await Task.Delay(3500);
+			bool automatedRun = DebugWorkflowAutomator.Instance != null && DebugWorkflowAutomator.Instance.IsRunning;
+			if (!automatedRun)
+			{
+				await Task.Delay(3500);
+			}
 
-			ResetBuilderState();
+			ResetBuilderState(silent: automatedRun);
 		}
 	}
 
@@ -1427,7 +1431,7 @@ public class BaseBuilder : MonoBehaviour
 		return densePoly.ToArray();
 	}
 
-	private void ResetBuilderState()
+	private void ResetBuilderState(bool silent = false)
 	{
 		DestroyPlanePreviews();
 		DestroyPlanePoints();
@@ -1439,7 +1443,10 @@ public class BaseBuilder : MonoBehaviour
 		currentState = BuilderState.MarkOcclusal;
 
 		// update the UI
-		UIEvents.RequestUIMessage("Base Builder has been Reset!\nReady for a new scan.\nPlace 3 Occlusal points.");
+		if (!silent)
+		{
+			UIEvents.RequestUIMessage("Base Builder has been Reset!\nReady for a new scan.\nPlace 3 Occlusal points.");
+		}
 	}
 
 	private void UpdatePlanePreviews(Transform scanTransform)
