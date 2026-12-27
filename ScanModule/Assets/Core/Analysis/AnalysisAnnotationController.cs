@@ -858,10 +858,9 @@ namespace ScanModule.Analysis
 				labelAnchor = (a + b) * 0.5f;
 			}
 
-			Vector3 liftDir = GetLabelLiftDirectionLocal(ann.points[0], ann.points[1], hostScan, rf);
 			string tag = GetProjectionTag(ann.projectionPlane);
-			PlaceLabel(GetOrCreateLabel(ann, ref labelIdx), labelAnchor + (liftDir * GetLabelLiftLocal()),
-				$"{MeasurementUnits.FormatLengthFromMm(lenMm)}{tag}");
+			PlaceLabel(GetOrCreateLabel(ann, ref labelIdx), labelAnchor,
+				$"{MeasurementUnits.FormatLengthFromMm(lenMm)}{tag}", scaleFactor: 1f, screenUpMult: 1.0f);
 		}
 
 		private void RebuildDistancePolyline(
@@ -887,21 +886,19 @@ namespace ScanModule.Analysis
 
 				PlaceRod(GetOrCreateRod(ann.mainRods, ann.visualsRoot.transform, "MainRod", ref rodIdx), a, b, mainR, lineMat);
 
-				Vector3 segLift = GetLabelLiftDirectionLocal(ann.points[i], ann.points[i + 1], hostScan, rf);
-				PlaceLabel(GetOrCreateLabel(ann, ref labelIdx), ((a + b) * 0.5f) + (segLift * GetLabelLiftLocal() * 0.85f),
-					MeasurementUnits.FormatLengthFromMm(segMm), scaleFactor: 0.82f);
+				PlaceLabel(GetOrCreateLabel(ann, ref labelIdx), (a + b) * 0.5f,
+					MeasurementUnits.FormatLengthFromMm(segMm), scaleFactor: 0.82f, screenUpMult: 0.85f);
 			}
 
 			ann.totalLengthMm = totalMm;
 
-			// Show overall total length above the last point whenever there are 2+ segments (or while active)
+			// Show overall total length cleanly above the last point whenever there are 2+ segments (or while active)
 			if (ann.points.Count >= 3 || !ann.isComplete)
 			{
-				Vector3 endLift = GetPointLiftDirectionLocal(ann.points[^1], hostScan, rf);
 				string tag = GetProjectionTag(ann.projectionPlane);
 				string statusSuffix = ann.isComplete ? "" : " (snap end to stop)";
-				PlaceLabel(GetOrCreateLabel(ann, ref labelIdx), lastLocal + (endLift * GetLabelLiftLocal() * 1.85f),
-					$"Total: {MeasurementUnits.FormatLengthFromMm(totalMm)}{tag}{statusSuffix}", scaleFactor: 1.05f);
+				PlaceLabel(GetOrCreateLabel(ann, ref labelIdx), lastLocal,
+					$"Total: {MeasurementUnits.FormatLengthFromMm(totalMm)}{tag}{statusSuffix}", scaleFactor: 1.05f, screenUpMult: 2.0f);
 			}
 		}
 
@@ -947,8 +944,8 @@ namespace ScanModule.Analysis
 					: rf.anteriorAxisLocal
 				: planeNorm;
 			string pTag = GetPlaneShortTag(ann.targetPlane);
-			PlaceLabel(GetOrCreateLabel(ann, ref labelIdx), ((p + foot) * 0.5f) + (labelOffset.normalized * GetLabelLiftLocal()),
-				$"{MeasurementUnits.FormatLengthFromMm(signedMm, includeSign: true)} [{pTag}]");
+			PlaceLabel(GetOrCreateLabel(ann, ref labelIdx), (p + foot) * 0.5f,
+				$"{MeasurementUnits.FormatLengthFromMm(signedMm, includeSign: true)} [{pTag}]", scaleFactor: 1f, screenUpMult: 1.0f);
 		}
 
 		private void RebuildAngleTriplePoint(
@@ -1232,11 +1229,11 @@ namespace ScanModule.Analysis
 			{
 				GameObject lblObj = new($"AnnLabel_{ann.id}_{ann.labels.Count}");
 				lblObj.transform.SetParent(ann.visualsRoot.transform, false);
-				lblObj.AddComponent<FdiLabelBillboard>();
+				lblObj.AddComponent<AnalysisLabelBillboard>();
 
 				TextMeshPro tmp = lblObj.AddComponent<TextMeshPro>();
 				tmp.alignment = TextAlignmentOptions.Center;
-				tmp.sortingOrder = 20;
+				tmp.sortingOrder = 50;
 				tmp.textWrappingMode = TextWrappingModes.NoWrap;
 				ann.labels.Add(tmp);
 			}
@@ -1246,15 +1243,18 @@ namespace ScanModule.Analysis
 			return result;
 		}
 
-		private void PlaceLabel(TextMeshPro tmp, Vector3 localPos, string text, float scaleFactor = 1f)
+		private void PlaceLabel(TextMeshPro tmp, Vector3 localPos, string text, float scaleFactor = 1f, float screenUpMult = 0.75f, float cameraPullMult = 1.0f)
 		{
 			if (tmp == null) return;
-			tmp.transform.localPosition = localPos;
+			if (tmp.TryGetComponent<AnalysisLabelBillboard>(out var billboard))
+				billboard.SetAnchor(localPos, screenUpMult, cameraPullMult);
+			else
+				tmp.transform.localPosition = localPos;
 
 			bool dirty = tmp.text != text;
 			if (dirty) tmp.text = text;
 
-			float baseMm = Config.Instance != null ? Config.Instance.analysisLabelFontSizeMult : 22f;
+			float baseMm = Config.Instance != null ? Config.Instance.analysisLabelFontSizeMult : 14f;
 			float rawFontSize = Mathf.Max(MeasurementUnits.MillimetersToRawLocal(baseMm) * scaleFactor, 0.5f);
 			if (!Mathf.Approximately(tmp.fontSize, rawFontSize))
 			{

@@ -25958,7 +25958,7 @@ MonoBehaviour:
   fileProvider: {fileID: 2129132400}
   scanSpawner: {fileID: 921848690}
   targetStage: 3
-  autoEnterAnalysisMode: 0
+  autoEnterAnalysisMode: 1
   clearExistingScansBeforeRun: 1
   unselectScansAtEnd: 1
   stepDelaySeconds: 0.04
@@ -56492,7 +56492,10 @@ MonoBehaviour:
   analysisPointScaleMult: 0.5
   analysisLineThicknessMult: 0.22
   analysisHelperLineThicknessMult: 0.1
-  analysisLabelFontSizeMult: 22
+  analysisLabelFontSizeMult: 14
+  analysisLabelsAlwaysOnTop: 1
+  analysisLabelScreenUpOffsetMm: 2
+  analysisLabelCameraPullMm: 3.5
   analysisAngleArcRadiusMm: 3.5
   analysisShowDualAngleSupplement: 1
   analysisDistanceColor: {r: 0.1, g: 0.45, b: 0.91, a: 1}

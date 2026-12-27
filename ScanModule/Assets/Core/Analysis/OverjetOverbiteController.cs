@@ -1230,15 +1230,15 @@ namespace ScanModule.Analysis
 			Vector3 labelShift = _currentPlaneFrame.normalLocal * MeasurementUnits.MillimetersToRawLocal(1.4f);
 			Update3DLabel(_horizLabel, showLabels, ((pU + corner) * 0.5f) + labelShift,
 				MeasurementUnits.FormatLengthFromMm(pair.signedHorizontalMm, includeSign: true),
-				scaleFactor: _isOverbiteMode ? 0.72f : 1.05f);
+				scaleFactor: _isOverbiteMode ? 0.72f : 1.05f, screenUpMult: 1.0f);
 
 			Update3DLabel(_vertLabel, showLabels, ((corner + pL) * 0.5f) + labelShift,
 				MeasurementUnits.FormatLengthFromMm(pair.signedVerticalMm, includeSign: true),
-				scaleFactor: _isOverbiteMode ? 1.05f : 0.72f);
+				scaleFactor: _isOverbiteMode ? 1.05f : 0.72f, screenUpMult: 0.0f);
 
 			Update3DLabel(_hypoLabel, showLabels && showHypo, ((pU + pL) * 0.5f) - labelShift,
 				MeasurementUnits.FormatLengthFromMm(pair.hypotenuseMm),
-				scaleFactor: 0.60f);
+				scaleFactor: 0.60f, screenUpMult: -1.0f);
 		}
 
 		private void RefreshPlaneHandleAppearance()
@@ -1282,17 +1282,21 @@ namespace ScanModule.Analysis
 			ApplyColor(_hypoLegMat, hypoCol);
 		}
 
-		private void Update3DLabel(TextMeshPro tmp, bool visible, Vector3 localPos, string text, float scaleFactor)
+		private void Update3DLabel(TextMeshPro tmp, bool visible, Vector3 localPos, string text, float scaleFactor, float screenUpMult = 1.0f)
 		{
 			if (tmp == null) return;
 			tmp.gameObject.SetActive(visible);
 			if (!visible) return;
 
-			tmp.transform.localPosition = localPos;
+			if (tmp.TryGetComponent<AnalysisLabelBillboard>(out var billboard))
+				billboard.SetAnchor(localPos, screenUpMult, cameraPullMult: 1.0f);
+			else
+				tmp.transform.localPosition = localPos;
+
 			bool dirty = tmp.text != text;
 			if (dirty) tmp.text = text;
 
-			float baseMm = Config.Instance != null ? Config.Instance.analysisLabelFontSizeMult : 22f;
+			float baseMm = Config.Instance != null ? Config.Instance.analysisLabelFontSizeMult : 14f;
 			float rawFont = Mathf.Max(MeasurementUnits.MillimetersToRawLocal(baseMm) * scaleFactor, 0.5f);
 			if (!Mathf.Approximately(tmp.fontSize, rawFont))
 			{
@@ -1333,10 +1337,10 @@ namespace ScanModule.Analysis
 		{
 			GameObject obj = new(name);
 			obj.transform.SetParent(parent, false);
-			obj.AddComponent<FdiLabelBillboard>();
+			obj.AddComponent<AnalysisLabelBillboard>();
 			TextMeshPro tmp = obj.AddComponent<TextMeshPro>();
 			tmp.alignment = TextAlignmentOptions.Center;
-			tmp.sortingOrder = 22;
+			tmp.sortingOrder = 50;
 			tmp.textWrappingMode = TextWrappingModes.NoWrap;
 			obj.SetActive(false);
 			return tmp;

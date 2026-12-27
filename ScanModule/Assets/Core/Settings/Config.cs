@@ -370,7 +370,15 @@ public class Config : MonoBehaviour
 	public float analysisHelperLineThicknessMult = 0.10f;
 	[Tooltip("Base font size for 3D floating measurement labels (in clinical mm scale).")]
 	[Min(2.0f)]
-	public float analysisLabelFontSizeMult = 22.0f;
+	public float analysisLabelFontSizeMult = 14.0f;
+	[Tooltip("Render 3D analysis measurement labels on top of teeth & bases (TMP Overlay / ZTest Always) so values stay readable in Book-Open, Occluded, or manually rotated views.")]
+	public bool analysisLabelsAlwaysOnTop = true;
+	[Tooltip("Screen-space upward offset (in clinical mm) so floating labels sit cleanly above measurement rods rather than overlapping them.")]
+	[Min(0f)]
+	public float analysisLabelScreenUpOffsetMm = 2.0f;
+	[Tooltip("Camera-facing pull distance (in clinical mm) so floating labels hover in front of the cast surface for comfortable VR stereo viewing.")]
+	[Min(0f)]
+	public float analysisLabelCameraPullMm = 3.5f;
 	[Tooltip("Radius of 3D angle arc sector fans (in clinical mm; clamped automatically to shorter arm).")]
 	[Min(0.5f)]
 	public float analysisAngleArcRadiusMm = 3.5f;

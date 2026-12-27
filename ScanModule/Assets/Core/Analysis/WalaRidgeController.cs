@@ -691,12 +691,12 @@ namespace ScanModule.Analysis
 					if (_upperDropRod != null) _upperDropRod.SetActive(false);
 				}
 
-				Vector3 lift = _upperScan.ReferenceFrame.isValid ? -_upperScan.ReferenceFrame.superiorAxisLocal : Vector3.down;
 				string uPrefix = _activeOption == WalaAnalysisOption.OptionB_TrueWala ? "W_max FA" : "W_max Palatal";
-				Update3DLabel(_upperLabel, showLabels, ((a + b) * 0.5f) + (lift * MeasurementUnits.MillimetersToRawLocal(2.4f)),
+				Update3DLabel(_upperLabel, showLabels, (a + b) * 0.5f,
 					$"{uPrefix}: {MeasurementUnits.FormatLengthFromMm(st.upperWidthMm)}{projTag}",
 					scaleFactor: 0.95f,
-					colorOverride: null);
+					colorOverride: null,
+					screenUpMult: 1.0f);
 
 				if (st.isComplete)
 				{
@@ -710,8 +710,8 @@ namespace ScanModule.Analysis
 					string dText = st.recommendedExpansionMm > 0.01f
 						? $"\u0394 = {MeasurementUnits.FormatLengthFromMm(st.deltaMm, includeSign: true)} | Expand {MeasurementUnits.FormatLengthFromMm(st.recommendedExpansionMm)}"
 						: $"\u0394 = {MeasurementUnits.FormatLengthFromMm(st.deltaMm, includeSign: true)} (Ideal / Wide)";
-					Update3DLabel(_deltaLabel, showLabels, ((a + b) * 0.5f) + (lift * MeasurementUnits.MillimetersToRawLocal(5.5f)),
-						dText, scaleFactor: 1.05f, colorOverride: deltaCol);
+					Update3DLabel(_deltaLabel, showLabels, (a + b) * 0.5f,
+						dText, scaleFactor: 1.05f, colorOverride: deltaCol, screenUpMult: 2.35f);
 				}
 				else if (_deltaLabel != null)
 				{
@@ -747,12 +747,12 @@ namespace ScanModule.Analysis
 					if (_lowerDropRod != null) _lowerDropRod.SetActive(false);
 				}
 
-				Vector3 lift = _lowerScan.ReferenceFrame.isValid ? _lowerScan.ReferenceFrame.superiorAxisLocal : Vector3.up;
 				string lPrefix = _activeOption == WalaAnalysisOption.OptionA_Teeth ? "W_man Fossa" : "W_WALA";
-				Update3DLabel(_lowerLabel, showLabels, ((a + b) * 0.5f) + (lift * MeasurementUnits.MillimetersToRawLocal(2.4f)),
+				Update3DLabel(_lowerLabel, showLabels, (a + b) * 0.5f,
 					$"{lPrefix}: {MeasurementUnits.FormatLengthFromMm(st.lowerWidthMm)}{projTag}",
 					scaleFactor: 0.95f,
-					colorOverride: null);
+					colorOverride: null,
+					screenUpMult: 1.0f);
 			}
 			else
 			{
@@ -776,17 +776,21 @@ namespace ScanModule.Analysis
 			ApplyColor(_lowerMat, lCol);
 		}
 
-		private void Update3DLabel(TextMeshPro tmp, bool visible, Vector3 localPos, string text, float scaleFactor, Color? colorOverride)
+		private void Update3DLabel(TextMeshPro tmp, bool visible, Vector3 localPos, string text, float scaleFactor, Color? colorOverride, float screenUpMult = 1.0f)
 		{
 			if (tmp == null) return;
 			tmp.gameObject.SetActive(visible);
 			if (!visible) return;
 
-			tmp.transform.localPosition = localPos;
+			if (tmp.TryGetComponent<AnalysisLabelBillboard>(out var billboard))
+				billboard.SetAnchor(localPos, screenUpMult, cameraPullMult: 1.0f);
+			else
+				tmp.transform.localPosition = localPos;
+
 			bool dirty = tmp.text != text;
 			if (dirty) tmp.text = text;
 
-			float baseMm = Config.Instance != null ? Config.Instance.analysisLabelFontSizeMult : 22f;
+			float baseMm = Config.Instance != null ? Config.Instance.analysisLabelFontSizeMult : 14f;
 			float rawFont = Mathf.Max(MeasurementUnits.MillimetersToRawLocal(baseMm) * scaleFactor, 0.5f);
 			if (!Mathf.Approximately(tmp.fontSize, rawFont))
 			{
@@ -954,10 +958,10 @@ namespace ScanModule.Analysis
 		{
 			GameObject obj = new(name);
 			obj.transform.SetParent(parent, false);
-			obj.AddComponent<FdiLabelBillboard>();
+			obj.AddComponent<AnalysisLabelBillboard>();
 			TextMeshPro tmp = obj.AddComponent<TextMeshPro>();
 			tmp.alignment = TextAlignmentOptions.Center;
-			tmp.sortingOrder = 22;
+			tmp.sortingOrder = 50;
 			tmp.textWrappingMode = TextWrappingModes.NoWrap;
 			obj.SetActive(false);
 			return tmp;

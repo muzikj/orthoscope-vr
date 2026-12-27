@@ -33,6 +33,7 @@ namespace ScanModule.Analysis
 
 		private Material _labelSourceMat;
 		private Material _labelRuntimeMat;
+		private bool _labelRuntimeAlwaysOnTop;
 
 		public void EnsureInitialized()
 		{
@@ -95,16 +96,39 @@ namespace ScanModule.Analysis
 		public Material GetOrCreateLabelRuntimeMaterial(Material sourceTmpMat)
 		{
 			if (sourceTmpMat == null) return null;
-			if (_labelRuntimeMat == null || _labelSourceMat != sourceTmpMat)
+			bool wantOverlay = Config.Instance == null || Config.Instance.analysisLabelsAlwaysOnTop;
+
+			if (_labelRuntimeMat == null || _labelSourceMat != sourceTmpMat || _labelRuntimeAlwaysOnTop != wantOverlay)
 			{
 				if (_labelRuntimeMat != null)
 					UnityEngine.Object.Destroy(_labelRuntimeMat);
 
 				_labelSourceMat = sourceTmpMat;
+				_labelRuntimeAlwaysOnTop = wantOverlay;
 				_labelRuntimeMat = new Material(sourceTmpMat)
 				{
-					name = "AnalysisLabel_RuntimeSDF"
+					name = wantOverlay ? "AnalysisLabel_RuntimeSDF_Overlay" : "AnalysisLabel_RuntimeSDF"
 				};
+
+				if (wantOverlay)
+				{
+					bool sourceIsMobile = sourceTmpMat.shader != null &&
+						sourceTmpMat.shader.name.IndexOf("Mobile", StringComparison.OrdinalIgnoreCase) >= 0;
+					Shader overlayShader = sourceIsMobile
+						? (Shader.Find("TextMeshPro/Mobile/Distance Field Overlay") ?? Shader.Find("TextMeshPro/Distance Field Overlay"))
+						: (Shader.Find("TextMeshPro/Distance Field Overlay") ?? Shader.Find("TextMeshPro/Mobile/Distance Field Overlay"));
+
+					if (overlayShader != null)
+					{
+						_labelRuntimeMat.shader = overlayShader;
+					}
+
+					if (_labelRuntimeMat.HasProperty("unity_GUIZTestMode"))
+						_labelRuntimeMat.SetFloat("unity_GUIZTestMode", (float)CompareFunction.Always);
+					if (_labelRuntimeMat.HasProperty("_ZTest"))
+						_labelRuntimeMat.SetFloat("_ZTest", (float)CompareFunction.Always);
+					_labelRuntimeMat.renderQueue = (int)RenderQueue.Overlay;
+				}
 			}
 
 			ShaderUtilities.GetShaderPropertyIDs();
@@ -236,8 +260,9 @@ namespace ScanModule.Analysis
 				{
 					int a = lat * stride + lon;
 					int b = a + stride;
-					tris[t++] = a; tris[t++] = b; tris[t++] = a + 1;
-					tris[t++] = a + 1; tris[t++] = b; tris[t++] = b + 1;
+					// Unity left-handed clockwise winding viewed from outside
+					tris[t++] = a; tris[t++] = a + 1; tris[t++] = b;
+					tris[t++] = a + 1; tris[t++] = b + 1; tris[t++] = b;
 				}
 			}
 
