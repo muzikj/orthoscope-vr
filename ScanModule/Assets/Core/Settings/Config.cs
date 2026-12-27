@@ -254,6 +254,8 @@ public class Config : MonoBehaviour
 	public Color pointerRayAxisHoverColor = new(0.22f, 0.74f, 0.97f, 0.95f);
 	[Tooltip("Precision pointer ray color while actively dragging a Stage 2 tooth axis handle.")]
 	public Color pointerRayAxisDragColor = new(0.00f, 0.72f, 0.58f, 1.00f);
+	[Tooltip("Precision pointer ray color when hovering an invalid jaw or wrong segmented tooth collider during Analysis landmark placement.")]
+	public Color pointerRayInvalidColor = new(0.92f, 0.25f, 0.25f, 0.95f);
 
 	[Tooltip("Color of the 3D halo torus shown around Point 0 when snapping to close an open spline loop.")]
 	public Color closeLoopHaloColor = new(0.00f, 0.72f, 0.58f, 1.00f);
@@ -426,6 +428,21 @@ public class Config : MonoBehaviour
 	public Color crossSectionSecondaryLegColor = new(0.39f, 0.45f, 0.55f, 1.00f);
 	[Tooltip("Subtle color for the optional smaller diagonal hypotenuse.")]
 	public Color crossSectionHypotenuseColor = new(0.58f, 0.64f, 0.72f, 0.70f);
+
+	[Header("Orthodontic Analysis: WALA Ridge Visuals & Norms")]
+	[Tooltip("Half-band around 0 mm considered an ideal transversal WALA delta (mm, default = 0.5 mm).")]
+	[Min(0.05f)]
+	public float walaIdealToleranceMm = 0.5f;
+	[Tooltip("Marker & width-bar color for Upper WALA landmarks (16 / 26).")]
+	public Color walaUpperColor = new(0.10f, 0.45f, 0.91f, 1.00f);
+	[Tooltip("Marker & width-bar color for Lower WALA landmarks (46 / 36 or mucogingival WALA ridge).")]
+	public Color walaLowerColor = new(0.00f, 0.72f, 0.58f, 1.00f);
+	[Tooltip("Text color for negative WALA delta (narrow upper jaw requiring expansion).")]
+	public Color walaDeltaDeficitColor = new(0.92f, 0.28f, 0.25f, 1.00f);
+	[Tooltip("Text color for balanced/ideal WALA delta within tolerance.")]
+	public Color walaDeltaIdealColor = new(0.00f, 0.72f, 0.58f, 1.00f);
+	[Tooltip("Text color for positive WALA delta (upper wider than mandible / scissor-bite tendency).")]
+	public Color walaDeltaExcessColor = new(0.95f, 0.62f, 0.08f, 1.00f);
 
 	private void Awake()
 	{

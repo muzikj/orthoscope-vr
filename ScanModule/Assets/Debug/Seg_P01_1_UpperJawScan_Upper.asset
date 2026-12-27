@@ -1,0 +1,273 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbaf7806fb07c164a89c98a99a62c8e8, type: 3}
+  m_Name: Seg_P01_1_UpperJawScan_Upper
+  m_EditorClassIdentifier: Assembly-CSharp::SegmentationDebugPreset
+  jawType: 1
+  sourceScanName: P01_1_UpperJawScan
+  teeth:
+  - fdiNumber: 18
+    isMissing: 1
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 17
+    isMissing: 0
+    hasMesial: 1
+    mesialPointLocal: {x: -21.868334, y: -15.164089, z: -8.243572}
+    mesialNormalLocal: {x: -0.0030930042, y: -0.8416271, z: -0.5400504}
+    hasDistal: 1
+    distalPointLocal: {x: -24.25906, y: -3.9156344, z: -6.888604}
+    distalNormalLocal: {x: -0.36582887, y: -0.7521633, z: -0.5481055}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 16
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 15
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 14
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 13
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 12
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 11
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 21
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 22
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 23
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 24
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 25
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 26
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 27
+    isMissing: 0
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []
+  - fdiNumber: 28
+    isMissing: 1
+    hasMesial: 0
+    mesialPointLocal: {x: 0, y: 0, z: 0}
+    mesialNormalLocal: {x: 0, y: 1, z: 0}
+    hasDistal: 0
+    distalPointLocal: {x: 0, y: 0, z: 0}
+    distalNormalLocal: {x: 0, y: 1, z: 0}
+    hasAxis: 0
+    crownSurfacePointLocal: {x: 0, y: 0, z: 0}
+    axisDirectionLocal: {x: 0, y: 1, z: 0}
+    defaultAxisDirectionLocal: {x: 0, y: 1, z: 0}
+    hasBoundsLoop: 0
+    isBoundsClosed: 0
+    marginControlPointsLocal: []
+    marginControlNormalsLocal: []

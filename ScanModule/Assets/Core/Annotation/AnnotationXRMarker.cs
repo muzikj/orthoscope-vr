@@ -29,7 +29,8 @@ public class AnnotationXRMarker : MonoBehaviour
 		SegPairPoint,   // Tooth Segmentation Stage 1 Mesial/Distal disk pair points
 		SegToothMargin,       // Tooth Segmentation Stage 3 circling tooth spline points
 		AnalysisPoint,        // Orthodontic Analysis Distance & Angle measurement points
-		AnalysisOverjetPoint  // Orthodontic Analysis Overjet & Overbite synced 3D/2D points
+		AnalysisOverjetPoint, // Orthodontic Analysis Overjet & Overbite synced 3D/2D points
+		AnalysisWalaPoint     // Orthodontic Analysis WALA Ridge transversal landmarks
 	}
 
 	private struct EditablePointTarget
@@ -84,6 +85,8 @@ public class AnnotationXRMarker : MonoBehaviour
 	private Vector3 _surfacePos;
 	private Vector3 _surfaceNormal;
 	private bool _surfaceIsClosingSnap;
+	private Collider _surfaceCollider;
+	private bool _surfacePlacementValid = true;
 
 	// Stage 2 axis handle hover/drag
 	private ToothAxisHandle _hoveredAxisHandle;
@@ -117,6 +120,7 @@ public class AnnotationXRMarker : MonoBehaviour
 	private Vector3 _pendingSurfaceNormal;
 	private bool _pendingIsClosingSnap;
 	private ScanController _pendingScan;
+	private Collider _pendingCollider;
 	private AnnotationManager _pendingSpline;
 	private bool _pendingSegActive;
 	private bool _pendingAnalysisActive;
@@ -136,6 +140,7 @@ public class AnnotationXRMarker : MonoBehaviour
 	private static Color RayActiveDragColor => Config.Instance != null ? Config.Instance.pointerRayActiveDragColor : new Color(0.22f, 0.74f, 0.97f, 1.00f);
 	private static Color RayAxisHoverColor => Config.Instance != null ? Config.Instance.pointerRayAxisHoverColor : new Color(0.22f, 0.74f, 0.97f, 0.95f);
 	private static Color RayAxisDragColor => Config.Instance != null ? Config.Instance.pointerRayAxisDragColor : new Color(0.00f, 0.72f, 0.58f, 1.00f);
+	private static Color RayInvalidColor => Config.Instance != null ? Config.Instance.pointerRayInvalidColor : new Color(0.92f, 0.25f, 0.25f, 0.95f);
 
 	private static Color CloseHaloColor => Config.Instance != null ? Config.Instance.closeLoopHaloColor : new Color(0.00f, 0.72f, 0.58f, 1.00f);
 	private static float CloseHaloScaleMult => Config.Instance != null ? Config.Instance.closeLoopHaloScaleMult : 1.00f;
@@ -801,7 +806,21 @@ public class AnnotationXRMarker : MonoBehaviour
 
 		if (analysisActive)
 		{
-			if (OrthodonticAnalysisManager.Instance.IsOverjetOrOverbiteActive &&
+			if (OrthodonticAnalysisManager.Instance.IsWalaActive &&
+				OrthodonticAnalysisManager.Instance.TryRaycastWalaPoint(
+					rayOrigin, rayDir, maxDist,
+					out int walaSlot, out ScanController walaScan, out _, out _, out GameObject walaMarkObj))
+			{
+				target = new EditablePointTarget
+				{
+					kind = EditablePointKind.AnalysisWalaPoint,
+					scan = walaScan,
+					pointIndex = walaSlot,
+					markObj = walaMarkObj
+				};
+				found = true;
+			}
+			else if (OrthodonticAnalysisManager.Instance.IsOverjetOrOverbiteActive &&
 				OrthodonticAnalysisManager.Instance.TryRaycastOverjetOverbitePoint(
 					rayOrigin, rayDir, maxDist,
 					out bool isUpperPt, out _, out _, out GameObject ojMarkObj))
@@ -961,7 +980,7 @@ public class AnnotationXRMarker : MonoBehaviour
 		}
 	}
 
-	private void MoveDraggedPoint(ScanController hitScan, Vector3 worldPos, Vector3 worldNormal)
+	private void MoveDraggedPoint(ScanController hitScan, Collider hitCollider, Vector3 worldPos, Vector3 worldNormal)
 	{
 		if (!_isDraggingPoint || !_draggedPoint.IsValid) return;
 
@@ -989,6 +1008,10 @@ public class AnnotationXRMarker : MonoBehaviour
 
 			case EditablePointKind.AnalysisOverjetPoint:
 				OrthodonticAnalysisManager.Instance?.MoveOverjetOverbitePoint(_draggedPoint.flag, worldPos);
+				break;
+
+			case EditablePointKind.AnalysisWalaPoint:
+				OrthodonticAnalysisManager.Instance?.MoveWalaPoint(_draggedPoint.pointIndex, hitScan, hitCollider, worldPos, worldNormal);
 				break;
 		}
 	}
@@ -1027,6 +1050,10 @@ public class AnnotationXRMarker : MonoBehaviour
 
 			case EditablePointKind.AnalysisOverjetPoint:
 				OrthodonticAnalysisManager.Instance?.EndMoveOverjetOverbitePoint();
+				break;
+
+			case EditablePointKind.AnalysisWalaPoint:
+				OrthodonticAnalysisManager.Instance?.EndMoveWalaPoint();
 				break;
 		}
 	}
@@ -1099,13 +1126,16 @@ public class AnnotationXRMarker : MonoBehaviour
 					if (!dragOccludedByBackface)
 					{
 						ScanController dragScan = dragHit.collider.GetComponentInParent<ScanController>();
-						bool allowDragOnScan = (_draggedPoint.kind == EditablePointKind.AnalysisPoint || _draggedPoint.kind == EditablePointKind.AnalysisOverjetPoint)
+						bool isAnalysisDrag = _draggedPoint.kind == EditablePointKind.AnalysisPoint
+							|| _draggedPoint.kind == EditablePointKind.AnalysisOverjetPoint
+							|| _draggedPoint.kind == EditablePointKind.AnalysisWalaPoint;
+						bool allowDragOnScan = isAnalysisDrag
 							? (OrthodonticAnalysisManager.Instance != null && !OrthodonticAnalysisManager.Instance.IsCrossSection2DDragging && OrthodonticAnalysisManager.Instance.IsScanInAnalysisContext(dragScan))
 							: (_draggedPoint.scan == null || dragScan == _draggedPoint.scan);
 						if (allowDragOnScan)
 						{
 							Vector3 newPos = dragHit.point + (dragHit.normal * GetScaledSurfaceOffset(dragScan));
-							MoveDraggedPoint(dragScan, newPos, dragHit.normal);
+							MoveDraggedPoint(dragScan, dragHit.collider, newPos, dragHit.normal);
 						}
 					}
 				}
@@ -1277,6 +1307,8 @@ public class AnnotationXRMarker : MonoBehaviour
 		// Resolve scan surface hit state (scan, active spline, and closing-loop snap state)
 		_hasSurfaceHit = false;
 		_hoveredScan = null;
+		_surfaceCollider = null;
+		_surfacePlacementValid = true;
 		_currentSpline = null;
 		_surfaceIsClosingSnap = false;
 		Vector3 rawHitPoint = Vector3.zero;
@@ -1284,6 +1316,7 @@ public class AnnotationXRMarker : MonoBehaviour
 		if (hasRawSurfaceHit)
 		{
 			_hoveredScan = rawHitScan;
+			_surfaceCollider = hit.collider;
 			rawHitPoint = hit.point;
 			float scaledSurfaceOffset = GetScaledSurfaceOffset(_hoveredScan);
 
@@ -1291,6 +1324,7 @@ public class AnnotationXRMarker : MonoBehaviour
 				OrthodonticAnalysisManager.Instance.IsScanInAnalysisContext(_hoveredScan) &&
 				OrthodonticAnalysisManager.Instance.IsPointerPlacementToolActive)
 			{
+				_surfacePlacementValid = OrthodonticAnalysisManager.Instance.ValidateActivePointerHover(_hoveredScan, _surfaceCollider, out _);
 				Vector3 potentialPosition = hit.point + (hit.normal * scaledSurfaceOffset);
 				if (OrthodonticAnalysisManager.Instance.WillSnapToActivePolylineEnd(potentialPosition, out Vector3 snapPos, out Vector3 snapNorm))
 				{
@@ -1503,6 +1537,12 @@ public class AnnotationXRMarker : MonoBehaviour
 				}
 
 				HideCloseLoopVisual();
+				if (!_surfacePlacementValid)
+				{
+					_ghostMark.SetActive(false);
+					UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, rawHitPoint, RayInvalidColor);
+					return;
+				}
 				_ghostMark.SetActive(true);
 				_ghostMark.transform.SetPositionAndRotation(_surfacePos, Quaternion.LookRotation(_surfaceNormal));
 				UpdatePointerRayVisual(currentOrigin, true, currentOrigin.position, rawHitPoint, RayIdleColor);
@@ -1645,13 +1685,14 @@ public class AnnotationXRMarker : MonoBehaviour
 			_pendingSurfaceNormal = _surfaceNormal;
 			_pendingIsClosingSnap = _surfaceIsClosingSnap;
 			_pendingScan = _hoveredScan;
+			_pendingCollider = _surfaceCollider;
 			_pendingSpline = _currentSpline;
 			_pendingSegActive = !IsAnalyzing && IsSegmentingTeeth;
 			_pendingAnalysisActive = IsAnalyzing;
 			return;
 		}
 
-		ExecuteTriggerAction(IsAnalyzing, !IsAnalyzing && IsSegmentingTeeth, _hasSurfaceHit, _surfacePos, _surfaceNormal, _surfaceIsClosingSnap, _hoveredScan, _currentSpline);
+		ExecuteTriggerAction(IsAnalyzing, !IsAnalyzing && IsSegmentingTeeth, _hasSurfaceHit, _surfacePos, _surfaceNormal, _surfaceIsClosingSnap, _hoveredScan, _surfaceCollider, _currentSpline);
 	}
 
 	private void OnTriggerReleased(InputAction.CallbackContext context)
@@ -1735,10 +1776,10 @@ public class AnnotationXRMarker : MonoBehaviour
 
 	private void ExecutePendingTriggerAction()
 	{
-		ExecuteTriggerAction(_pendingAnalysisActive, _pendingSegActive, _pendingHasSurfaceHit, _pendingSurfacePos, _pendingSurfaceNormal, _pendingIsClosingSnap, _pendingScan, _pendingSpline);
+		ExecuteTriggerAction(_pendingAnalysisActive, _pendingSegActive, _pendingHasSurfaceHit, _pendingSurfacePos, _pendingSurfaceNormal, _pendingIsClosingSnap, _pendingScan, _pendingCollider, _pendingSpline);
 	}
 
-	private void ExecuteTriggerAction(bool analysisActive, bool segActive, bool hasSurface, Vector3 pos, Vector3 normal, bool forceCloseLoop, ScanController scan, AnnotationManager spline)
+	private void ExecuteTriggerAction(bool analysisActive, bool segActive, bool hasSurface, Vector3 pos, Vector3 normal, bool forceCloseLoop, ScanController scan, Collider hitCollider, AnnotationManager spline)
 	{
 		if (!hasSurface) return;
 
@@ -1746,7 +1787,7 @@ public class AnnotationXRMarker : MonoBehaviour
 		{
 			if (scan != null && OrthodonticAnalysisManager.Instance != null)
 			{
-				OrthodonticAnalysisManager.Instance.HandlePointerTrigger(pos, normal, scan, forceCloseLoop);
+				OrthodonticAnalysisManager.Instance.HandlePointerTrigger(pos, normal, scan, forceCloseLoop, hitCollider);
 				_ignoredUntilLeftMarkObj = forceCloseLoop ? null : OrthodonticAnalysisManager.Instance.LastPlacedAnnotationMarkObj;
 			}
 			return;

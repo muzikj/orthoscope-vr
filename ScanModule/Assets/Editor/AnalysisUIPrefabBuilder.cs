@@ -116,6 +116,212 @@ public static class AnalysisUIPrefabBuilder
 		Debug.Log("[AnalysisUIPrefabBuilder] Created pre-wired CrossSection2D_Canvas! Position it in your VR workspace or drag it into Project to save as a Prefab.");
 	}
 
+	[MenuItem("Tools/Dental Scan/Build Analysis Summary Window (Boilerplate)")]
+	[MenuItem("GameObject/Dental Scan/Analysis Summary Window", false, 11)]
+	public static void BuildAnalysisSummaryWindow()
+	{
+		Transform parent = Selection.activeTransform;
+
+		GameObject canvasObj = new("AnalysisSummary_Canvas");
+		Undo.RegisterCreatedObjectUndo(canvasObj, "Create Analysis Summary Window");
+		if (parent != null)
+		{
+			canvasObj.transform.SetParent(parent, false);
+		}
+		else
+		{
+			canvasObj.transform.position = new Vector3(-0.55f, 1.35f, 0.90f);
+		}
+
+		Canvas canvas = canvasObj.AddComponent<Canvas>();
+		canvas.renderMode = RenderMode.WorldSpace;
+
+		RectTransform canvasRt = canvasObj.GetComponent<RectTransform>();
+		canvasRt.sizeDelta = new Vector2(820f, 700f);
+		canvasRt.localScale = Vector3.one * 0.00085f;
+
+		canvasObj.AddComponent<CanvasScaler>();
+		canvasObj.AddComponent<GraphicRaycaster>();
+		TryAddTrackedDeviceGraphicRaycaster(canvasObj);
+
+		AnalysisSummaryWindowUI summaryUI = canvasObj.AddComponent<AnalysisSummaryWindowUI>();
+
+		// Root panel
+		GameObject root = CreateUIObject("PanelRoot", canvasObj.transform);
+		StretchFill(root.GetComponent<RectTransform>());
+		Image rootBg = root.AddComponent<Image>();
+		rootBg.color = new Color(0.10f, 0.12f, 0.16f, 0.96f);
+		summaryUI.panelRoot = root;
+
+		VerticalLayoutGroup rootLayout = root.AddComponent<VerticalLayoutGroup>();
+		rootLayout.padding = new RectOffset(14, 14, 12, 12);
+		rootLayout.spacing = 8f;
+		rootLayout.childControlWidth = true;
+		rootLayout.childControlHeight = true;
+		rootLayout.childForceExpandWidth = true;
+		rootLayout.childForceExpandHeight = false;
+
+		// Header & metadata
+		summaryUI.titleText    = CreateLabel("TitleText", root.transform, "Orthodontic Analysis Summary & Measurements", 22f, FontStyles.Bold, Color.white, 30f);
+		summaryUI.metadataText = CreateLabel("MetadataText", root.transform, "Upper: -- | Lower: --\nUpdated: -- | Units: mm, deg", 13.5f, FontStyles.Normal, new Color(0.75f, 0.84f, 0.95f, 1f), 36f);
+
+		// ScrollRect container
+		GameObject scrollObj = CreateUIObject("MeasurementsScrollView", root.transform);
+		LayoutElement scrollLe = scrollObj.AddComponent<LayoutElement>();
+		scrollLe.flexibleHeight = 1f;
+		scrollLe.minHeight = 460f;
+		Image scrollBg = scrollObj.AddComponent<Image>();
+		scrollBg.color = new Color(0.07f, 0.09f, 0.12f, 0.95f);
+
+		ScrollRect scrollRect = scrollObj.AddComponent<ScrollRect>();
+		scrollRect.horizontal = false;
+		scrollRect.vertical = true;
+		scrollRect.movementType = ScrollRect.MovementType.Clamped;
+		scrollRect.scrollSensitivity = 32f;
+
+		GameObject viewportObj = CreateUIObject("Viewport", scrollObj.transform);
+		RectTransform vpRt = viewportObj.GetComponent<RectTransform>();
+		StretchFill(vpRt);
+		Image vpImg = viewportObj.AddComponent<Image>();
+		vpImg.color = new Color(1f, 1f, 1f, 0.01f);
+		Mask vpMask = viewportObj.AddComponent<Mask>();
+		vpMask.showMaskGraphic = false;
+
+		GameObject contentObj = CreateUIObject("Content", viewportObj.transform);
+		RectTransform contentRt = contentObj.GetComponent<RectTransform>();
+		contentRt.anchorMin = new Vector2(0f, 1f);
+		contentRt.anchorMax = new Vector2(1f, 1f);
+		contentRt.pivot = new Vector2(0.5f, 1f);
+		contentRt.offsetMin = new Vector2(0f, 0f);
+		contentRt.offsetMax = new Vector2(0f, 0f);
+
+		VerticalLayoutGroup contentVlg = contentObj.AddComponent<VerticalLayoutGroup>();
+		contentVlg.padding = new RectOffset(8, 8, 8, 8);
+		contentVlg.spacing = 6f;
+		contentVlg.childControlWidth = true;
+		contentVlg.childControlHeight = true;
+		contentVlg.childForceExpandWidth = true;
+		contentVlg.childForceExpandHeight = false;
+
+		ContentSizeFitter csf = contentObj.AddComponent<ContentSizeFitter>();
+		csf.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+		csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+		scrollRect.viewport = vpRt;
+		scrollRect.content = contentRt;
+		summaryUI.contentContainer = contentRt;
+
+		// Footer status + action bar
+		summaryUI.footerStatusText = CreateLabel("FooterStatusText", root.transform, "Recorded: 0 Dist, 0 Ang, 0 Incisor(s), 0 WALA option(s)", 13f, FontStyles.Normal, new Color(0.72f, 0.78f, 0.86f, 1f), 20f);
+
+		GameObject footerRow = CreateRow("FooterActionsRow", root.transform, 38f);
+		CreateWiredButton(footerRow.transform, "Btn_ExportJson",     "Export JSON",  summaryUI.ClickExportJson,                new Color(0.00f, 0.62f, 0.45f, 1f));
+		CreateWiredButton(footerRow.transform, "Btn_Refresh",        "Refresh",      summaryUI.ClickRefresh,                   new Color(0.18f, 0.34f, 0.52f, 1f));
+		CreateWiredButton(footerRow.transform, "Btn_ToothWidths",    "Tooth Widths", summaryUI.ClickToggleIndividualToothWidths, new Color(0.24f, 0.28f, 0.36f, 1f));
+		CreateWiredButton(footerRow.transform, "Btn_PoseOccluded",   "Occluded",     summaryUI.ClickPoseOccluded,              new Color(0.22f, 0.28f, 0.38f, 1f));
+		CreateWiredButton(footerRow.transform, "Btn_PoseBookOpen",   "Book-Open",    summaryUI.ClickPoseBookOpen,              new Color(0.22f, 0.28f, 0.38f, 1f));
+		CreateWiredButton(footerRow.transform, "Btn_FlipAngle",      "Flip Angle",   summaryUI.ClickFlipSelectedAngle,         new Color(0.55f, 0.36f, 0.12f, 1f));
+		CreateWiredButton(footerRow.transform, "Btn_DeleteSelected", "Delete Sel",   summaryUI.ClickDeleteSelected,            new Color(0.55f, 0.20f, 0.20f, 1f));
+
+		Selection.activeGameObject = canvasObj;
+		EditorUtility.SetDirty(canvasObj);
+		Debug.Log("[AnalysisUIPrefabBuilder] Created pre-wired AnalysisSummary_Canvas! Position it in your VR workspace or save it as a Prefab.");
+	}
+
+	[MenuItem("Tools/Dental Scan/Build Analysis Toolbar (Boilerplate)")]
+	[MenuItem("GameObject/Dental Scan/Analysis Toolbar", false, 12)]
+	public static void BuildAnalysisToolbar()
+	{
+		Transform parent = Selection.activeTransform;
+
+		GameObject canvasObj = new("AnalysisToolbar_Canvas");
+		Undo.RegisterCreatedObjectUndo(canvasObj, "Create Analysis Toolbar");
+		if (parent != null)
+		{
+			canvasObj.transform.SetParent(parent, false);
+		}
+		else
+		{
+			canvasObj.transform.position = new Vector3(0f, 0.92f, 0.85f);
+		}
+
+		Canvas canvas = canvasObj.AddComponent<Canvas>();
+		canvas.renderMode = RenderMode.WorldSpace;
+
+		RectTransform canvasRt = canvasObj.GetComponent<RectTransform>();
+		canvasRt.sizeDelta = new Vector2(920f, 340f);
+		canvasRt.localScale = Vector3.one * 0.00080f;
+
+		canvasObj.AddComponent<CanvasScaler>();
+		canvasObj.AddComponent<GraphicRaycaster>();
+		TryAddTrackedDeviceGraphicRaycaster(canvasObj);
+
+		AnalysisToolbarUI toolbar = canvasObj.AddComponent<AnalysisToolbarUI>();
+
+		GameObject root = CreateUIObject("PanelRoot", canvasObj.transform);
+		StretchFill(root.GetComponent<RectTransform>());
+		Image rootBg = root.AddComponent<Image>();
+		rootBg.color = new Color(0.10f, 0.12f, 0.16f, 0.95f);
+
+		VerticalLayoutGroup vlg = root.AddComponent<VerticalLayoutGroup>();
+		vlg.padding = new RectOffset(12, 12, 10, 10);
+		vlg.spacing = 6f;
+		vlg.childControlWidth = true;
+		vlg.childControlHeight = true;
+		vlg.childForceExpandWidth = true;
+		vlg.childForceExpandHeight = false;
+
+		toolbar.statusText = CreateLabel("StatusText", root.transform, "Analysis Mode: OFF", 14.5f, FontStyles.Normal, new Color(0.84f, 0.91f, 0.99f, 1f), 36f);
+
+		// Row 1: Session & Pose
+		GameObject r1 = CreateRow("SessionRow", root.transform, 38f);
+		CreateWiredButton(r1.transform, "Btn_StartAnalysis", "Start Analysis", toolbar.ClickStartAnalysis, new Color(0.00f, 0.56f, 0.45f, 1f));
+		CreateWiredButton(r1.transform, "Btn_StopAnalysis",  "Exit Analysis",  toolbar.ClickStopAnalysis,  new Color(0.45f, 0.20f, 0.22f, 1f));
+		CreateWiredButton(r1.transform, "Btn_StopTool",      "Stop Tool",      toolbar.ClickStopTool,      new Color(0.32f, 0.34f, 0.40f, 1f));
+		CreateWiredButton(r1.transform, "Btn_PoseOccluded",  "Occluded",       toolbar.ClickPoseOccluded,  new Color(0.20f, 0.27f, 0.38f, 1f));
+		CreateWiredButton(r1.transform, "Btn_PoseBookOpen",  "Book-Open",      toolbar.ClickPoseBookOpen,  new Color(0.20f, 0.27f, 0.38f, 1f));
+		CreateWiredButton(r1.transform, "Btn_ExportJson",    "Export JSON",    toolbar.ClickExportJson,    new Color(0.10f, 0.45f, 0.91f, 1f));
+
+		// Row 2: 3D Distance Tools
+		GameObject r2 = CreateRow("DistanceRow", root.transform, 36f);
+		CreateWiredButton(r2.transform, "Btn_DistPair",     "Dist: Pair",      toolbar.ClickDistancePair,         new Color(0.12f, 0.38f, 0.72f, 1f));
+		CreateWiredButton(r2.transform, "Btn_DistPoly",     "Dist: Polyline",  toolbar.ClickDistancePolyline,     new Color(0.12f, 0.38f, 0.72f, 1f));
+		CreateWiredButton(r2.transform, "Btn_DistPtPlane",  "Dist: Pt-Plane",  toolbar.ClickDistancePointToPlane, new Color(0.12f, 0.38f, 0.72f, 1f));
+		CreateWiredButton(r2.transform, "Btn_FinishPoly",   "Finish Polyline", toolbar.ClickFinishPolyline,       new Color(0.00f, 0.55f, 0.45f, 1f));
+		CreateWiredButton(r2.transform, "Btn_DeleteSel",    "Delete Sel",      toolbar.ClickDeleteSelected,       new Color(0.52f, 0.22f, 0.22f, 1f));
+
+		// Row 3: 3D Angle Tools
+		GameObject r3 = CreateRow("AngleRow", root.transform, 36f);
+		CreateWiredButton(r3.transform, "Btn_AngTriple",    "Angle: 3-Pt",     toolbar.ClickAngleTriple,       new Color(0.68f, 0.40f, 0.08f, 1f));
+		CreateWiredButton(r3.transform, "Btn_AngQuad",      "Angle: 4-Pt",     toolbar.ClickAngleQuad,         new Color(0.68f, 0.40f, 0.08f, 1f));
+		CreateWiredButton(r3.transform, "Btn_AngLinePlane", "Angle: Ln-Plane", toolbar.ClickAngleLineToPlane,  new Color(0.68f, 0.40f, 0.08f, 1f));
+		CreateWiredButton(r3.transform, "Btn_FlipAngle",    "Flip Obt/Acute",  toolbar.ClickFlipAngle,         new Color(0.48f, 0.34f, 0.14f, 1f));
+
+		// Row 4: Projection & Target Plane switches
+		GameObject r4 = CreateRow("PlanesRow", root.transform, 34f);
+		CreateWiredButton(r4.transform, "Btn_Proj3D",    "Proj: 3D",   toolbar.ClickProj3D,       new Color(0.22f, 0.26f, 0.34f, 1f));
+		CreateWiredButton(r4.transform, "Btn_ProjOccl",  "Proj: Occl", toolbar.ClickProjOcclusal, new Color(0.22f, 0.26f, 0.34f, 1f));
+		CreateWiredButton(r4.transform, "Btn_ProjSag",   "Proj: Sag",  toolbar.ClickProjSagittal, new Color(0.22f, 0.26f, 0.34f, 1f));
+		CreateWiredButton(r4.transform, "Btn_ProjFrnt",  "Proj: Frnt", toolbar.ClickProjFrontal,  new Color(0.22f, 0.26f, 0.34f, 1f));
+		CreateWiredButton(r4.transform, "Btn_TgtOccl",   "Plane: Occl", toolbar.ClickTargetOcclusal, new Color(0.18f, 0.32f, 0.40f, 1f));
+		CreateWiredButton(r4.transform, "Btn_TgtSag",    "Plane: Sag",  toolbar.ClickTargetSagittal, new Color(0.18f, 0.32f, 0.40f, 1f));
+		CreateWiredButton(r4.transform, "Btn_TgtFrnt",   "Plane: Frnt", toolbar.ClickTargetFrontal,  new Color(0.18f, 0.32f, 0.40f, 1f));
+
+		// Row 5: Clinical Tools (Overjet / Overbite & WALA A/B/C)
+		GameObject r5 = CreateRow("ClinicalRow", root.transform, 38f);
+		CreateWiredButton(r5.transform, "Btn_Overjet",      "Overjet",        toolbar.ClickOverjet,                new Color(0.10f, 0.45f, 0.91f, 1f));
+		CreateWiredButton(r5.transform, "Btn_Overbite",     "Overbite",       toolbar.ClickOverbite,               new Color(0.00f, 0.62f, 0.45f, 1f));
+		CreateWiredButton(r5.transform, "Btn_WalaA",        "WALA A (Teeth)", toolbar.ClickWalaOptionA,            new Color(0.12f, 0.48f, 0.56f, 1f));
+		CreateWiredButton(r5.transform, "Btn_WalaB",        "WALA B (True)",  toolbar.ClickWalaOptionB,            new Color(0.12f, 0.48f, 0.56f, 1f));
+		CreateWiredButton(r5.transform, "Btn_WalaC",        "WALA C (Hybr)",  toolbar.ClickWalaOptionC,            new Color(0.12f, 0.48f, 0.56f, 1f));
+		CreateWiredButton(r5.transform, "Btn_WalaProj",     "WALA Occl Proj", toolbar.ClickToggleWalaOcclusalProj, new Color(0.24f, 0.28f, 0.36f, 1f));
+		CreateWiredButton(r5.transform, "Btn_WalaClear",    "Clear WALA",     toolbar.ClickClearWalaOption,        new Color(0.50f, 0.22f, 0.22f, 1f));
+
+		Selection.activeGameObject = canvasObj;
+		EditorUtility.SetDirty(canvasObj);
+		Debug.Log("[AnalysisUIPrefabBuilder] Created pre-wired AnalysisToolbar_Canvas! Position it in your VR workspace or save it as a Prefab.");
+	}
+
 	private static void TryAddTrackedDeviceGraphicRaycaster(GameObject canvasObj)
 	{
 		Type xritRaycaster = Type.GetType("UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceGraphicRaycaster, Unity.XR.Interaction.Toolkit");

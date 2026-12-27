@@ -164,4 +164,11 @@ public class UIEvents
 
 	public static event Action OnClearOverjetOverbitePointsRequested;
 	public static void RequestClearOverjetOverbitePoints() => OnClearOverjetOverbitePointsRequested?.Invoke();
+
+	// orthodontic analysis: WALA ridge events
+	public static event Action OnToggleWalaOcclusalProjectionRequested;
+	public static void RequestToggleWalaOcclusalProjection() => OnToggleWalaOcclusalProjectionRequested?.Invoke();
+
+	public static event Action OnClearActiveWalaOptionRequested;
+	public static void RequestClearActiveWalaOption() => OnClearActiveWalaOptionRequested?.Invoke();
 }

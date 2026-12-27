@@ -29,10 +29,12 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 
 	public event Action OnAnalysisStateChanged;
 	public event Action OnCrossSectionChanged;
+	public event Action OnWalaChanged;
 
 	public bool IsAnnotationToolActive => IsActive && AnalysisAnnotationController.IsAnnotationTool(CurrentToolMode);
 	public bool IsOverjetOrOverbiteActive => IsActive && OverjetOverbiteController.IsOverjetOrOverbiteTool(CurrentToolMode);
-	public bool IsPointerPlacementToolActive => IsAnnotationToolActive || IsOverjetOrOverbiteActive;
+	public bool IsWalaActive => IsActive && WalaRidgeController.IsWalaTool(CurrentToolMode);
+	public bool IsPointerPlacementToolActive => IsAnnotationToolActive || IsOverjetOrOverbiteActive || IsWalaActive;
 	public bool IsCrossSection2DDragging => _overjetOverbite != null && _overjetOverbite.Is2DPanelDragging;
 	public bool IsCrossSectionPlaneHandleInteractive => IsOverjetOrOverbiteActive && _overjetOverbite != null && _overjetOverbite.IsPlaneHandleInteractive;
 	public GameObject CrossSectionPlaneHandleObject => _overjetOverbite?.PlaneHandleObject;
@@ -42,13 +44,15 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 	public OverjetOverbiteMeasurementPair ActiveOverjetOverbitePair => _overjetOverbite?.GetActivePair();
 
 	public GameObject LastPlacedAnnotationMarkObj =>
-		IsOverjetOrOverbiteActive ? _overjetOverbite?.LastPlacedMarkObj : _annotations?.LastPlacedMarkObj;
+		IsWalaActive ? _walaRidge?.LastPlacedMarkObj :
+		(IsOverjetOrOverbiteActive ? _overjetOverbite?.LastPlacedMarkObj : _annotations?.LastPlacedMarkObj);
 	public string SelectedAnnotationId => _annotations?.SelectedAnnotationId;
 
 	private readonly ReferencePlaneVisualizer _planeVisualizer = new();
 	private readonly AnalysisVisualResources _visualResources = new();
 	private AnalysisAnnotationController _annotations;
 	private OverjetOverbiteController _overjetOverbite;
+	private WalaRidgeController _walaRidge;
 
 	private void Awake()
 	{
@@ -60,6 +64,8 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		_annotations = new AnalysisAnnotationController(_visualResources);
 		_overjetOverbite = new OverjetOverbiteController(_visualResources);
 		_overjetOverbite.OnCrossSectionDataChanged += HandleCrossSectionInternalChanged;
+		_walaRidge = new WalaRidgeController(_visualResources);
+		_walaRidge.OnWalaDataChanged += HandleWalaInternalChanged;
 		Instance = this;
 	}
 
@@ -92,6 +98,8 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		UIEvents.OnNudgeCrossSectionSlideRequested += HandleNudgeCrossSectionSlide;
 		UIEvents.OnNudgeCrossSectionRotateRequested += HandleNudgeCrossSectionRotate;
 		UIEvents.OnClearOverjetOverbitePointsRequested += HandleClearOverjetOverbitePoints;
+		UIEvents.OnToggleWalaOcclusalProjectionRequested += HandleToggleWalaOcclusalProjection;
+		UIEvents.OnClearActiveWalaOptionRequested += HandleClearActiveWalaOption;
 		Config.OnVisualConfigChanged += HandleVisualConfigChanged;
 	}
 
@@ -115,6 +123,8 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		UIEvents.OnNudgeCrossSectionSlideRequested -= HandleNudgeCrossSectionSlide;
 		UIEvents.OnNudgeCrossSectionRotateRequested -= HandleNudgeCrossSectionRotate;
 		UIEvents.OnClearOverjetOverbitePointsRequested -= HandleClearOverjetOverbitePoints;
+		UIEvents.OnToggleWalaOcclusalProjectionRequested -= HandleToggleWalaOcclusalProjection;
+		UIEvents.OnClearActiveWalaOptionRequested -= HandleClearActiveWalaOption;
 		Config.OnVisualConfigChanged -= HandleVisualConfigChanged;
 	}
 
@@ -128,6 +138,11 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 			_overjetOverbite.OnCrossSectionDataChanged -= HandleCrossSectionInternalChanged;
 			_overjetOverbite.Dispose();
 		}
+		if (_walaRidge != null)
+		{
+			_walaRidge.OnWalaDataChanged -= HandleWalaInternalChanged;
+			_walaRidge.Dispose();
+		}
 		_annotations?.Dispose();
 		_planeVisualizer.Dispose();
 		_visualResources.Dispose();
@@ -137,6 +152,12 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 	{
 		_overjetOverbite?.SyncToReport(CurrentReport);
 		OnCrossSectionChanged?.Invoke();
+	}
+
+	private void HandleWalaInternalChanged()
+	{
+		_walaRidge?.SyncToReport(CurrentReport);
+		OnWalaChanged?.Invoke();
 	}
 
 	public bool IsScanInAnalysisContext(ScanController scan)
@@ -162,6 +183,7 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		_annotations?.SetActivePolylinePulse(1f);
 		_annotations?.ApplyVisibility(AnalysisVisualComponents.None);
 		_overjetOverbite?.OnToolModeChanged(AnalysisToolMode.None, isAnalysisActive: false);
+		_walaRidge?.OnToolModeChanged(AnalysisToolMode.None, isAnalysisActive: false);
 		_planeVisualizer.Detach();
 
 		if (ToothSegmentationManager.Instance != null && !ToothSegmentationManager.Instance.IsActive)
@@ -218,6 +240,7 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		CurrentTargetPlane = AnatomicalPlane.Occlusal;
 		_annotations?.SetActiveScans(UpperScan, LowerScan);
 		_overjetOverbite?.SetActiveScans(UpperScan, LowerScan);
+		_walaRidge?.SetActiveScans(UpperScan, LowerScan);
 
 		// Ensure the configured segmentation overlays are applied cleanly on both scans
 		if (ToothSegmentationManager.Instance != null)
@@ -435,6 +458,7 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		}
 
 		_overjetOverbite?.OnToolModeChanged(mode, isAnalysisActive: true);
+		_walaRidge?.OnToolModeChanged(mode, isAnalysisActive: true);
 		RefreshReferencePlaneVisuals();
 		OnAnalysisStateChanged?.Invoke();
 
@@ -442,6 +466,8 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 			UIEvents.RequestUIMessage("Analysis tool stopped (Idle).");
 		else if (OverjetOverbiteController.IsOverjetOrOverbiteTool(mode) && _overjetOverbite != null)
 			UIEvents.RequestUIMessage(_overjetOverbite.GetCurrentStepPrompt());
+		else if (WalaRidgeController.IsWalaTool(mode) && _walaRidge != null)
+			UIEvents.RequestUIMessage(_walaRidge.GetCurrentStepPrompt());
 		else
 			UIEvents.RequestUIMessage($"Analysis tool active: {mode}");
 	}
@@ -629,6 +655,8 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		_annotations?.SyncToReport(CurrentReport);
 		_overjetOverbite?.RefreshAllVisuals(IsOverjetOrOverbiteActive);
 		_overjetOverbite?.SyncToReport(CurrentReport);
+		_walaRidge?.RefreshAllVisuals(IsWalaActive);
+		_walaRidge?.SyncToReport(CurrentReport);
 		RefreshReferencePlaneVisuals();
 		OnAnalysisStateChanged?.Invoke();
 	}
@@ -737,12 +765,58 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 	// VR POINTER & EDITING FACADE (AnnotationXRMarker API)
 	// =========================================================================
 
-	public void HandlePointerTrigger(Vector3 worldPos, Vector3 worldNormal, ScanController hitScan, bool finishPolylineSnap = false)
+	public bool ValidateActivePointerHover(ScanController hitScan, Collider hitCollider, out string blockedReason)
+	{
+		blockedReason = null;
+		if (!IsActive || hitScan == null || !IsScanInAnalysisContext(hitScan))
+		{
+			blockedReason = "Aim at one of the paired Analysis casts.";
+			return false;
+		}
+
+		if (IsWalaActive && _walaRidge != null)
+		{
+			return _walaRidge.ValidateHoverOrPlacement(hitScan, hitCollider, explicitSlotIndex: null, out blockedReason);
+		}
+
+		if (IsOverjetOrOverbiteActive && _overjetOverbite != null)
+		{
+			OverjetOverbiteMeasurementPair pair = _overjetOverbite.GetActivePair();
+			bool restrictJaw = Config.Instance == null || Config.Instance.analysisRestrictToValidJaw;
+			if (restrictJaw && pair != null)
+			{
+				if (!pair.hasUpperPoint && hitScan != UpperScan)
+				{
+					blockedReason = "Mark the UPPER incisal edge on the Upper cast first.";
+					return false;
+				}
+				if (pair.hasUpperPoint && !pair.hasLowerPoint && hitScan != LowerScan)
+				{
+					blockedReason = "Mark the LOWER incisor landmark on the Lower cast.";
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
+	public void HandlePointerTrigger(Vector3 worldPos, Vector3 worldNormal, ScanController hitScan, bool finishPolylineSnap = false, Collider hitCollider = null)
 	{
 		if (!IsActive || _annotations == null || hitScan == null) return;
 		if (!IsScanInAnalysisContext(hitScan))
 		{
 			UIEvents.RequestUIMessage($"'{hitScan.name}' is not part of the active Analysis pair.");
+			return;
+		}
+
+		if (WalaRidgeController.IsWalaTool(CurrentToolMode) && _walaRidge != null)
+		{
+			_walaRidge.Handle3DPointerTrigger(hitScan, hitCollider, worldPos, worldNormal, out string wMsg);
+			_walaRidge.SyncToReport(CurrentReport);
+			OnAnalysisStateChanged?.Invoke();
+			if (!string.IsNullOrEmpty(wMsg))
+				UIEvents.RequestUIMessage(wMsg);
 			return;
 		}
 
@@ -851,6 +925,18 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 	public void UndoLastAnnotationAction()
 	{
 		if (!IsActive) return;
+
+		if (IsWalaActive && _walaRidge != null)
+		{
+			if (_walaRidge.UndoLastPoint(out string wMsg))
+			{
+				_walaRidge.SyncToReport(CurrentReport);
+				OnAnalysisStateChanged?.Invoke();
+			}
+			if (!string.IsNullOrEmpty(wMsg))
+				UIEvents.RequestUIMessage(wMsg);
+			return;
+		}
 
 		if (IsOverjetOrOverbiteActive && _overjetOverbite != null)
 		{
@@ -1020,6 +1106,67 @@ public class OrthodonticAnalysisManager : MonoBehaviour
 		if (!IsOverjetOrOverbiteActive || _overjetOverbite == null) return;
 		_overjetOverbite.ClearCurrentModePoints(out string msg);
 		_overjetOverbite.SyncToReport(CurrentReport);
+		OnAnalysisStateChanged?.Invoke();
+		if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
+	}
+
+	// =========================================================================
+	// WALA RIDGE FACADE (AnnotationXRMarker & UI API)
+	// =========================================================================
+
+	public string GetWalaPrompt() =>
+		_walaRidge != null ? _walaRidge.GetCurrentStepPrompt() : string.Empty;
+
+	public bool TryRaycastWalaPoint(
+		Vector3 rayOrigin, Vector3 rayDir, float maxDist,
+		out int slotIndex, out ScanController ownerScan,
+		out float dist, out float perpSq, out GameObject markObj)
+	{
+		if (IsWalaActive && _walaRidge != null)
+		{
+			return _walaRidge.TryRaycastPoint(
+				rayOrigin, rayDir, maxDist,
+				out slotIndex, out ownerScan, out dist, out perpSq, out markObj);
+		}
+		slotIndex = -1;
+		ownerScan = null;
+		dist = float.MaxValue;
+		perpSq = float.MaxValue;
+		markObj = null;
+		return false;
+	}
+
+	public void MoveWalaPoint(int slotIndex, ScanController hitScan, Collider hitCollider, Vector3 worldPos, Vector3 worldNormal)
+	{
+		if (!IsWalaActive || _walaRidge == null) return;
+		_walaRidge.MovePoint(slotIndex, hitScan, hitCollider, worldPos, worldNormal);
+		_walaRidge.SyncToReport(CurrentReport);
+	}
+
+	public void EndMoveWalaPoint()
+	{
+		if (!IsWalaActive || _walaRidge == null) return;
+		string msg = _walaRidge.EndMovePoint();
+		_walaRidge.SyncToReport(CurrentReport);
+		OnAnalysisStateChanged?.Invoke();
+		if (!string.IsNullOrEmpty(msg))
+			UIEvents.RequestUIMessage(msg);
+	}
+
+	private void HandleToggleWalaOcclusalProjection()
+	{
+		if (!IsWalaActive || _walaRidge == null) return;
+		_walaRidge.ToggleOcclusalProjection(out string msg);
+		_walaRidge.SyncToReport(CurrentReport);
+		OnAnalysisStateChanged?.Invoke();
+		if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
+	}
+
+	private void HandleClearActiveWalaOption()
+	{
+		if (!IsWalaActive || _walaRidge == null) return;
+		_walaRidge.ClearActiveOption(out string msg);
+		_walaRidge.SyncToReport(CurrentReport);
 		OnAnalysisStateChanged?.Invoke();
 		if (!string.IsNullOrEmpty(msg)) UIEvents.RequestUIMessage(msg);
 	}
