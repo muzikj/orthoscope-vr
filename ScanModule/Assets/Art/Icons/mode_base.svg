@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="mode_base_oral_shadow" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#041A24"/><stop offset="100%" stop-color="#062734"/></linearGradient>
+    <linearGradient id="mode_base_bp_glass_top" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#DCFBFD" stop-opacity="0.28"/><stop offset="55%" stop-color="#45D5EB" stop-opacity="0.14"/><stop offset="100%" stop-color="#0E6378" stop-opacity="0.26"/></linearGradient>
+    <linearGradient id="mode_base_bp_glass_wall_u" x1="50%" y1="100%" x2="50%" y2="0%"><stop offset="0%" stop-color="#5CE3F5" stop-opacity="0.34"/><stop offset="100%" stop-color="#14758B" stop-opacity="0.14"/></linearGradient>
+    <linearGradient id="mode_base_bp_glass_wall_l" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#5CE3F5" stop-opacity="0.34"/><stop offset="100%" stop-color="#14758B" stop-opacity="0.14"/></linearGradient>
+    <linearGradient id="mode_base_gum_upper" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#5AE2F5"/><stop offset="50%" stop-color="#1EAAC2"/><stop offset="100%" stop-color="#0D6378"/></linearGradient>
+    <linearGradient id="mode_base_gum_lower" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#46D6EC"/><stop offset="52%" stop-color="#199CB5"/><stop offset="100%" stop-color="#0A5468"/></linearGradient>
+    <linearGradient id="mode_base_pearl_front" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#F2FAFC"/><stop offset="84%" stop-color="#D4EAF2"/><stop offset="100%" stop-color="#B6D7E3"/></linearGradient>
+    <linearGradient id="mode_base_pearl_mid" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EFF8FB"/><stop offset="52%" stop-color="#D5EAF2"/><stop offset="100%" stop-color="#A6CDD9"/></linearGradient>
+    <linearGradient id="mode_base_pearl_back" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#D4EBF2"/><stop offset="100%" stop-color="#80B0C1"/></linearGradient>
+    <linearGradient id="mode_base_rail_bg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#194B5C" stop-opacity="0.82"/><stop offset="100%" stop-color="#0A2835" stop-opacity="0.90"/></linearGradient>
+    <linearGradient id="mode_base_rail_active_pip" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#DDF8FD"/><stop offset="100%" stop-color="#6FE8F8"/></linearGradient>
+  </defs>
+  <g id="mode_base_lower_blueprint_base">
+    <path d="M80.2,127.3 L175.8,127.3 L187.7,132.3 L189.4,148.8 L158.5,159.2 L97.5,159.2 L66.6,148.8 L68.3,132.3 Z" fill="url(#mode_base_bp_glass_top)" stroke="#88F2FF" stroke-width="0.9" stroke-opacity="0.45"/>
+    <path d="M68.3,132.3 L66.6,148.8 L97.5,159.2 L158.5,159.2 L189.4,148.8 L187.7,132.3 L186.7,153.5 L188.2,172.7 L157.8,184.8 L98.2,184.8 L67.8,172.7 L69.3,153.5 Z" fill="url(#mode_base_bp_glass_wall_l)"/>
+    <path d="M68.3,132.3 L66.6,148.8 L97.5,159.2 L158.5,159.2 L189.4,148.8 L187.7,132.3" fill="none" stroke="#9DF6FF" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M69.3,153.5 L67.8,172.7 L98.2,184.8 L157.8,184.8 L188.2,172.7 L186.7,153.5" fill="none" stroke="#8EF4FF" stroke-width="1.4" stroke-opacity="0.82" stroke-dasharray="4.5,3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="mode_base_lower_blueprint_verticals" fill="none" stroke="#7AEBF8" stroke-width="1.15" stroke-opacity="0.68" stroke-dasharray="3.5,2.5" stroke-linecap="round">
+      <line x1="66.6" y1="148.8" x2="67.8" y2="172.7"/>
+      <line x1="97.5" y1="159.2" x2="98.2" y2="184.8"/>
+      <line x1="158.5" y1="159.2" x2="157.8" y2="184.8"/>
+      <line x1="189.4" y1="148.8" x2="188.2" y2="172.7"/>
+    </g>
+    <path d="M90,148 L90,164 M85.5,159.5 L90,164 L94.5,159.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M166,148 L166,164 M161.5,159.5 L166,164 L170.5,159.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="mode_base_raw_dual_dental_arch">
+    <path id="mode_base_oral_cavity" d="M84,90 C96,98 113,98 128,98 C143,98 160,98 172,90 L170,123 C160,134 142,134 128,135 C114,134 96,134 86,123 Z" fill="url(#mode_base_oral_shadow)"/>
+    <g id="mode_base_raw_lower_arch">
+      <path d="M80,120 C86,129 97,130 106,133 C120,136 136,136 150,133 C159,130 170,129 176,120 L178,134 C173,143 161,146 152,148 C136,152 120,152 104,148 C95,146 83,143 78,134 Z" fill="url(#mode_base_gum_lower)"/>
+      <path d="M78,134 C83,143 95,146 104,148 C120,152 136,152 152,148 C161,146 173,143 178,134" fill="none" stroke="#A6F6FF" stroke-width="1.4" stroke-opacity="0.82" stroke-linecap="round"/>
+      <g id="mode_base_raw_lower_teeth" stroke="#0C566A" stroke-width="0.55" stroke-opacity="0.30" stroke-linejoin="round">
+      <path d="M86,125 C86,129 83,126 81,121 C81,116 81,111 82,109 C83,109 85,110 86,112 C86,116 86,122 86,125 Z" fill="url(#mode_base_pearl_back)"/>
+      <path d="M170,125 C170,129 173,126 175,121 C175,116 175,111 174,109 C173,109 171,110 170,112 C170,116 170,122 170,125 Z" fill="url(#mode_base_pearl_back)"/>
+      <path d="M97,130 C96,135 91,132 88,126 C86,120 87,116 88,115 Q91,113 93,112 Q95,115 97,118 C99,121 98,126 97,130 Z" fill="url(#mode_base_pearl_mid)"/>
+      <path d="M159,130 C160,135 165,132 168,126 C170,120 169,116 168,115 Q165,113 163,112 Q161,115 159,118 C157,121 158,126 159,130 Z" fill="url(#mode_base_pearl_mid)"/>
+      <path d="M111,133 C110,138 103,136 101,131 C99,126 99,120 101,117 C104,116 108,117 111,119 C113,122 113,129 111,133 Z" fill="url(#mode_base_pearl_front)"/>
+      <path d="M145,133 C146,138 153,136 155,131 C157,126 157,120 155,117 C152,116 148,117 145,119 C143,122 143,129 145,133 Z" fill="url(#mode_base_pearl_front)"/>
+      <path d="M126,134 C124,139 117,139 115,134 C113,129 113,122 115,119 C118,118 123,118 126,120 C128,123 128,130 126,134 Z" fill="url(#mode_base_pearl_front)"/>
+      <path d="M130,134 C132,139 139,139 141,134 C143,129 143,122 141,119 C138,118 133,118 130,120 C128,123 128,130 130,134 Z" fill="url(#mode_base_pearl_front)"/>
+      </g>
+    </g>
+    <g id="mode_base_raw_upper_arch">
+      <path d="M74,77 C82,83 93,83 102,85 C119,87 137,87 154,85 C163,83 174,83 182,77 L179,92 C173,99 161,100 152,102 C136,104 120,104 104,102 C95,100 83,99 77,92 Z" fill="url(#mode_base_gum_upper)"/>
+      <path d="M74,77 C82,83 93,83 102,85 C119,87 137,87 154,85 C163,83 174,83 182,77" fill="none" stroke="#A6F6FF" stroke-width="1.4" stroke-opacity="0.82" stroke-linecap="round"/>
+      <g id="mode_base_raw_upper_teeth" stroke="#0C566A" stroke-width="0.55" stroke-opacity="0.28" stroke-linejoin="round">
+      <path d="M80,97 C80,90 77,88 75,93 C75,98 76,104 77,107 C78,110 80,111 81,111 C81,109 80,102 80,97 Z" fill="url(#mode_base_pearl_back)"/>
+      <path d="M176,97 C176,90 179,88 181,93 C181,98 180,104 179,107 C178,110 176,111 175,111 C175,109 176,102 176,97 Z" fill="url(#mode_base_pearl_back)"/>
+      <path d="M92,101 C91,93 84,91 82,97 C81,103 81,109 83,111 Q86,115 89,118 Q91,117 93,115 C94,112 94,107 92,101 Z" fill="url(#mode_base_pearl_mid)"/>
+      <path d="M164,101 C165,93 172,91 174,97 C175,103 175,109 173,111 Q170,115 167,118 Q165,117 163,115 C162,112 162,107 164,101 Z" fill="url(#mode_base_pearl_mid)"/>
+      <path d="M108,104 C106,97 98,96 96,102 C94,107 95,114 97,117 C101,119 105,120 109,119 C110,116 110,110 108,104 Z" fill="url(#mode_base_pearl_front)"/>
+      <path d="M148,104 C150,97 158,96 160,102 C162,107 161,114 159,117 C155,119 151,120 147,119 C146,116 146,110 148,104 Z" fill="url(#mode_base_pearl_front)"/>
+      <path d="M125,104 C124,96 114,95 112,103 C110,110 111,117 113,122 C117,123 122,124 126,122 C128,118 127,110 125,104 Z" fill="url(#mode_base_pearl_front)"/>
+      <path d="M131,104 C132,96 142,95 144,103 C146,110 145,117 143,122 C139,123 134,124 130,122 C128,118 129,110 131,104 Z" fill="url(#mode_base_pearl_front)"/>
+      </g>
+    </g>
+  </g>
+  <g id="mode_base_upper_blueprint_base">
+    <path d="M63.1,44.8 L60.1,49 L128,52 L195.9,49 L192.9,44.8 L191.7,68.3 L194.5,76.2 L128,81.7 L61.5,76.2 L64.3,68.3 Z" fill="url(#mode_base_bp_glass_wall_u)"/>
+    <path d="M76.1,43.6 L179.9,43.6 L192.9,44.8 L195.9,49 L128,52 L60.1,49 L63.1,44.8 Z" fill="url(#mode_base_bp_glass_top)" stroke="#9DF6FF" stroke-width="1.2" stroke-opacity="0.72" stroke-dasharray="4.5,3"/>
+    <path d="M64.3,68.3 L61.5,76.2 L128,81.7 L194.5,76.2 L191.7,68.3" fill="none" stroke="#9DF6FF" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M63.1,44.8 L60.1,49 L128,52 L195.9,49 L192.9,44.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.90" stroke-dasharray="5,3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="mode_base_upper_blueprint_verticals" fill="none" stroke="#7AEBF8" stroke-width="1.15" stroke-opacity="0.72" stroke-dasharray="3.5,2.5" stroke-linecap="round">
+      <line x1="60.1" y1="49" x2="61.5" y2="76.2"/>
+      <line x1="128" y1="52" x2="128" y2="81.7"/>
+      <line x1="195.9" y1="49" x2="194.5" y2="76.2"/>
+    </g>
+    <path d="M90,75 L90,60 M85.5,64.5 L90,60 L94.5,64.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M166,75 L166,60 M161.5,64.5 L166,60 L170.5,64.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="mode_base_mode_indicator_rail">
+    <path d="M80.5,192 L175.5,192 Q186,192 186,202.5 L186,202.5 Q186,213 175.5,213 L80.5,213 Q70,213 70,202.5 L70,202.5 Q70,192 80.5,192 Z" fill="url(#mode_base_rail_bg)" stroke="#62D8EB" stroke-width="1.0" stroke-opacity="0.46"/>
+    <path d="M81,192.8 L175,192.8" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
+    <g id="mode_base_pip_active_b">
+      <path d="M83.2,195.3 L100.8,195.3 Q108,195.3 108,202.5 L108,202.5 Q108,209.7 100.8,209.7 L83.2,209.7 Q76,209.7 76,202.5 L76,202.5 Q76,195.3 83.2,195.3 Z" fill="url(#mode_base_rail_active_pip)" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.90"/>
+      <path d="M89.2,206.5 L89.2,198.5 L93,198.5 C95.2,198.5 95.2,202.5 92.8,202.5 L89.2,202.5 M92.8,202.5 C95.6,202.5 95.6,206.5 93.2,206.5 L89.2,206.5" fill="none" stroke="#073444" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="mode_base_pip_inactive_s">
+      <path d="M122.8,195.7 L133.2,195.7 Q140,195.7 140,202.5 L140,202.5 Q140,209.3 133.2,209.3 L122.8,209.3 Q116,209.3 116,202.5 L116,202.5 Q116,195.7 122.8,195.7 Z" fill="#0B3B4C" fill-opacity="0.72" stroke="#4DC6DB" stroke-width="0.9" stroke-opacity="0.42"/>
+      <path d="M130.6,200 C130,198.4 125,198.4 125.4,200.6 C125.6,201.9 130.8,202.3 130.6,204.3 C130.4,206.6 125.8,206.6 125.4,205" fill="none" stroke="#82EAF7" stroke-width="1.45" stroke-opacity="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="mode_base_pip_inactive_a">
+      <path d="M158.8,195.7 L169.2,195.7 Q176,195.7 176,202.5 L176,202.5 Q176,209.3 169.2,209.3 L158.8,209.3 Q152,209.3 152,202.5 L152,202.5 Q152,195.7 158.8,195.7 Z" fill="#0B3B4C" fill-opacity="0.72" stroke="#4DC6DB" stroke-width="0.9" stroke-opacity="0.42"/>
+      <path d="M161.1,206.2 L164,198.8 L166.9,206.2 M162.4,204.1 L165.6,204.1" fill="none" stroke="#82EAF7" stroke-width="1.45" stroke-opacity="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

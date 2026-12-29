@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="tooth_44_bevel_skirt" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#E4E7EA"/><stop offset="48%" stop-color="#C5CBD0"/><stop offset="100%" stop-color="#969EA4"/></linearGradient>
+    <linearGradient id="tooth_44_crown_table" x1="25%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#FAFBFC"/><stop offset="52%" stop-color="#E4E8EB"/><stop offset="100%" stop-color="#CFD5DA"/></linearGradient>
+    <linearGradient id="tooth_44_occlusal_basin" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#90989F" stop-opacity="0.58"/><stop offset="55%" stop-color="#B3BAC0" stop-opacity="0.40"/><stop offset="100%" stop-color="#DCE1E5" stop-opacity="0.34"/></linearGradient>
+    <linearGradient id="tooth_44_cusp_dome" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="58%" stop-color="#F1F4F6"/><stop offset="100%" stop-color="#D7DDE2"/></linearGradient>
+    <linearGradient id="tooth_44_cusp_sub" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FAFBFC"/><stop offset="65%" stop-color="#E6EAED"/><stop offset="100%" stop-color="#CCD2D7"/></linearGradient>
+  </defs>
+  <g id="tooth_44_bevel_base">
+    <path d="M185,128 C181.3,148.7 167,166.1 150.7,178.5 C139,188.4 121.8,187.6 110,178.5 C92.5,166.3 75.7,149.5 71,128 C70.3,106.8 82.2,86.2 100,74.9 C116.6,64.4 139.4,64.4 156,74.9 C173.8,86.2 185.7,106.8 185,128 Z" fill="url(#tooth_44_bevel_skirt)" stroke="#9DA6AD" stroke-width="1.2" stroke-opacity="0.55"/>
+    <path d="M177,128 C173.9,145.8 161.5,160.7 147.5,171.4 C137.5,179.9 122.7,179.2 112.5,171.4 C97.5,160.9 83,146.5 79,128 C78.4,109.7 88.6,92.1 103.9,82.4 C118.2,73.3 137.8,73.3 152.1,82.4 C167.4,92.1 177.6,109.7 177,128 Z" fill="url(#tooth_44_crown_table)" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72"/>
+  </g>
+  <g id="tooth_44_occlusal_basin">
+    <path d="M120.7,139.8 C119.6,146 112.7,149.6 106.8,147.7 C100.8,146.7 96.4,140.2 98.3,134.2 C99.4,128 106.3,124.4 112.2,126.3 C118.2,127.3 122.6,133.8 120.7,139.8 Z" fill="url(#tooth_44_occlusal_basin)" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.45"/>
+    <path d="M159.6,134.5 C161.7,140.9 156.7,147.6 150.3,148.7 C144.1,150.7 136.5,147.2 135.4,140.5 C133.3,134.1 138.3,127.4 144.7,126.3 C150.9,124.3 158.5,127.8 159.6,134.5 Z" fill="url(#tooth_44_occlusal_basin)" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.45"/>
+  </g>
+  <g id="tooth_44_cusp_lobes">
+    <path d="M166.5,111.5 C167.3,131.2 144.3,139.2 128,138 C111.7,139.2 88.7,131.2 89.5,111.5 C88.7,91.8 111.7,83.8 128,85 C144.3,83.8 167.3,91.8 166.5,111.5 Z" fill="url(#tooth_44_cusp_dome)" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.68"/>
+    <path d="M152.9,155.9 C153.6,167.2 140.4,172.2 131,172.5 C121.7,173.5 108,170.4 107.1,159.1 C106.4,147.8 119.6,142.8 129,142.5 C138.3,141.5 152,144.6 152.9,155.9 Z" fill="url(#tooth_44_cusp_sub)" stroke="#FFFFFF" stroke-width="0.8" stroke-opacity="0.62"/>
+  </g>
+  <g id="tooth_44_specular_highlights" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M105,99 Q128,85 151,99" stroke-width="2.0" stroke-opacity="0.94"/>
+    <path d="M118,162 Q130,168.5 142,161" stroke-width="1.4" stroke-opacity="0.80"/>
+  </g>
+</svg>

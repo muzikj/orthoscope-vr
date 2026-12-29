@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="rescan_files_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D576B"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="rescan_files_folder_back" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#14738A"/><stop offset="55%" stop-color="#0C5063"/><stop offset="100%" stop-color="#062E3C"/></linearGradient>
+    <linearGradient id="rescan_files_card_frosted" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#DFFBFF" stop-opacity="0.46"/><stop offset="55%" stop-color="#58E1F4" stop-opacity="0.24"/><stop offset="100%" stop-color="#0F6C82" stop-opacity="0.34"/></linearGradient>
+    <linearGradient id="rescan_files_card_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#EBF7FA"/><stop offset="100%" stop-color="#C2DFE9"/></linearGradient>
+    <linearGradient id="rescan_files_pocket_glass" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.38"/><stop offset="48%" stop-color="#4ADCF0" stop-opacity="0.22"/><stop offset="100%" stop-color="#0A5468" stop-opacity="0.48"/></linearGradient>
+    <linearGradient id="rescan_files_pocket_base_tint" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E6378" stop-opacity="0.46"/><stop offset="100%" stop-color="#062F3D" stop-opacity="0.62"/></linearGradient>
+    <linearGradient id="rescan_files_scan_sweep" x1="50%" y1="100%" x2="50%" y2="0%"><stop offset="0%" stop-color="#62EAFA" stop-opacity="0.42"/><stop offset="45%" stop-color="#8EF4FF" stop-opacity="0.16"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="rescan_files_badge_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#2FC0D8"/><stop offset="50%" stop-color="#12758C"/><stop offset="100%" stop-color="#094557"/></linearGradient>
+    <linearGradient id="rescan_files_badge_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.35"/><stop offset="55%" stop-color="#5CE3F5" stop-opacity="0.10"/><stop offset="100%" stop-color="#083B4A" stop-opacity="0.20"/></linearGradient>
+    <linearGradient id="rescan_files_sync_arrow_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#E1F7FC"/><stop offset="100%" stop-color="#8DF3FF"/></linearGradient>
+  </defs>
+  <g id="rescan_files_folder_backplate">
+    <path d="M54,68 Q54,62 59,62 L100,61 Q106,61 109,65 L112,69 Q116,73 121,73 L186,71 Q192,71 192,76 L195,179 Q196,184 190,185 L63,188 Q58,188 57,183 Z" fill="url(#rescan_files_teal_extrude)"/>
+    <path d="M48,61 Q48,56 53,56 L95,55 Q100,54 104,59 L106,62 Q110,66 115,66 L181,65 Q186,64 186,70 L190,173 Q190,178 185,178 L57,182 Q52,182 52,177 Z" fill="url(#rescan_files_folder_back)" stroke="#62E3F4" stroke-width="0.9" stroke-opacity="0.42"/>
+    <path d="M52,56.5 L97,55.2" fill="none" stroke="#C8FAFF" stroke-width="1.5" stroke-opacity="0.82" stroke-linecap="round"/>
+    <path d="M112,67.0 L182,65.2" fill="none" stroke="#99F5FF" stroke-width="1.2" stroke-opacity="0.62" stroke-linecap="round"/>
+  </g>
+  <g id="rescan_files_scan_file_cards">
+    <g id="rescan_files_rear_frosted_card">
+      <path d="M74,56 Q74,52 78,52 L172,49 Q176,49 176,53 L180,148 Q180,152 176,152 L82,155 Q78,155 78,151 Z" fill="url(#rescan_files_card_frosted)" stroke="#A4F7FF" stroke-width="1.0" stroke-opacity="0.60"/>
+      <path d="M78.5,52.5 L171.5,49.8" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.82" stroke-linecap="round"/>
+    </g>
+    <g id="rescan_files_front_dental_scan_card">
+      <path d="M64,74 Q64,70 68,70 L165,67 Q170,67 170,71 L173,162 Q174,166 169,166 L72,169 Q68,169 67,165 Z" fill="url(#rescan_files_teal_extrude)" fill-opacity="0.72"/>
+      <path d="M60,70 Q60,66 64,66 L162,63 Q166,63 166,67 L170,158 Q170,162 166,162 L68,165 Q64,165 64,161 Z" fill="url(#rescan_files_card_pearl)" stroke="#D4F9FF" stroke-width="0.9" stroke-opacity="0.75"/>
+      <path d="M64.5,66.5 L161.5,63.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.95" stroke-linecap="round"/>
+      <g id="rescan_files_card_dental_metadata" fill="none" stroke-linecap="round">
+        <path d="M74,95 C74,77 98,76 98,94" stroke="#116E84" stroke-width="2.6"/>
+        <path d="M78,93 C80,83 92,82 94,92" stroke="#31C2DA" stroke-width="1.8"/>
+        <path d="M76,98 C78,107 94,106 96,97" stroke="#147C94" stroke-width="2.2"/>
+        <path d="M110,80 L152,79" stroke="#127086" stroke-width="2.6" stroke-opacity="0.85"/>
+        <path d="M110,89 L144,88" stroke="#28B5CE" stroke-width="2.2" stroke-opacity="0.78"/>
+        <path d="M110,98 L134,97.3" stroke="#5EDAEF" stroke-width="2.0" stroke-opacity="0.72"/>
+      </g>
+    </g>
+  </g>
+  <g id="rescan_files_optical_scan_sweep">
+    <path d="M50,75 Q50,74 51,74 L185,70 Q186,70 186,71 L187,104 Q187,105 186,105 L52,109 Q51,109 51,108 Z" fill="url(#rescan_files_scan_sweep)"/>
+    <line x1="48" y1="107.5" x2="190" y2="103.2" stroke="#6AEBFD" stroke-width="3.4" stroke-opacity="0.58" stroke-linecap="round"/>
+    <line x1="50" y1="107.5" x2="188" y2="103.2" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.95" stroke-linecap="round"/>
+  </g>
+  <g id="rescan_files_frosted_folder_pocket">
+    <path d="M49,125 Q48,120 54,119 L191,115 Q196,115 196,120 L195,181 Q194,186 189,187 L60,190 Q54,190 54,185 Z" fill="url(#rescan_files_teal_extrude)"/>
+    <path d="M44,119 Q44,114 49,114 L187,110 Q192,110 192,115 L190,176 Q190,181 185,181 L55,185 Q50,185 50,180 Z" fill="url(#rescan_files_pocket_base_tint)"/>
+    <path d="M44,119 Q44,114 49,114 L187,110 Q192,110 192,115 L190,176 Q190,181 185,181 L55,185 Q50,185 50,180 Z" fill="url(#rescan_files_pocket_glass)" stroke="#9CF5FF" stroke-width="1.2" stroke-opacity="0.64"/>
+    <path d="M49,114.6 L187,110.4" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.92" stroke-linecap="round"/>
+  </g>
+  <g id="rescan_files_rescan_sync_badge">
+    <circle cx="179.5" cy="179" r="34" fill="url(#rescan_files_teal_extrude)"/>
+    <circle cx="176" cy="174" r="34" fill="url(#rescan_files_badge_face)" stroke="#93F4FF" stroke-width="1.1" stroke-opacity="0.68"/>
+    <circle cx="176" cy="174" r="33" fill="url(#rescan_files_badge_glass)"/>
+    <path d="M149,155 C161,137 191,137 203,155" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.92" stroke-linecap="round"/>
+    <g id="rescan_files_sync_arrows">
+      <path d="M161,166 C164,160 169,157 175,156 C182,155 188,158 192,162 L194,160 Q195,158 195,160 L195,171 Q195,173 192,172 L186,169 Q184,169 186,168 L188,166 C185,163 180,161 176,161 C171,161 167,164 164,168 Z" fill="#062B38" fill-opacity="0.55"/>
+      <path d="M194,186 C191,191 185,195 179,196 C173,197 167,194 162,190 L161,192 Q160,194 160,192 L160,181 Q160,178 163,179 L169,182 Q170,183 169,184 L167,186 C170,189 174,191 179,191 C183,191 188,188 191,184 Z" fill="#062B38" fill-opacity="0.55"/>
+      <path d="M160,164 C162,158 168,155 174,154 C180,153 187,156 191,160 L193,158 Q194,156 194,158 L193,169 Q193,172 191,170 L185,168 Q183,167 184,166 L187,164 C184,161 179,159 175,159 C170,159 165,162 163,166 Z" fill="url(#rescan_files_sync_arrow_pearl)"/>
+      <path d="M192,184 C190,190 184,193 178,194 C172,195 165,192 161,188 L159,190 Q158,192 158,190 L159,179 Q159,176 161,178 L167,180 Q169,181 168,182 L165,184 C168,187 173,189 177,189 C182,189 187,186 189,182 Z" fill="url(#rescan_files_sync_arrow_pearl)"/>
+      <path d="M161,162 C167,153 181,152 189,158" fill="none" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.92" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="seg_stage_4_extracted_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D576B"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="seg_stage_4_extracted_gum_collar" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#2BB0C9"/><stop offset="52%" stop-color="#14738A"/><stop offset="100%" stop-color="#083C4C"/></linearGradient>
+    <linearGradient id="seg_stage_4_extracted_crown_pearl" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#EFF8FB"/><stop offset="80%" stop-color="#CFE6EE"/><stop offset="100%" stop-color="#A6CBD8"/></linearGradient>
+    <linearGradient id="seg_stage_4_extracted_pip_track" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0A3F50" stop-opacity="0.62"/><stop offset="100%" stop-color="#041B24" stop-opacity="0.76"/></linearGradient>
+    <linearGradient id="seg_stage_4_extracted_pip_active" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#C8FAFF"/><stop offset="100%" stop-color="#48DCF0"/></linearGradient>
+    <linearGradient id="seg_stage_4_extracted_pip_done" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#199AB5"/></linearGradient>
+    <linearGradient id="seg_stage_4_extracted_neighbor_ghost" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#D8FAFF" stop-opacity="0.34"/><stop offset="100%" stop-color="#0E6378" stop-opacity="0.24"/></linearGradient>
+    <linearGradient id="seg_stage_4_extracted_socket_cavity" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#03161F"/><stop offset="100%" stop-color="#0B4658"/></linearGradient>
+    <linearGradient id="seg_stage_4_extracted_lift_glow" x1="50%" y1="100%" x2="50%" y2="0%"><stop offset="0%" stop-color="#5CE2F5" stop-opacity="0.42"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient>
+  </defs>
+  <g id="seg_stage_4_extracted_neighbor_teeth_ghosted">
+    <path d="M48.8,117.7 C51.9,105.4 60.6,103.4 68,106.8 C75.4,103.4 84.1,105.4 87.2,117.7 C90.9,131.3 89.1,149 83.5,158.5 C79.2,163.9 56.8,163.9 52.5,158.5 C46.9,149 45.1,131.3 48.8,117.7 Z" fill="url(#seg_stage_4_extracted_neighbor_ghost)" stroke="#8EF4FF" stroke-width="1.1" stroke-opacity="0.42"/>
+    <path d="M168.8,117.7 C171.9,105.4 180.6,103.4 188,106.8 C195.4,103.4 204.1,105.4 207.2,117.7 C210.9,131.3 209.1,149 203.5,158.5 C199.2,163.9 176.8,163.9 172.5,158.5 C166.9,149 165.1,131.3 168.8,117.7 Z" fill="url(#seg_stage_4_extracted_neighbor_ghost)" stroke="#8EF4FF" stroke-width="1.1" stroke-opacity="0.42"/>
+  </g>
+  <g id="seg_stage_4_extracted_gingival_collar">
+    <path d="M68,166 C84,154 104,164 128,164 C152,164 172,154 188,166 L184,180 C168,186 148,188 128,188 C108,188 88,186 72,180 Z" fill="url(#seg_stage_4_extracted_teal_extrude)"/>
+    <path d="M68,162 C84,150 104,160 128,160 C152,160 172,150 188,162 L184,175 C168,181 148,183 128,183 C108,183 88,181 72,175 Z" fill="url(#seg_stage_4_extracted_gum_collar)" stroke="#85F0FC" stroke-width="1.0" stroke-opacity="0.48"/>
+    <path d="M72,161 C86,152 105,160 128,160 C151,160 170,152 184,161" fill="none" stroke="#D8FAFF" stroke-width="1.3" stroke-opacity="0.75" stroke-linecap="round"/>
+    <path d="M157,162.5 C152,172.4 137.5,171 128,172 C118.5,171 104,172.4 99,162.5 C104,152.6 118.5,154 128,153 C137.5,154 152,152.6 157,162.5 Z" fill="url(#seg_stage_4_extracted_socket_cavity)" stroke="#7AEBF8" stroke-width="1.2" stroke-opacity="0.72"/>
+  </g>
+  <g id="seg_stage_4_extracted_detachment_lift_cues">
+    <path d="M101,161 L155,161 L150,126 L106,126 Z" fill="url(#seg_stage_4_extracted_lift_glow)"/>
+    <path d="M118,149 L128,140 L138,149" fill="none" stroke="#9DF6FF" stroke-width="2.6" stroke-opacity="0.90" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="seg_stage_4_extracted_extracted_tooth_crown">
+    <path d="M100,72 C105,54.3 119,51.4 131,56.3 C143,51.4 157,54.3 162,72 C168,91.6 165,117.1 156,130.8 C149,138.6 113,138.6 106,130.8 C97,117.1 94,91.6 100,72 Z" fill="url(#seg_stage_4_extracted_teal_extrude)"/>
+    <path d="M97,67.5 C102,49.8 116,46.9 128,51.8 C140,46.9 154,49.8 159,67.5 C165,87.1 162,112.6 153,126.3 C146,134.1 110,134.1 103,126.3 C94,112.6 91,87.1 97,67.5 Z" fill="url(#seg_stage_4_extracted_crown_pearl)" stroke="#9DF6FF" stroke-width="1.5" stroke-opacity="0.88"/>
+    <path d="M110,69.4 C106,87.1 108,104.7 114,116.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-opacity="0.58" stroke-linecap="round"/>
+    <path d="M104,57.7 C111,50.8 120,49.8 128,53.8 C136,49.8 145,50.8 152,57.7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.95" stroke-linecap="round"/>
+  </g>
+  <g id="seg_stage_4_extracted_stage_indicator_pips">
+    <path d="M82.2,195 L173.8,195 Q182,195 182,203.2 L182,203.8 Q182,212 173.8,212 L82.2,212 Q74,212 74,203.8 L74,203.2 Q74,195 82.2,195 Z" fill="url(#seg_stage_4_extracted_pip_track)" stroke="#88F2FF" stroke-width="1.0" stroke-opacity="0.38"/>
+    <circle id="seg_stage_4_extracted_pip_1_done" cx="92" cy="203.5" r="4.5" fill="url(#seg_stage_4_extracted_pip_done)" stroke="#9EF6FF" stroke-width="0.8" stroke-opacity="0.65"/>
+    <circle id="seg_stage_4_extracted_pip_2_done" cx="116" cy="203.5" r="4.5" fill="url(#seg_stage_4_extracted_pip_done)" stroke="#9EF6FF" stroke-width="0.8" stroke-opacity="0.65"/>
+    <circle id="seg_stage_4_extracted_pip_3_done" cx="140" cy="203.5" r="4.5" fill="url(#seg_stage_4_extracted_pip_done)" stroke="#9EF6FF" stroke-width="0.8" stroke-opacity="0.65"/>
+    <path id="seg_stage_4_extracted_pip_4_active" d="M158.8,199 L169.2,199 Q173.5,199 173.5,203.3 L173.5,203.7 Q173.5,208 169.2,208 L158.8,208 Q154.5,208 154.5,203.7 L154.5,203.3 Q154.5,199 158.8,199 Z" fill="url(#seg_stage_4_extracted_pip_active)" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.88"/>
+    <line x1="159" y1="200.4" x2="169" y2="200.4" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.95" stroke-linecap="round"/>
+  </g>
+</svg>

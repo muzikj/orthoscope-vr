@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="status_in_progress_med_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#083644" stop-opacity="0.92"/><stop offset="100%" stop-color="#03161E" stop-opacity="0.96"/></linearGradient>
+    <linearGradient id="status_in_progress_med_glass_base" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#0D4354" stop-opacity="0.86"/><stop offset="55%" stop-color="#072B38" stop-opacity="0.88"/><stop offset="100%" stop-color="#041922" stop-opacity="0.92"/></linearGradient>
+    <linearGradient id="status_in_progress_med_frost_sheen" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.28"/><stop offset="45%" stop-color="#7EEBF8" stop-opacity="0.06"/><stop offset="100%" stop-color="#041A24" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="status_in_progress_med_rim" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFE078"/><stop offset="100%" stop-color="#C88B12"/></linearGradient>
+    <linearGradient id="status_in_progress_amber_arc" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFF0A8"/><stop offset="42%" stop-color="#F7CA44"/><stop offset="100%" stop-color="#D69212"/></linearGradient>
+    <linearGradient id="status_in_progress_amber_shadow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6E4406" stop-opacity="0.82"/><stop offset="100%" stop-color="#3B2102" stop-opacity="0.88"/></linearGradient>
+  </defs>
+  <g id="status_in_progress_frosted_medallion">
+    <circle cx="128" cy="133.5" r="54" fill="url(#status_in_progress_med_extrude)"/>
+    <circle cx="128" cy="128" r="54" fill="url(#status_in_progress_med_glass_base)" stroke="url(#status_in_progress_med_rim)" stroke-width="3.6"/>
+    <circle cx="128" cy="128" r="52" fill="url(#status_in_progress_med_frost_sheen)"/>
+    <path d="M87.2,96.1 C106.2,69.8 149.8,69.8 168.8,96.1" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-opacity="0.90" stroke-linecap="round"/>
+  </g>
+  <g id="status_in_progress_progress_arc_glyph" fill="none" stroke-linecap="round">
+    <path d="M98.1,130.6 C96.9,118.4 104.1,105.9 115.3,100.8" stroke="#FFE285" stroke-width="8.0" stroke-opacity="0.22"/>
+    <path d="M130.6,102.1 C144.1,103.1 156,114.2 157.7,127.7 C159.9,141 151.7,155.1 139.1,159.9 C126.6,165.1 111,160.4 103.4,149.2" stroke="url(#status_in_progress_amber_shadow)" stroke-width="13.5"/>
+    <path d="M130.6,98.1 C144.1,99.1 156,110.2 157.7,123.7 C159.9,137 151.7,151.1 139.1,155.9 C126.6,161.1 111,156.4 103.4,145.2" stroke="url(#status_in_progress_amber_arc)" stroke-width="13.0"/>
+    <path d="M134.2,95.7 C150,98.6 161.1,115.6 157.3,131.2" stroke="#FFFFFF" stroke-width="3.0" stroke-opacity="0.88"/>
+    <circle cx="130.6" cy="98.1" r="6.5" fill="#FFFFFF" fill-opacity="0.96"/>
+  </g>
+</svg>

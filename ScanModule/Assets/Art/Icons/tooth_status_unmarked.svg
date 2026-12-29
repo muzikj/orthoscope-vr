@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="status_unmarked_tick_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4759" stop-opacity="0.72"/><stop offset="100%" stop-color="#041D26" stop-opacity="0.82"/></linearGradient>
+    <linearGradient id="status_unmarked_tick_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="52%" stop-color="#DDF6FA" stop-opacity="0.80"/><stop offset="100%" stop-color="#8FEAF7" stop-opacity="0.72"/></linearGradient>
+  </defs>
+  <g id="status_unmarked_cardinal_registration_ticks">
+    <g id="status_unmarked_tick_shadows" fill="url(#status_unmarked_tick_extrude)">
+      <path id="status_unmarked_tick_north_ext" d="M113,47.4 L143,47.4 L143,52.4 Q143,56.6 138.8,56.6 L117.2,56.6 Q113,56.6 113,52.4 Z"/>
+      <path id="status_unmarked_tick_south_ext" d="M113,203.4 L143,203.4 L143,208.4 Q143,212.6 138.8,212.6 L117.2,212.6 Q113,212.6 113,208.4 Z"/>
+      <path id="status_unmarked_tick_west_ext" d="M43.2,115.2 L52.8,115.2 L52.8,140.6 Q52.8,144.8 48.6,144.8 L47.4,144.8 Q43.2,144.8 43.2,140.6 Z"/>
+      <path id="status_unmarked_tick_east_ext" d="M203.2,115.2 L212.8,115.2 L212.8,140.6 Q212.8,144.8 208.6,144.8 L207.4,144.8 Q203.2,144.8 203.2,140.6 Z"/>
+    </g>
+    <g id="status_unmarked_tick_faces" fill="url(#status_unmarked_tick_face)" stroke="#B8F6FF" stroke-width="1.0" stroke-opacity="0.72">
+      <path id="status_unmarked_tick_north_face" d="M117.2,43.2 L138.8,43.2 Q143,43.2 143,47.4 L143,48.6 Q143,52.8 138.8,52.8 L117.2,52.8 Q113,52.8 113,48.6 L113,47.4 Q113,43.2 117.2,43.2 Z"/>
+      <path id="status_unmarked_tick_south_face" d="M117.2,199.2 L138.8,199.2 Q143,199.2 143,203.4 L143,204.6 Q143,208.8 138.8,208.8 L117.2,208.8 Q113,208.8 113,204.6 L113,203.4 Q113,199.2 117.2,199.2 Z"/>
+      <path id="status_unmarked_tick_west_face" d="M47.4,111 L48.6,111 Q52.8,111 52.8,115.2 L52.8,136.8 Q52.8,141 48.6,141 L47.4,141 Q43.2,141 43.2,136.8 L43.2,115.2 Q43.2,111 47.4,111 Z"/>
+      <path id="status_unmarked_tick_east_face" d="M207.4,111 L208.6,111 Q212.8,111 212.8,115.2 L212.8,136.8 Q212.8,141 208.6,141 L207.4,141 Q203.2,141 203.2,136.8 L203.2,115.2 Q203.2,111 207.4,111 Z"/>
+    </g>
+    <g id="status_unmarked_tick_specular" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-opacity="0.92" stroke-linecap="round">
+      <line x1="117.2" y1="44.6" x2="138.8" y2="44.6"/>
+      <line x1="117.2" y1="200.6" x2="138.8" y2="200.6"/>
+      <line x1="45.8" y1="112.6" x2="50.2" y2="112.6"/>
+      <line x1="205.8" y1="112.6" x2="210.2" y2="112.6"/>
+    </g>
+  </g>
+</svg>

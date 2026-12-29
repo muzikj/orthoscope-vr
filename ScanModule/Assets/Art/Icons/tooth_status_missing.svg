@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="status_missing_med_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#083644" stop-opacity="0.92"/><stop offset="100%" stop-color="#03161E" stop-opacity="0.96"/></linearGradient>
+    <linearGradient id="status_missing_med_glass_base" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#0D4354" stop-opacity="0.86"/><stop offset="55%" stop-color="#072B38" stop-opacity="0.88"/><stop offset="100%" stop-color="#041922" stop-opacity="0.92"/></linearGradient>
+    <linearGradient id="status_missing_med_frost_sheen" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.28"/><stop offset="45%" stop-color="#7EEBF8" stop-opacity="0.06"/><stop offset="100%" stop-color="#041A24" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="status_missing_med_rim" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFA1A8"/><stop offset="100%" stop-color="#9E2A3A"/></linearGradient>
+    <linearGradient id="status_missing_strike_bar" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F2646D" stop-opacity="0.18"/><stop offset="50%" stop-color="#F2646D" stop-opacity="0.62"/><stop offset="100%" stop-color="#C43747" stop-opacity="0.18"/></linearGradient>
+    <linearGradient id="status_missing_coral_x" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FF9EA5"/><stop offset="40%" stop-color="#F2646D"/><stop offset="100%" stop-color="#C43747"/></linearGradient>
+    <linearGradient id="status_missing_coral_shadow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5E1320" stop-opacity="0.86"/><stop offset="100%" stop-color="#360811" stop-opacity="0.92"/></linearGradient>
+  </defs>
+  <g id="status_missing_diagonal_strike_backdrop" fill="none" stroke-linecap="round">
+    <line x1="72" y1="74" x2="184" y2="186" stroke="#051C24" stroke-width="11.0" stroke-opacity="0.45"/>
+    <line x1="72" y1="72" x2="184" y2="184" stroke="url(#status_missing_strike_bar)" stroke-width="8.5"/>
+  </g>
+  <g id="status_missing_frosted_medallion">
+    <circle cx="128" cy="133" r="47" fill="url(#status_missing_med_extrude)"/>
+    <circle cx="128" cy="128" r="47" fill="url(#status_missing_med_glass_base)" stroke="url(#status_missing_med_rim)" stroke-width="3.6"/>
+    <circle cx="128" cy="128" r="45" fill="url(#status_missing_med_frost_sheen)"/>
+    <path d="M92.7,100.4 C109.2,77.7 146.8,77.7 163.3,100.4" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-opacity="0.90" stroke-linecap="round"/>
+  </g>
+  <g id="status_missing_missing_cross_glyph" fill="none" stroke-linecap="round">
+    <path d="M108,112 L148,152 M148,112 L108,152" stroke="url(#status_missing_coral_shadow)" stroke-width="14.0"/>
+    <path d="M108,108 L148,148 M148,108 L108,148" stroke="url(#status_missing_coral_x)" stroke-width="13.0"/>
+    <path d="M110,106 L124,120 M146,106 L132,120" stroke="#FFFFFF" stroke-width="2.8" stroke-opacity="0.84"/>
+  </g>
+</svg>

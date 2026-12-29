@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="jaw_pair_off_teal_shadow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#05232E"/><stop offset="100%" stop-color="#0A3F50"/></linearGradient>
+    <linearGradient id="jaw_pair_off_teal_deep" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0C5164"/><stop offset="100%" stop-color="#062B38"/></linearGradient>
+    <linearGradient id="jaw_pair_off_gum_top" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#28A9C2"/><stop offset="55%" stop-color="#14748A"/><stop offset="100%" stop-color="#0B4C5E"/></linearGradient>
+    <linearGradient id="jaw_pair_off_gum_wall" x1="0%" y1="0%" x2="100%" y2="85%"><stop offset="0%" stop-color="#2297B0"/><stop offset="48%" stop-color="#126B80"/><stop offset="100%" stop-color="#083A4A"/></linearGradient>
+    <linearGradient id="jaw_pair_off_gum_wall_upper" x1="0%" y1="0%" x2="100%" y2="90%"><stop offset="0%" stop-color="#2EB1CC"/><stop offset="45%" stop-color="#15758B"/><stop offset="100%" stop-color="#094253"/></linearGradient>
+    <linearGradient id="jaw_pair_off_gum_cap" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#86EFFA"/><stop offset="44%" stop-color="#2EC0D8"/><stop offset="100%" stop-color="#116E84"/></linearGradient>
+    <linearGradient id="jaw_pair_off_pearl_front" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#F2FAFC"/><stop offset="82%" stop-color="#D5EAF2"/><stop offset="100%" stop-color="#B7D7E3"/></linearGradient>
+    <linearGradient id="jaw_pair_off_pearl_mid" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EFF8FB"/><stop offset="50%" stop-color="#D7ECF3"/><stop offset="100%" stop-color="#A8CEDB"/></linearGradient>
+    <linearGradient id="jaw_pair_off_pearl_back" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#D6ECF3"/><stop offset="55%" stop-color="#AECFDA"/><stop offset="100%" stop-color="#81B0C1"/></linearGradient>
+    <linearGradient id="jaw_pair_off_badge_side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#083B4B"/><stop offset="100%" stop-color="#031821"/></linearGradient>
+    <linearGradient id="jaw_pair_off_badge_face" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#176D82"/><stop offset="55%" stop-color="#0C4A5C"/><stop offset="100%" stop-color="#062936"/></linearGradient>
+    <linearGradient id="jaw_pair_off_badge_glyph_muted" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#DDF8FD"/><stop offset="100%" stop-color="#6DD9EA"/></linearGradient>
+    <linearGradient id="jaw_pair_off_halo_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#C8F7FF" stop-opacity="0.16"/><stop offset="100%" stop-color="#0A4556" stop-opacity="0.18"/></linearGradient>
+  </defs>
+  <g id="jaw_pair_off_base_halo">
+    <path d="M172,155 C174,182 136,185 116,186 C96,185 58,182 60,155 C70,136 96,134 116,133 C136,134 162,136 172,155 Z" fill="url(#jaw_pair_off_halo_glass)" stroke="#88F2FF" stroke-width="1.0" stroke-opacity="0.28"/>
+  </g>
+  <g id="jaw_pair_off_dental_arches">
+    <g id="jaw_pair_off_lower_jaw" opacity="0.82">
+      <path d="M88,132 C87,138 94,142 99,144 C110,148 122,148 133,144 C138,142 145,138 144,132 L143,148 C144,155 137,159 132,161 C122,166 110,166 100,161 C95,159 88,155 89,148 Z" fill="url(#jaw_pair_off_teal_shadow)"/>
+      <path d="M66,128 C65,130 65,131 65,133 L64,149 C64,147 65,146 65,144 Z" fill="url(#jaw_pair_off_teal_deep)"/>
+      <path d="M167,133 C167,131 167,130 166,128 L167,144 C167,146 168,147 168,149 Z" fill="url(#jaw_pair_off_teal_deep)"/>
+      <path d="M66,128 C62,135 69,142 74,146 C86,154 101,158 116,158 C131,158 146,154 158,146 C163,142 170,135 166,128 L144,132 C145,136 141,139 138,141 C132,145 124,147 116,147 C108,147 100,145 94,141 C91,139 87,136 88,132 Z" fill="url(#jaw_pair_off_gum_top)"/>
+      <path d="M64,131 C66,142 79,147 89,151 C106,157 126,157 143,151 C153,147 166,142 168,131 L168,149 C167,161 154,168 144,173 C126,179 106,179 88,173 C78,168 65,161 64,149 Z" fill="url(#jaw_pair_off_gum_wall)"/>
+      <path d="M64,145 C66,157 78,164 88,168 C106,175 126,175 144,168 C154,164 166,157 168,145" fill="none" stroke="#6CE9F8" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round"/>
+      <g id="jaw_pair_off_lower_teeth" stroke="#0C566A" stroke-width="0.55" stroke-opacity="0.28" stroke-linejoin="round">
+        <path d="M69,137 C70,141 69,138 67,132 C66,127 66,123 67,121 C68,121 68,122 69,125 C69,128 69,133 69,137 Z" fill="url(#jaw_pair_off_pearl_back)"/>
+        <path d="M163,137 C162,141 163,138 165,132 C166,127 166,123 165,121 C164,121 164,122 163,125 C163,128 163,133 163,137 Z" fill="url(#jaw_pair_off_pearl_back)"/>
+        <path d="M75,143 C76,147 72,144 70,138 C69,133 69,129 70,127 C72,127 74,128 75,131 C76,135 76,139 75,143 Z" fill="url(#jaw_pair_off_pearl_mid)"/>
+        <path d="M157,143 C156,147 160,144 162,138 C163,133 163,129 162,127 C160,127 158,128 157,131 C156,135 156,139 157,143 Z" fill="url(#jaw_pair_off_pearl_mid)"/>
+        <path d="M87,149 C86,154 80,151 78,145 C76,140 76,135 78,134 Q80,133 83,132 Q85,135 87,138 C88,142 88,146 87,149 Z" fill="url(#jaw_pair_off_pearl_mid)"/>
+        <path d="M145,149 C146,154 152,151 154,145 C156,140 156,135 154,134 Q152,133 149,132 Q147,135 145,138 C144,142 144,146 145,149 Z" fill="url(#jaw_pair_off_pearl_mid)"/>
+        <path d="M100,154 C98,158 92,156 90,151 C88,145 88,140 90,137 C93,137 97,138 100,140 C101,143 101,149 100,154 Z" fill="url(#jaw_pair_off_pearl_front)"/>
+        <path d="M132,154 C134,158 140,156 142,151 C144,145 144,140 142,137 C139,137 135,138 132,140 C131,143 131,149 132,154 Z" fill="url(#jaw_pair_off_pearl_front)"/>
+        <path d="M114,155 C112,160 106,159 103,154 C101,149 101,143 103,140 C107,140 111,140 114,141 C116,144 116,150 114,155 Z" fill="url(#jaw_pair_off_pearl_front)"/>
+        <path d="M118,155 C120,160 126,159 129,154 C131,149 131,143 129,140 C125,140 121,140 118,141 C116,144 116,150 118,155 Z" fill="url(#jaw_pair_off_pearl_front)"/>
+      </g>
+      <g id="jaw_pair_off_lower_teeth_specular" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.80" stroke-linecap="round">
+        <path d="M79,133 L85,135"/>
+        <path d="M92,138 L98,140"/>
+        <path d="M105,141 L112,142"/>
+        <path d="M120,142 L127,141"/>
+        <path d="M134,140 L140,138"/>
+        <path d="M147,135 L153,133"/>
+      </g>
+    </g>
+    <g id="jaw_pair_off_upper_jaw" opacity="0.82">
+      <path d="M87,59 C86,65 95,66 99,67 C110,70 122,70 133,67 C137,66 146,65 145,59 L145,78 C146,84 138,86 134,87 C122,91 110,91 98,87 C94,86 86,84 87,78 Z" fill="url(#jaw_pair_off_teal_shadow)"/>
+      <path d="M59,57 C58,57 58,58 58,60 L61,78 C61,77 61,76 62,75 Z" fill="url(#jaw_pair_off_teal_deep)"/>
+      <path d="M174,60 C174,58 174,57 173,57 L170,75 C171,76 171,77 171,78 Z" fill="url(#jaw_pair_off_teal_deep)"/>
+      <path d="M58,60 C61,70 75,71 84,74 C105,79 127,79 148,74 C157,71 171,70 174,60 L171,81 C168,92 155,95 145,99 C126,104 106,104 87,99 C77,95 64,92 61,81 Z" fill="url(#jaw_pair_off_gum_wall_upper)"/>
+      <g id="jaw_pair_off_upper_teeth" stroke="#0C566A" stroke-width="0.55" stroke-opacity="0.28" stroke-linejoin="round">
+        <path d="M64,87 C64,81 63,79 62,83 C61,87 62,91 63,94 C64,96 65,98 65,97 C65,96 64,92 64,87 Z" fill="url(#jaw_pair_off_pearl_back)"/>
+        <path d="M168,87 C168,81 169,79 170,83 C171,87 170,91 169,94 C168,96 167,98 167,97 C167,96 168,92 168,87 Z" fill="url(#jaw_pair_off_pearl_back)"/>
+        <path d="M70,92 C70,86 67,83 65,88 C64,92 65,96 67,100 C69,102 70,104 71,104 C72,102 71,98 70,92 Z" fill="url(#jaw_pair_off_pearl_mid)"/>
+        <path d="M162,92 C162,86 165,83 167,88 C168,92 167,96 165,100 C163,102 162,104 161,104 C160,102 161,98 162,92 Z" fill="url(#jaw_pair_off_pearl_mid)"/>
+        <path d="M82,97 C81,90 75,87 73,93 C71,97 72,102 74,104 Q77,108 79,110 Q81,110 83,108 C84,106 83,102 82,97 Z" fill="url(#jaw_pair_off_pearl_mid)"/>
+        <path d="M150,97 C151,90 157,87 159,93 C161,97 160,102 158,104 Q155,108 153,110 Q151,110 149,108 C148,106 149,102 150,97 Z" fill="url(#jaw_pair_off_pearl_mid)"/>
+        <path d="M95,101 C94,95 87,94 85,99 C84,103 84,107 87,110 C89,112 93,113 96,113 C97,111 97,105 95,101 Z" fill="url(#jaw_pair_off_pearl_front)"/>
+        <path d="M137,101 C138,95 145,94 147,99 C148,103 148,107 145,110 C143,112 139,113 136,113 C135,111 135,105 137,101 Z" fill="url(#jaw_pair_off_pearl_front)"/>
+        <path d="M114,101 C111,94 101,94 99,100 C97,105 97,111 100,115 C104,116 110,117 114,116 C116,113 116,106 114,101 Z" fill="url(#jaw_pair_off_pearl_front)"/>
+        <path d="M118,101 C121,94 131,94 133,100 C135,105 135,111 132,115 C128,116 122,117 118,116 C116,113 116,106 118,101 Z" fill="url(#jaw_pair_off_pearl_front)"/>
+      </g>
+      <g id="jaw_pair_off_upper_teeth_specular" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.64" stroke-linecap="round">
+        <path d="M75,94 L76,102"/>
+        <path d="M88,99 L88,107"/>
+        <path d="M104,100 L104,110"/>
+        <path d="M124,101 L124,110"/>
+        <path d="M141,100 L140,108"/>
+        <path d="M154,95 L154,104"/>
+      </g>
+      <path d="M59,57 C54,62 63,67 68,69 C83,76 100,77 116,77 C132,77 149,76 164,69 C169,67 178,62 173,57 L145,59 C146,63 141,64 139,65 C132,68 124,69 116,69 C108,69 100,68 93,65 C91,64 86,63 87,59 Z" fill="url(#jaw_pair_off_gum_cap)"/>
+      <path d="M72,59 C72,64 79,66 83,68 C93,72 105,73 116,73 C127,73 139,72 149,68 C153,66 160,64 160,59" fill="none" stroke="#9DF6FF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
+      <path d="M59,57 C55,63 64,67 68,69 C83,76 100,77 116,77 C132,77 149,76 164,69 C168,67 177,63 173,57" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.90" stroke-linecap="round"/>
+      <path d="M87,60 C87,63 92,64 94,66 C101,68 109,69 116,69 C123,69 131,68 138,66 C140,64 145,63 145,60" fill="none" stroke="#D8FAFF" stroke-width="1.0" stroke-opacity="0.58" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="jaw_pair_off_unpaired_gap_ticks" fill="none" stroke="#7AEBF8" stroke-width="1.3" stroke-opacity="0.45" stroke-linecap="round">
+    <line x1="68" y1="110" x2="78" y2="110"/>
+    <line x1="154" y1="110" x2="164" y2="110"/>
+  </g>
+  <g id="jaw_pair_off_link_corner_badge">
+    <path d="M152,158 L210,158 L210,205.5 Q210,213.5 202,213.5 L160,213.5 Q152,213.5 152,205.5 Z" fill="url(#jaw_pair_off_badge_side)"/>
+    <path d="M160,150 L202,150 Q210,150 210,158 L210,200 Q210,208 202,208 L160,208 Q152,208 152,200 L152,158 Q152,150 160,150 Z" fill="url(#jaw_pair_off_badge_face)" stroke="#62E3F4" stroke-width="1.0" stroke-opacity="0.48"/>
+    <path d="M160,150.9 L202,150.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.68" stroke-linecap="round"/>
+    <g id="jaw_pair_off_broken_link_glyph" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M173.1,181.3 L169.1,185.3 Q165.4,189 169.1,192.7 Q172.8,196.4 176.5,192.7 L180.5,188.7" stroke="#041E28" stroke-width="3.6" stroke-opacity="0.58"/>
+      <path d="M181.5,172.9 L185.5,168.9 Q189.2,165.2 192.9,168.9 Q196.6,172.6 192.9,176.3 L188.9,180.3" stroke="#041E28" stroke-width="3.6" stroke-opacity="0.58"/>
+      <path d="M173.1,179.5 L169.1,183.5 Q165.4,187.2 169.1,190.9 Q172.8,194.6 176.5,190.9 L180.5,186.9" stroke="url(#jaw_pair_off_badge_glyph_muted)" stroke-width="3.3"/>
+      <path d="M181.5,171.1 L185.5,167.1 Q189.2,163.4 192.9,167.1 Q196.6,170.8 192.9,174.5 L188.9,178.5" stroke="url(#jaw_pair_off_badge_glyph_muted)" stroke-width="3.3"/>
+      <path d="M174.2,172.2 L177.8,175.8" stroke="#6AEBFD" stroke-width="1.8" stroke-opacity="0.80"/>
+      <path d="M184.2,182.2 L187.8,185.8" stroke="#6AEBFD" stroke-width="1.8" stroke-opacity="0.80"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="load_scan_oral_shadow" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#041C26"/><stop offset="50%" stop-color="#062835"/><stop offset="100%" stop-color="#041923"/></linearGradient>
+    <linearGradient id="load_scan_teal_shadow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#05232E"/><stop offset="100%" stop-color="#0A3F50"/></linearGradient>
+    <linearGradient id="load_scan_teal_deep" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0C5164"/><stop offset="100%" stop-color="#062B38"/></linearGradient>
+    <linearGradient id="load_scan_gum_top" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#28A9C2"/><stop offset="55%" stop-color="#14748A"/><stop offset="100%" stop-color="#0B4C5E"/></linearGradient>
+    <linearGradient id="load_scan_gum_wall" x1="0%" y1="0%" x2="100%" y2="85%"><stop offset="0%" stop-color="#2297B0"/><stop offset="48%" stop-color="#126B80"/><stop offset="100%" stop-color="#083A4A"/></linearGradient>
+    <linearGradient id="load_scan_gum_wall_upper" x1="0%" y1="0%" x2="100%" y2="90%"><stop offset="0%" stop-color="#2EB1CC"/><stop offset="45%" stop-color="#15758B"/><stop offset="100%" stop-color="#094253"/></linearGradient>
+    <linearGradient id="load_scan_gum_cap" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#86EFFA"/><stop offset="44%" stop-color="#2EC0D8"/><stop offset="100%" stop-color="#116E84"/></linearGradient>
+    <linearGradient id="load_scan_pearl_front" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#F2FAFC"/><stop offset="82%" stop-color="#D5EAF2"/><stop offset="100%" stop-color="#B7D7E3"/></linearGradient>
+    <linearGradient id="load_scan_pearl_mid" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EFF8FB"/><stop offset="50%" stop-color="#D7ECF3"/><stop offset="100%" stop-color="#A8CEDB"/></linearGradient>
+    <linearGradient id="load_scan_pearl_back" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#D6ECF3"/><stop offset="55%" stop-color="#AECFDA"/><stop offset="100%" stop-color="#81B0C1"/></linearGradient>
+    <linearGradient id="load_scan_dock_base" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0A4758"/><stop offset="50%" stop-color="#14738A"/><stop offset="100%" stop-color="#073240"/></linearGradient>
+    <linearGradient id="load_scan_dock_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.34"/><stop offset="50%" stop-color="#5CE2F5" stop-opacity="0.20"/><stop offset="100%" stop-color="#0F6C82" stop-opacity="0.40"/></linearGradient>
+    <linearGradient id="load_scan_port_glow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8DF4FF" stop-opacity="0.50"/><stop offset="100%" stop-color="#1AB8D4" stop-opacity="0.16"/></linearGradient>
+    <linearGradient id="load_scan_lift_beam" x1="50%" y1="100%" x2="50%" y2="0%"><stop offset="0%" stop-color="#5EE5F7" stop-opacity="0.28"/><stop offset="55%" stop-color="#8EF4FF" stop-opacity="0.10"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="load_scan_arrow_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052734"/></linearGradient>
+    <linearGradient id="load_scan_arrow_face" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#DDF7FC"/><stop offset="78%" stop-color="#6CE7F7"/><stop offset="100%" stop-color="#1FBAD4"/></linearGradient>
+    <linearGradient id="load_scan_arrow_sheen" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/><stop offset="100%" stop-color="#D8FAFF" stop-opacity="0.06"/></linearGradient>
+  </defs>
+  <g id="load_scan_import_dock">
+    <path d="M68,159 Q70,154 75,154 L181,154 Q186,154 188,159 L200,191 Q202,195 202,199 L202,201 Q202,205 198,205 L58,205 Q54,205 54,201 L54,199 Q54,195 56,191 Z" fill="url(#load_scan_dock_base)"/>
+    <path d="M68,158 Q70,152 75,152 L181,152 Q186,152 188,158 L200,190 Q202,196 196,196 L60,196 Q54,196 56,190 Z" fill="url(#load_scan_dock_glass)" stroke="#9CF5FF" stroke-width="1.2" stroke-opacity="0.58"/>
+    <path d="M76,152 L180,152" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.88" stroke-linecap="round"/>
+    <path d="M60,196 L196,196" fill="none" stroke="#B6F7FF" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round"/>
+    <path d="M167,170 C163,185 140,183 128,185 C116,183 93,185 89,170 C97,158 115,159 128,158 C141,159 159,158 167,170 Z" fill="url(#load_scan_port_glow)" stroke="#8CF3FF" stroke-width="1.1" stroke-opacity="0.62"/>
+    <g id="load_scan_dock_registration_ticks" fill="none" stroke="#BDF8FF" stroke-width="1.3" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M77,159 L78,155 L89,155"/>
+      <path d="M179,159 L178,155 L167,155"/>
+      <path d="M189,184 L192,190 L178,190"/>
+      <path d="M67,184 L64,190 L78,190"/>
+    </g>
+  </g>
+  <g id="load_scan_holographic_lift_beam">
+    <path d="M91,169 Q91,170 92,170 L164,170 Q165,170 165,169 L172,116 Q172,115 171,115 L85,115 Q84,115 84,116 Z" fill="url(#load_scan_lift_beam)"/>
+  </g>
+  <g id="load_scan_dental_scan_model">
+    <path id="load_scan_oral_cavity" d="M84,64 C93,78 113,78 128,79 C143,78 163,78 172,64 L169,99 C163,114 143,118 128,118 C113,118 93,114 87,99 Z" fill="url(#load_scan_oral_shadow)"/>
+    <g id="load_scan_lower_jaw">
+      <path d="M102,95 C101,101 108,105 112,107 C122,111 134,111 144,107 C148,105 155,101 154,95 L153,111 C154,117 148,121 143,123 C134,127 122,127 113,123 C108,121 102,117 103,111 Z" fill="url(#load_scan_teal_shadow)"/>
+      <path d="M81,92 C80,93 80,95 80,96 L80,111 C80,110 80,108 81,107 Z" fill="url(#load_scan_teal_deep)"/>
+      <path d="M176,96 C176,95 176,93 175,92 L175,107 C176,108 176,110 176,111 Z" fill="url(#load_scan_teal_deep)"/>
+      <path d="M81,92 C78,99 84,105 89,109 C100,117 114,120 128,120 C142,120 156,117 167,109 C172,105 178,99 175,92 L154,95 C155,99 151,102 149,104 C143,108 135,110 128,110 C121,110 113,108 107,104 C105,102 101,99 102,95 Z" fill="url(#load_scan_gum_top)"/>
+      <path d="M80,94 C82,105 94,110 103,113 C119,119 137,119 153,113 C162,110 174,105 176,94 L176,111 C175,123 163,129 154,133 C137,140 119,140 102,133 C93,129 81,123 80,111 Z" fill="url(#load_scan_gum_wall)"/>
+      <path d="M80,108 C81,119 93,125 102,129 C119,135 137,135 154,129 C163,125 175,119 176,108" fill="none" stroke="#6CE9F8" stroke-width="0.9" stroke-opacity="0.42" stroke-linecap="round"/>
+      <g id="load_scan_lower_teeth" stroke="#0C566A" stroke-width="0.55" stroke-opacity="0.28" stroke-linejoin="round">
+        <path d="M84,100 C85,104 84,101 82,96 C82,91 82,87 82,86 C83,85 84,87 84,89 C84,92 84,96 84,100 Z" fill="url(#load_scan_pearl_back)"/>
+        <path d="M172,100 C171,104 172,101 174,96 C174,91 174,87 174,86 C173,85 172,87 172,89 C172,92 172,96 172,100 Z" fill="url(#load_scan_pearl_back)"/>
+        <path d="M90,106 C91,110 87,107 85,101 C84,96 84,92 86,91 C87,91 89,92 90,95 C91,98 91,102 90,106 Z" fill="url(#load_scan_pearl_mid)"/>
+        <path d="M166,106 C165,110 169,107 171,101 C172,96 172,92 170,91 C169,91 167,92 166,95 C165,98 165,102 166,106 Z" fill="url(#load_scan_pearl_mid)"/>
+        <path d="M101,112 C100,116 95,113 92,108 C91,103 91,99 92,98 Q95,96 97,96 Q99,98 101,102 C102,105 102,109 101,112 Z" fill="url(#load_scan_pearl_mid)"/>
+        <path d="M155,112 C156,116 161,113 164,108 C165,103 165,99 164,98 Q161,96 159,96 Q157,98 155,102 C154,105 154,109 155,112 Z" fill="url(#load_scan_pearl_mid)"/>
+        <path d="M113,116 C112,119 106,118 104,113 C102,108 102,103 104,101 C107,101 110,101 113,103 C114,106 114,111 113,116 Z" fill="url(#load_scan_pearl_front)"/>
+        <path d="M143,116 C144,119 150,118 152,113 C154,108 154,103 152,101 C149,101 146,101 143,103 C142,106 142,111 143,116 Z" fill="url(#load_scan_pearl_front)"/>
+        <path d="M126,117 C124,121 118,121 116,116 C114,111 115,106 116,103 C119,103 123,103 126,104 C128,107 128,112 126,117 Z" fill="url(#load_scan_pearl_front)"/>
+        <path d="M130,117 C132,121 138,121 140,116 C142,111 141,106 140,103 C137,103 133,103 130,104 C128,107 128,112 130,117 Z" fill="url(#load_scan_pearl_front)"/>
+      </g>
+      <g id="load_scan_lower_teeth_specular" fill="none" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.78" stroke-linecap="round">
+        <path d="M94,96 L99,99"/>
+        <path d="M105,102 L111,103"/>
+        <path d="M118,104 L124,105"/>
+        <path d="M132,105 L138,104"/>
+        <path d="M145,103 L151,102"/>
+        <path d="M157,99 L162,96"/>
+      </g>
+    </g>
+    <g id="load_scan_upper_jaw">
+      <path d="M101,48 C101,52 108,53 112,55 C122,57 134,57 144,55 C148,53 155,52 155,48 L155,65 C156,70 148,72 144,74 C134,77 122,77 112,74 C108,72 100,70 101,65 Z" fill="url(#load_scan_teal_shadow)"/>
+      <path d="M75,45 C74,46 74,47 74,48 L77,65 C77,64 77,63 78,62 Z" fill="url(#load_scan_teal_deep)"/>
+      <path d="M182,48 C182,47 182,46 181,45 L178,62 C179,63 179,64 179,65 Z" fill="url(#load_scan_teal_deep)"/>
+      <path d="M74,48 C77,57 90,59 99,61 C118,65 138,65 157,61 C166,59 179,57 182,48 L179,68 C176,78 164,81 155,84 C137,89 119,89 101,84 C92,81 80,78 77,68 Z" fill="url(#load_scan_gum_wall_upper)"/>
+      <g id="load_scan_upper_teeth" stroke="#0C566A" stroke-width="0.55" stroke-opacity="0.28" stroke-linejoin="round">
+        <path d="M79,73 C80,68 78,66 77,70 C77,73 78,77 79,79 C80,82 80,83 81,83 C81,82 80,78 79,73 Z" fill="url(#load_scan_pearl_back)"/>
+        <path d="M177,73 C176,68 178,66 179,70 C179,73 178,77 177,79 C176,82 176,83 175,83 C175,82 176,78 177,73 Z" fill="url(#load_scan_pearl_back)"/>
+        <path d="M86,78 C85,72 82,70 80,74 C80,78 81,82 82,85 C84,88 85,89 87,89 C87,87 86,83 86,78 Z" fill="url(#load_scan_pearl_mid)"/>
+        <path d="M170,78 C171,72 174,70 176,74 C176,78 175,82 174,85 C172,88 171,89 169,89 C169,87 170,83 170,78 Z" fill="url(#load_scan_pearl_mid)"/>
+        <path d="M96,82 C95,76 90,74 88,79 C87,83 87,87 89,89 Q91,93 94,95 Q95,94 97,93 C98,91 98,87 96,82 Z" fill="url(#load_scan_pearl_mid)"/>
+        <path d="M160,82 C161,76 166,74 168,79 C169,83 169,87 167,89 Q165,93 162,95 Q161,94 159,93 C158,91 158,87 160,82 Z" fill="url(#load_scan_pearl_mid)"/>
+        <path d="M109,87 C108,81 101,80 99,84 C98,88 98,92 101,95 C103,97 107,97 109,97 C111,95 110,90 109,87 Z" fill="url(#load_scan_pearl_front)"/>
+        <path d="M147,87 C148,81 155,80 157,84 C158,88 158,92 155,95 C153,97 149,97 147,97 C145,95 146,90 147,87 Z" fill="url(#load_scan_pearl_front)"/>
+        <path d="M126,86 C124,80 114,79 112,85 C110,90 111,96 113,99 C117,101 122,101 126,101 C128,97 128,91 126,86 Z" fill="url(#load_scan_pearl_front)"/>
+        <path d="M130,86 C132,80 142,79 144,85 C146,90 145,96 143,99 C139,101 134,101 130,101 C128,97 128,91 130,86 Z" fill="url(#load_scan_pearl_front)"/>
+      </g>
+      <g id="load_scan_upper_teeth_specular" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.64" stroke-linecap="round">
+        <path d="M90,80 L90,88"/>
+        <path d="M102,85 L102,92"/>
+        <path d="M117,86 L117,95"/>
+        <path d="M135,86 L135,95"/>
+        <path d="M151,86 L151,93"/>
+        <path d="M163,81 L163,89"/>
+      </g>
+      <path d="M75,45 C70,50 79,55 83,56 C97,63 113,64 128,64 C143,64 159,63 173,56 C177,55 186,50 181,45 L155,48 C156,51 151,52 149,53 C142,56 135,56 128,57 C121,56 114,56 107,53 C105,52 100,51 101,48 Z" fill="url(#load_scan_gum_cap)"/>
+      <path d="M87,47 C87,52 93,54 97,55 C107,59 117,60 128,60 C139,60 149,59 159,55 C163,54 169,52 169,47" fill="none" stroke="#9DF6FF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
+      <path d="M75,46 C71,51 80,55 84,57 C98,63 113,64 128,64 C143,64 158,63 172,57 C176,55 185,51 181,46" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.90" stroke-linecap="round"/>
+      <path d="M101,48 C101,51 105,52 108,53 C114,56 121,56 128,57 C135,56 142,56 148,53 C151,52 155,51 155,48" fill="none" stroke="#D8FAFF" stroke-width="1.0" stroke-opacity="0.58" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="load_scan_import_arrow">
+    <path d="M126,134 Q128,132 130,134 L152,153 Q154,155 154,157 L154,158 Q154,160 152,160 L143,160 Q140,160 140,164 L140,192 Q140,194 137,194 L119,194 Q116,194 116,192 L116,164 Q116,160 113,160 L104,160 Q102,160 102,158 L102,157 Q102,155 104,153 Z" fill="url(#load_scan_arrow_extrude)"/>
+    <path d="M126,131 Q128,129 130,131 L152,153 Q154,155 150,155 L144,155 Q140,155 140,158 L140,186 Q140,189 136,189 L120,189 Q116,189 116,186 L116,158 Q116,155 112,155 L106,155 Q102,155 104,153 Z" fill="url(#load_scan_arrow_face)" stroke="#9FF6FF" stroke-width="0.9" stroke-opacity="0.55"/>
+    <path d="M126,132 Q128,130 128,132 L128,186 Q128,188 126,188 L119,188 Q116,188 116,186 L116,157 Q116,154 114,154 L106,154 Q104,154 105,153 Z" fill="url(#load_scan_arrow_sheen)"/>
+    <path d="M104.5,153.5 L126.5,131.2 Q128,129.8 129.5,131.2 L151.5,153.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.94" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="120" y1="198.5" x2="136" y2="198.5" stroke="#85F2FF" stroke-width="2.0" stroke-opacity="0.74" stroke-linecap="round"/>
+  </g>
+</svg>

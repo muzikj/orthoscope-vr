@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="mode_idle_ring_extrude" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0A4556" stop-opacity="0.72"/><stop offset="50%" stop-color="#147086" stop-opacity="0.82"/><stop offset="100%" stop-color="#052430" stop-opacity="0.80"/></linearGradient>
+    <linearGradient id="mode_idle_ring_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.34"/><stop offset="50%" stop-color="#4ADCF0" stop-opacity="0.18"/><stop offset="100%" stop-color="#0C5B70" stop-opacity="0.36"/></linearGradient>
+    <linearGradient id="mode_idle_ring_core" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#9DF6FF" stop-opacity="0.18"/><stop offset="100%" stop-color="#083B4A" stop-opacity="0.24"/></linearGradient>
+    <linearGradient id="mode_idle_cursor_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#04222D"/></linearGradient>
+    <linearGradient id="mode_idle_cursor_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#E6F8FC"/><stop offset="82%" stop-color="#7AEBF9"/><stop offset="100%" stop-color="#22BDD6"/></linearGradient>
+    <linearGradient id="mode_idle_cursor_sheen" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/><stop offset="100%" stop-color="#D8FAFF" stop-opacity="0.06"/></linearGradient>
+    <linearGradient id="mode_idle_rail_bg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#194B5C" stop-opacity="0.82"/><stop offset="100%" stop-color="#0A2835" stop-opacity="0.90"/></linearGradient>
+  </defs>
+  <g id="mode_idle_standby_ring_plinth">
+    <path d="M196,132.5 C193.4,164.5 155.3,176.7 128,176.5 C100.7,176.7 62.6,164.5 60,132.5 C62.6,100.5 100.7,88.3 128,88.5 C155.3,88.3 193.4,100.5 196,132.5 Z" fill="url(#mode_idle_ring_extrude)"/>
+    <path d="M196,126 C193.4,158 155.3,170.2 128,170 C100.7,170.2 62.6,158 60,126 C62.6,94 100.7,81.8 128,82 C155.3,81.8 193.4,94 196,126 Z" fill="url(#mode_idle_ring_glass)" stroke="#93F4FF" stroke-width="1.2" stroke-opacity="0.58"/>
+    <path d="M174,126 C172,147.4 146.2,155 128,155 C109.8,155 84,147.4 82,126 C84,104.6 109.8,97 128,97 C146.2,97 172,104.6 174,126 Z" fill="url(#mode_idle_ring_core)" stroke="#88F2FF" stroke-width="1.0" stroke-opacity="0.44"/>
+    <path d="M66.4,107.4 C80.7,88.8 105.5,82.2 128,82 C150.5,82.2 175.3,88.8 189.6,107.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.86" stroke-linecap="round"/>
+    <g id="mode_idle_standby_cardinal_ticks" fill="none" stroke="#A6F6FF" stroke-width="1.5" stroke-opacity="0.62" stroke-linecap="round">
+      <line x1="65" y1="126" x2="75" y2="126"/>
+      <line x1="181" y1="126" x2="191" y2="126"/>
+      <line x1="128" y1="159" x2="128" y2="165"/>
+    </g>
+  </g>
+  <g id="mode_idle_precision_cursor">
+    <path d="M106.6,61 Q106.5,58 108.7,60 L164.3,112 Q166.5,114 163.5,114.3 L142.5,116.7 Q139.5,117 140.8,119.7 L152.2,143.3 Q153.5,146 150.8,147.3 L144.2,150.7 Q141.5,152 140.2,149.3 L128.8,125.7 Q127.5,123 125.3,125 L110.7,138 Q108.5,140 108.4,137 Z" fill="url(#mode_idle_cursor_extrude)"/>
+    <path d="M104.1,55 Q104,52 106.2,54 L161.8,106 Q164,108 161,108.3 L140,110.7 Q137,111 138.3,113.7 L149.7,137.3 Q151,140 148.3,141.3 L141.7,144.7 Q139,146 137.7,143.3 L126.3,119.7 Q125,117 122.8,119 L108.2,132 Q106,134 105.9,131 Z" fill="url(#mode_idle_cursor_face)" stroke="#C6FAFF" stroke-width="0.9" stroke-opacity="0.68"/>
+    <path d="M105.1,56 Q105,54 105.8,55.8 L131.2,111.2 Q132,113 130.2,113.8 L126.8,115.2 Q125,116 123.5,117.3 L108.5,130.7 Q107,132 106.9,130 Z" fill="url(#mode_idle_cursor_sheen)"/>
+    <path d="M105.5,131 L104.5,55 Q104.5,52.5 106.5,54.5 L161,106" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="mode_idle_mode_indicator_rail">
+    <path d="M80.5,192 L175.5,192 Q186,192 186,202.5 L186,202.5 Q186,213 175.5,213 L80.5,213 Q70,213 70,202.5 L70,202.5 Q70,192 80.5,192 Z" fill="url(#mode_idle_rail_bg)" stroke="#62D8EB" stroke-width="1.0" stroke-opacity="0.46"/>
+    <path d="M81,192.8 L175,192.8" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
+    <path d="M87.5,196 L96.5,196 Q103,196 103,202.5 L103,202.5 Q103,209 96.5,209 L87.5,209 Q81,209 81,202.5 L81,202.5 Q81,196 87.5,196 Z" fill="#082E3C" fill-opacity="0.42" stroke="#62D8EB" stroke-width="1.05" stroke-opacity="0.45"/>
+    <circle cx="92" cy="202.5" r="2.1" fill="none" stroke="#85F0FC" stroke-width="1.0" stroke-opacity="0.52"/>
+    <path d="M123.5,196 L132.5,196 Q139,196 139,202.5 L139,202.5 Q139,209 132.5,209 L123.5,209 Q117,209 117,202.5 L117,202.5 Q117,196 123.5,196 Z" fill="#082E3C" fill-opacity="0.42" stroke="#62D8EB" stroke-width="1.05" stroke-opacity="0.45"/>
+    <circle cx="128" cy="202.5" r="2.1" fill="none" stroke="#85F0FC" stroke-width="1.0" stroke-opacity="0.52"/>
+    <path d="M159.5,196 L168.5,196 Q175,196 175,202.5 L175,202.5 Q175,209 168.5,209 L159.5,209 Q153,209 153,202.5 L153,202.5 Q153,196 159.5,196 Z" fill="#082E3C" fill-opacity="0.42" stroke="#62D8EB" stroke-width="1.05" stroke-opacity="0.45"/>
+    <circle cx="164" cy="202.5" r="2.1" fill="none" stroke="#85F0FC" stroke-width="1.0" stroke-opacity="0.52"/>
+  </g>
+</svg>

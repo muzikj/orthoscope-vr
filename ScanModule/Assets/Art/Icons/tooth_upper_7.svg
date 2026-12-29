@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="tooth_17_bevel_skirt" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#E4E7EA"/><stop offset="48%" stop-color="#C5CBD0"/><stop offset="100%" stop-color="#969EA4"/></linearGradient>
+    <linearGradient id="tooth_17_crown_table" x1="25%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#FAFBFC"/><stop offset="52%" stop-color="#E4E8EB"/><stop offset="100%" stop-color="#CFD5DA"/></linearGradient>
+    <linearGradient id="tooth_17_occlusal_basin" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#90989F" stop-opacity="0.58"/><stop offset="55%" stop-color="#B3BAC0" stop-opacity="0.40"/><stop offset="100%" stop-color="#DCE1E5" stop-opacity="0.34"/></linearGradient>
+    <linearGradient id="tooth_17_cusp_dome" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="58%" stop-color="#F1F4F6"/><stop offset="100%" stop-color="#D7DDE2"/></linearGradient>
+    <linearGradient id="tooth_17_cusp_sub" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FAFBFC"/><stop offset="65%" stop-color="#E6EAED"/><stop offset="100%" stop-color="#CCD2D7"/></linearGradient>
+    <linearGradient id="tooth_17_valley_groove" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#8B949B" stop-opacity="0.18"/><stop offset="50%" stop-color="#7B848B" stop-opacity="0.50"/><stop offset="100%" stop-color="#8B949B" stop-opacity="0.18"/></linearGradient>
+  </defs>
+  <g id="tooth_17_bevel_base">
+    <path d="M200,128 C199,149.5 194.9,173.2 178.6,188.8 C163.4,203.9 140.5,206.5 120.1,205 C102.3,203.4 83,198.1 71.5,183.4 C58.9,168 56.3,147.2 56,128 C57.8,106.8 62.6,83.9 78.6,68.6 C93.5,53.8 115.7,50.4 135.9,51 C154.8,50.5 176.8,53 189.6,68.6 C203.2,85.1 202.2,108.1 200,128 Z" fill="url(#tooth_17_bevel_skirt)" stroke="#9DA6AD" stroke-width="1.2" stroke-opacity="0.55"/>
+    <path d="M190.6,128 C189.8,146.7 186.2,167.3 172,180.9 C158.8,194 138.9,196.3 121.1,195 C105.6,193.6 88.9,189 78.8,176.2 C67.9,162.8 65.6,144.7 65.4,128 C66.9,109.6 71.1,89.6 85,76.3 C98,63.5 117.3,60.5 134.9,61 C151.3,60.6 170.4,62.7 181.6,76.3 C193.4,90.7 192.6,110.7 190.6,128 Z" fill="url(#tooth_17_crown_table)" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72"/>
+  </g>
+  <g id="tooth_17_occlusal_basin">
+    <path d="M168,128 C167.9,143.1 162.3,160.1 147.8,167.1 C133.8,173.4 116.3,172.6 103.4,164.1 C91.9,156.1 88.1,141.3 88,128 C88.7,113.2 94.6,96.8 108.6,89.7 C122.7,83.3 140.5,82.8 154.5,89.7 C167.8,97.2 169.9,114.3 168,128 Z" fill="url(#tooth_17_occlusal_basin)" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.45"/>
+    <path d="M98,130 Q123,123.5 156,127" fill="none" stroke="url(#tooth_17_valley_groove)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M131,98 Q128,129 117,156" fill="none" stroke="url(#tooth_17_valley_groove)" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+  <g id="tooth_17_cusp_lobes">
+    <path d="M119.1,157.3 C117.9,168.8 105.8,177.2 94.6,173.5 C83,172.3 75.4,159.8 78.9,148.7 C80.1,137.2 92.2,128.8 103.4,132.5 C115,133.7 122.6,146.2 119.1,157.3 Z" fill="url(#tooth_17_cusp_sub)" stroke="#FFFFFF" stroke-width="0.8" stroke-opacity="0.60"/>
+    <path d="M130.3,96.5 C134,110.4 122.8,124.5 108.5,124.8 C94.7,128.5 80,118 79.7,103.5 C76,89.6 87.2,75.5 101.5,75.2 C115.3,71.5 130,82 130.3,96.5 Z" fill="url(#tooth_17_cusp_dome)" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.66"/>
+    <path d="M183.2,105 C182.9,121 166.3,131.8 151.2,127.7 C135.7,127.5 122.6,112.6 126.8,97 C127.1,81 143.7,70.2 158.8,74.3 C174.3,74.5 187.4,89.4 183.2,105 Z" fill="url(#tooth_17_cusp_dome)" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.68"/>
+    <path d="M180,148.5 C185.2,165.5 171.1,182.2 154.1,183.1 C137.8,188.1 118.9,177.2 118,159.5 C112.8,142.5 126.9,125.8 143.9,124.9 C160.2,119.9 179.1,130.8 180,148.5 Z" fill="url(#tooth_17_cusp_sub)" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.66"/>
+  </g>
+  <g id="tooth_17_specular_highlights" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M143,88 Q157.5,79.5 170,93" stroke-width="1.9" stroke-opacity="0.94"/>
+    <path d="M92,92 Q105,81 118,90" stroke-width="1.8" stroke-opacity="0.90"/>
+    <path d="M137,168 Q153,176.5 165,163" stroke-width="1.7" stroke-opacity="0.86"/>
+    <path d="M91,159 Q100,168 109,161" stroke-width="1.4" stroke-opacity="0.76"/>
+  </g>
+</svg>

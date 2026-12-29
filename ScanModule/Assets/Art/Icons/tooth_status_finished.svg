@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="status_finished_med_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#083644" stop-opacity="0.92"/><stop offset="100%" stop-color="#03161E" stop-opacity="0.96"/></linearGradient>
+    <linearGradient id="status_finished_med_glass_base" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#0D4354" stop-opacity="0.86"/><stop offset="55%" stop-color="#072B38" stop-opacity="0.88"/><stop offset="100%" stop-color="#041922" stop-opacity="0.92"/></linearGradient>
+    <linearGradient id="status_finished_med_frost_sheen" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.28"/><stop offset="45%" stop-color="#7EEBF8" stop-opacity="0.06"/><stop offset="100%" stop-color="#041A24" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="status_finished_med_rim" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#88F5A6"/><stop offset="100%" stop-color="#1F9644"/></linearGradient>
+    <linearGradient id="status_finished_emerald_check" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#B8FFCB"/><stop offset="42%" stop-color="#48DC72"/><stop offset="100%" stop-color="#1E9E45"/></linearGradient>
+    <linearGradient id="status_finished_emerald_shadow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0A451C" stop-opacity="0.84"/><stop offset="100%" stop-color="#04240E" stop-opacity="0.90"/></linearGradient>
+  </defs>
+  <g id="status_finished_frosted_medallion">
+    <circle cx="128" cy="133.5" r="54" fill="url(#status_finished_med_extrude)"/>
+    <circle cx="128" cy="128" r="54" fill="url(#status_finished_med_glass_base)" stroke="url(#status_finished_med_rim)" stroke-width="3.6"/>
+    <circle cx="128" cy="128" r="52" fill="url(#status_finished_med_frost_sheen)"/>
+    <path d="M87.2,96.1 C106.2,69.8 149.8,69.8 168.8,96.1" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-opacity="0.90" stroke-linecap="round"/>
+  </g>
+  <g id="status_finished_checkmark_glyph" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M101,134 L120,153 L158,111" stroke="url(#status_finished_emerald_shadow)" stroke-width="15.0"/>
+    <path d="M101,129 L120,148 L158,106" stroke="url(#status_finished_emerald_check)" stroke-width="14.5"/>
+    <path d="M103,126 L120,143 L156,103" stroke="#FFFFFF" stroke-width="3.2" stroke-opacity="0.86"/>
+  </g>
+</svg>

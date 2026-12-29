@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="stage_prev_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="stage_prev_chevron_back_ext" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D586B" stop-opacity="0.62"/><stop offset="100%" stop-color="#052531" stop-opacity="0.72"/></linearGradient>
+    <linearGradient id="stage_prev_frosted_glass" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.40"/><stop offset="50%" stop-color="#55DFF2" stop-opacity="0.22"/><stop offset="100%" stop-color="#0E6B80" stop-opacity="0.34"/></linearGradient>
+    <linearGradient id="stage_prev_frosted_trail" x1="100%" y1="50%" x2="0%" y2="50%"><stop offset="0%" stop-color="#5CE3F5" stop-opacity="0.03"/><stop offset="100%" stop-color="#A8F7FF" stop-opacity="0.22"/></linearGradient>
+    <linearGradient id="stage_prev_chevron_hero" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#E6F8FC"/><stop offset="78%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="stage_prev_badge_side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4F62"/><stop offset="100%" stop-color="#041F2A"/></linearGradient>
+    <linearGradient id="stage_prev_badge_face" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#38CCE2"/><stop offset="52%" stop-color="#147C94"/><stop offset="100%" stop-color="#094658"/></linearGradient>
+    <linearGradient id="stage_prev_lock_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#EEF9FC"/><stop offset="100%" stop-color="#CBE7F0"/></linearGradient>
+  </defs>
+  <g id="stage_prev_motion_trail_backdrop">
+    <path d="M210.2,81.6 Q212,78 208,78 L186,78 Q182,78 180.2,81.6 L165.8,110.4 Q164,114 165.8,117.6 L180.2,146.4 Q182,150 186,150 L208,150 Q212,150 210.2,146.4 L195.8,117.6 Q194,114 195.8,110.4 Z" fill="url(#stage_prev_frosted_trail)"/>
+  </g>
+  <g id="stage_prev_trailing_frosted_chevron">
+    <path d="M196.9,73.4 Q200,70.2 195.5,70.2 L181.5,70.2 Q177,70.2 173.9,73.4 L131.1,117 Q128,120.2 131.1,123.4 L173.9,167 Q177,170.2 181.5,170.2 L195.5,170.2 Q200,170.2 196.9,167 L154.1,123.4 Q151,120.2 154.1,117 Z" fill="url(#stage_prev_chevron_back_ext)"/>
+    <path d="M196.9,67.2 Q200,64 195.5,64 L181.5,64 Q177,64 173.9,67.2 L131.1,110.8 Q128,114 131.1,117.2 L173.9,160.8 Q177,164 181.5,164 L195.5,164 Q200,164 196.9,160.8 L154.1,117.2 Q151,114 154.1,110.8 Z" fill="url(#stage_prev_frosted_glass)" stroke="#9CF5FF" stroke-width="1.2" stroke-opacity="0.68"/>
+    <path d="M196,64.7 L178.5,64.7 L131.5,111.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.88" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="stage_prev_hero_chevron">
+    <path d="M133.6,68.2 Q137,64.8 132.2,64.8 L114.8,64.8 Q110,64.8 106.6,68.2 L58.4,117.4 Q55,120.8 58.4,124.2 L106.6,173.4 Q110,176.8 114.8,176.8 L132.2,176.8 Q137,176.8 133.6,173.4 L85.4,124.2 Q82,120.8 85.4,117.4 Z" fill="url(#stage_prev_teal_extrude)"/>
+    <path d="M133.6,61.4 Q137,58 132.2,58 L114.8,58 Q110,58 106.6,61.4 L58.4,110.6 Q55,114 58.4,117.4 L106.6,166.6 Q110,170 114.8,170 L132.2,170 Q137,170 133.6,166.6 L85.4,117.4 Q82,114 85.4,110.6 Z" fill="url(#stage_prev_chevron_hero)" stroke="#C8FAFF" stroke-width="0.9" stroke-opacity="0.65"/>
+    <path d="M133,58.7 L111.5,58.7 L58.5,111.5" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="stage_prev_lock_corner_badge">
+    <path d="M46,163.5 L98,163.5 L98,205.5 Q98,213 90.5,213 L53.5,213 Q46,213 46,205.5 Z" fill="url(#stage_prev_badge_side)"/>
+    <path d="M53.5,156 L90.5,156 Q98,156 98,163.5 L98,200.5 Q98,208 90.5,208 L53.5,208 Q46,208 46,200.5 L46,163.5 Q46,156 53.5,156 Z" fill="url(#stage_prev_badge_face)" stroke="#A4F7FF" stroke-width="1.0" stroke-opacity="0.72"/>
+    <path d="M53.5,156.9 L90.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.94" stroke-linecap="round"/>
+    <g id="stage_prev_open_lock_glyph">
+      <path d="M78.2,183.1 L78.2,175.9 C78.2,168.3 65.6,168.3 65.6,175.9 L65.6,177.5" fill="none" stroke="#062B38" stroke-width="3.6" stroke-opacity="0.50" stroke-linecap="round"/>
+      <path d="M78.2,181.5 L78.2,174.3 C78.2,166.7 65.6,166.7 65.6,174.3 L65.6,175.9" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M64.4,182.3 L79.6,182.3 Q83,182.3 83,185.7 L83,194.4 Q83,197.8 79.6,197.8 L64.4,197.8 Q61,197.8 61,194.4 L61,185.7 Q61,182.3 64.4,182.3 Z" fill="#062B38" fill-opacity="0.50"/>
+      <path d="M64.4,180.5 L79.6,180.5 Q83,180.5 83,183.9 L83,192.6 Q83,196 79.6,196 L64.4,196 Q61,196 61,192.6 L61,183.9 Q61,180.5 64.4,180.5 Z" fill="url(#stage_prev_lock_pearl)"/>
+      <circle cx="72" cy="187.7" r="2.3" fill="#0D6378"/>
+      <line x1="72" y1="188.9" x2="72" y2="191.9" stroke="#0D6378" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

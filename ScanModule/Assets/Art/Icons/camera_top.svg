@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="camera_top_interior_tint" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0C5063" stop-opacity="0.34"/><stop offset="100%" stop-color="#041F2A" stop-opacity="0.46"/></linearGradient>
+    <linearGradient id="camera_top_active_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#E4F8FC"/><stop offset="80%" stop-color="#76EBF9"/><stop offset="100%" stop-color="#22BDD6"/></linearGradient>
+    <linearGradient id="camera_top_glass_front" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#C8FAFF" stop-opacity="0.22"/><stop offset="100%" stop-color="#0E6479" stop-opacity="0.38"/></linearGradient>
+    <linearGradient id="camera_top_glass_right" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1A8BA3" stop-opacity="0.34"/><stop offset="100%" stop-color="#062B38" stop-opacity="0.38"/></linearGradient>
+    <linearGradient id="camera_top_pointer_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="camera_top_pointer_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#DDF7FC"/><stop offset="85%" stop-color="#5BE2F5"/><stop offset="100%" stop-color="#1EBAD4"/></linearGradient>
+  </defs>
+  <g id="camera_top_viewcube_interior">
+    <path d="M118.4,71.5 L184.8,79.3 L180.4,151.1 L119.3,136.5 Z" fill="url(#camera_top_interior_tint)"/>
+    <path d="M118.4,71.5 L71.2,85.6 L76.4,162.8 L119.3,136.5 Z" fill="url(#camera_top_interior_tint)"/>
+    <path d="M119.3,136.5 L180.4,151.1 L145.8,184.5 L76.4,162.8 Z" fill="url(#camera_top_interior_tint)"/>
+  </g>
+  <g id="camera_top_interior_frame_edges" fill="none" stroke="#7AEBF8" stroke-width="1.1" stroke-opacity="0.36" stroke-linecap="round">
+    <line x1="119.3" y1="136.5" x2="118.4" y2="71.5"/>
+    <line x1="119.3" y1="136.5" x2="180.4" y2="151.1"/>
+    <line x1="119.3" y1="136.5" x2="76.4" y2="162.8"/>
+  </g>
+  <g id="camera_top_viewcube_exterior_glass">
+    <path d="M147.5,97.6 L184.8,79.3 L180.4,151.1 L145.8,184.5 Z" fill="url(#camera_top_glass_right)"/>
+    <path d="M71.2,85.6 L147.5,97.6 L145.8,184.5 L76.4,162.8 Z" fill="url(#camera_top_glass_front)"/>
+    <g id="camera_top_active_face_top">
+      <path d="M116.5,72.8 Q119,72.1 121.6,72.4 L179.6,79.2 Q182.2,79.5 179.9,80.6 L149.1,95.8 Q146.7,97 144.1,96.6 L76.6,85.9 Q74.1,85.5 76.5,84.8 Z" fill="url(#camera_top_active_pearl)" stroke="#D8FAFF" stroke-width="1.2" stroke-opacity="0.88"/>
+      <path d="M120.7,75.5 Q122,75.1 123.4,75.3 L167.1,80.4 Q168.5,80.6 167.2,81.2 L143.7,92.8 Q142.4,93.4 141,93.2 L90.4,85.2 Q89,85 90.3,84.6 Z" fill="none" stroke="#148AA4" stroke-width="1.0" stroke-opacity="0.34"/>
+      <path d="M124,72.7 L177.1,78.9" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.95" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="camera_top_viewcube_frame_highlights" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118.4,71.5 L184.8,79.3 L180.4,151.1 L145.8,184.5 L76.4,162.8 L71.2,85.6 Z" stroke="#8AF2FF" stroke-width="1.35" stroke-opacity="0.72"/>
+    <line x1="147.5" y1="97.6" x2="145.8" y2="184.5" stroke="#7CEAF8" stroke-width="1.25" stroke-opacity="0.65"/>
+    <line x1="71.2" y1="85.6" x2="147.5" y2="97.6" stroke="#BDF8FF" stroke-width="1.35" stroke-opacity="0.78"/>
+    <line x1="147.5" y1="97.6" x2="184.8" y2="79.3" stroke="#BDF8FF" stroke-width="1.35" stroke-opacity="0.78"/>
+    <path d="M121.1,71.8 L182.1,79" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.90"/>
+    <path d="M116,72.2 L73.6,84.9" stroke="#E6FCFF" stroke-width="1.4" stroke-opacity="0.78"/>
+    <path d="M74.3,86.1 L144.5,97.2" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.82"/>
+    <path d="M182.9,80.2 L149.4,96.7" stroke="#E6FCFF" stroke-width="1.3" stroke-opacity="0.72"/>
+  </g>
+  <g id="camera_top_directional_pointer">
+    <path d="M129.7,68.5 Q128,70.3 126.3,68.5 L116.7,58.6 Q115,56.8 117.5,56.8 L120.1,56.8 Q122.6,56.8 122.6,54.3 L122.6,48.8 Q122.6,46.3 125.1,46.3 L130.9,46.3 Q133.4,46.3 133.4,48.8 L133.4,54.3 Q133.4,56.8 135.9,56.8 L138.5,56.8 Q141,56.8 139.3,58.6 Z" fill="url(#camera_top_pointer_extrude)"/>
+    <path d="M129.9,64.5 Q128,66.5 126.1,64.5 L116.9,55 Q115,53 117.8,53 L119.8,53 Q122.6,53 122.6,50.2 L122.6,45.3 Q122.6,42.5 125.4,42.5 L130.6,42.5 Q133.4,42.5 133.4,45.3 L133.4,50.2 Q133.4,53 136.2,53 L138.2,53 Q141,53 139.1,55 Z" fill="url(#camera_top_pointer_face)" stroke="#C6FAFF" stroke-width="0.9" stroke-opacity="0.68"/>
+    <path d="M124.1,43.2 L131.9,43.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.94" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

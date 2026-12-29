@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="format_ply_plinth_base" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#094252"/><stop offset="50%" stop-color="#136F85"/><stop offset="100%" stop-color="#062B38"/></linearGradient>
+    <linearGradient id="format_ply_plinth_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.30"/><stop offset="52%" stop-color="#4ADCF0" stop-opacity="0.16"/><stop offset="100%" stop-color="#0C5D72" stop-opacity="0.34"/></linearGradient>
+    <linearGradient id="format_ply_plinth_ring" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8EF4FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#169EB8" stop-opacity="0.15"/></linearGradient>
+    <linearGradient id="format_ply_c_coral_deep" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#DB4B5A"/><stop offset="100%" stop-color="#962435"/></linearGradient>
+    <linearGradient id="format_ply_c_coral_light" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#F78A92"/><stop offset="100%" stop-color="#DC5260"/></linearGradient>
+    <linearGradient id="format_ply_c_coral_mid" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#F2646D"/><stop offset="100%" stop-color="#C43747"/></linearGradient>
+    <linearGradient id="format_ply_c_cyan_bright" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#A6F6FF"/><stop offset="100%" stop-color="#35CCE3"/></linearGradient>
+    <linearGradient id="format_ply_c_indigo_deep" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#567AD6"/><stop offset="100%" stop-color="#253E82"/></linearGradient>
+    <linearGradient id="format_ply_c_mint_bright" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#8AF2D6"/><stop offset="100%" stop-color="#32BFA0"/></linearGradient>
+    <linearGradient id="format_ply_c_mint_mid" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#4AD4B3"/><stop offset="100%" stop-color="#198F79"/></linearGradient>
+    <linearGradient id="format_ply_c_pearl_cyan" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#DDF8FC"/><stop offset="100%" stop-color="#76EAF9"/></linearGradient>
+    <linearGradient id="format_ply_c_teal_mint" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#2BB5A4"/><stop offset="100%" stop-color="#0E6570"/></linearGradient>
+    <linearGradient id="format_ply_pill_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4A5B"/><stop offset="100%" stop-color="#041E28"/></linearGradient>
+    <linearGradient id="format_ply_pill_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#1C88A0"/><stop offset="52%" stop-color="#105F75"/><stop offset="100%" stop-color="#083645"/></linearGradient>
+    <linearGradient id="format_ply_pill_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.28"/><stop offset="55%" stop-color="#4ADCF0" stop-opacity="0.08"/><stop offset="100%" stop-color="#083A4A" stop-opacity="0.18"/></linearGradient>
+    <linearGradient id="format_ply_pill_trim" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#F2646D"/><stop offset="36%" stop-color="#5CE2F5"/><stop offset="68%" stop-color="#5ADDB8"/><stop offset="100%" stop-color="#7EA2F5"/></linearGradient>
+  </defs>
+
+  <g id="format_ply_frosted_pedestal">
+    <path d="M170,186.5 C159.6,204.7 132.1,201.5 114,203.5 C95.9,201.5 68.4,204.7 58,186.5 C68.4,168.3 95.9,171.5 114,169.5 C132.1,171.5 159.6,168.3 170,186.5 Z" fill="url(#format_ply_plinth_base)"/>
+    <path d="M170,181 C159.6,199.2 132.1,196 114,198 C95.9,196 68.4,199.2 58,181 C68.4,162.8 95.9,166 114,164 C132.1,166 159.6,162.8 170,181 Z" fill="url(#format_ply_plinth_glass)" stroke="#93F4FF" stroke-width="1.1" stroke-opacity="0.52"/>
+    <path d="M149,181 C142.4,192.3 125.3,190.2 114,191.5 C102.7,190.2 85.6,192.3 79,181 C85.6,169.7 102.7,171.8 114,170.5 C125.3,171.8 142.4,169.7 149,181 Z" fill="url(#format_ply_plinth_ring)" stroke="#88F2FF" stroke-width="0.9" stroke-opacity="0.48"/>
+    <path d="M63.7,174 C94.9,160.7 133.1,160.7 164.3,174" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.82" stroke-linecap="round"/>
+  </g>
+
+  <g id="format_ply_geodesic_mesh_orb">
+    <g id="format_ply_mesh_facets">
+      <path d="M52.2,118.5 L55.1,132.9 L60.2,72.4 Z" fill="url(#format_ply_c_cyan_bright)"/>
+      <path d="M128.4,174.6 L167.8,151.6 L108.9,172.6 Z" fill="url(#format_ply_c_indigo_deep)"/>
+      <path d="M55.1,132.9 L80.5,160.8 L108.9,172.6 Z" fill="url(#format_ply_c_mint_mid)"/>
+      <path d="M99.6,49.4 L147.5,63.2 L119.1,51.4 Z" fill="url(#format_ply_c_coral_light)"/>
+      <path d="M175.8,105.5 L172.9,91.1 L147.5,63.2 Z" fill="url(#format_ply_c_coral_mid)"/>
+      <path d="M99.6,49.4 L60.2,72.4 L88.6,84.1 Z" fill="url(#format_ply_c_pearl_cyan)"/>
+      <path d="M88.6,84.1 L60.2,72.4 L55.1,132.9 Z" fill="url(#format_ply_c_pearl_cyan)"/>
+      <path d="M175.8,105.5 L142.4,123.7 L167.8,151.6 Z" fill="url(#format_ply_c_coral_deep)"/>
+      <path d="M108.9,172.6 L167.8,151.6 L142.4,123.7 Z" fill="url(#format_ply_c_indigo_deep)"/>
+      <path d="M99.6,49.4 L88.6,84.1 L147.5,63.2 Z" fill="url(#format_ply_c_pearl_cyan)"/>
+      <path d="M92.4,135.1 L55.1,132.9 L108.9,172.6 Z" fill="url(#format_ply_c_mint_bright)"/>
+      <path d="M175.8,105.5 L147.5,63.2 L142.4,123.7 Z" fill="url(#format_ply_c_coral_deep)"/>
+      <path d="M92.4,135.1 L88.6,84.1 L55.1,132.9 Z" fill="url(#format_ply_c_pearl_cyan)"/>
+      <path d="M142.4,123.7 L147.5,63.2 L88.6,84.1 Z" fill="url(#format_ply_c_coral_light)"/>
+      <path d="M92.4,135.1 L108.9,172.6 L142.4,123.7 Z" fill="url(#format_ply_c_teal_mint)"/>
+      <path d="M92.4,135.1 L142.4,123.7 L88.6,84.1 Z" fill="url(#format_ply_c_mint_bright)"/>
+    </g>
+    <g id="format_ply_mesh_wireframe_edges" fill="none" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.34" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="60.2" y1="72.4" x2="55.1" y2="132.9"/>
+      <line x1="108.9" y1="172.6" x2="167.8" y2="151.6"/>
+      <line x1="55.1" y1="132.9" x2="108.9" y2="172.6"/>
+      <line x1="99.6" y1="49.4" x2="147.5" y2="63.2"/>
+      <line x1="175.8" y1="105.5" x2="147.5" y2="63.2"/>
+      <line x1="88.6" y1="84.1" x2="60.2" y2="72.4"/>
+      <line x1="99.6" y1="49.4" x2="88.6" y2="84.1"/>
+      <line x1="88.6" y1="84.1" x2="55.1" y2="132.9"/>
+      <line x1="175.8" y1="105.5" x2="142.4" y2="123.7"/>
+      <line x1="142.4" y1="123.7" x2="167.8" y2="151.6"/>
+      <line x1="142.4" y1="123.7" x2="108.9" y2="172.6"/>
+      <line x1="147.5" y1="63.2" x2="88.6" y2="84.1"/>
+      <line x1="92.4" y1="135.1" x2="55.1" y2="132.9"/>
+      <line x1="92.4" y1="135.1" x2="108.9" y2="172.6"/>
+      <line x1="142.4" y1="123.7" x2="147.5" y2="63.2"/>
+      <line x1="92.4" y1="135.1" x2="88.6" y2="84.1"/>
+      <line x1="142.4" y1="123.7" x2="88.6" y2="84.1"/>
+      <line x1="92.4" y1="135.1" x2="142.4" y2="123.7"/>
+    </g>
+    <path id="format_ply_mesh_outer_rim" d="M52.2,118.5 L55.1,132.9 L80.5,160.8 L108.9,172.6 L128.4,174.6 L167.8,151.6 L175.8,105.5 L172.9,91.1 L147.5,63.2 L119.1,51.4 L99.6,49.4 L60.2,72.4 Z" fill="none" stroke="#BDF8FF" stroke-width="1.2" stroke-opacity="0.70" stroke-linejoin="round"/>
+    <g id="format_ply_mesh_top_specular" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round">
+      <line x1="52.2" y1="118.5" x2="55.1" y2="132.9"/>
+      <line x1="147.5" y1="63.2" x2="119.1" y2="51.4"/>
+      <line x1="119.1" y1="51.4" x2="99.6" y2="49.4"/>
+      <line x1="99.6" y1="49.4" x2="60.2" y2="72.4"/>
+      <line x1="60.2" y1="72.4" x2="52.2" y2="118.5"/>
+    </g>
+  </g>
+
+  <g id="format_ply_format_tag_pill">
+    <path d="M136,167 L214,167 L214,202 Q214,209 207,209 L143,209 Q136,209 136,202 Z" fill="url(#format_ply_pill_extrude)"/>
+    <path d="M143,160 L207,160 Q214,160 214,167 L214,197 Q214,204 207,204 L143,204 Q136,204 136,197 L136,167 Q136,160 143,160 Z" fill="url(#format_ply_pill_face)"/>
+    <path d="M143,160 L207,160 Q214,160 214,167 L214,197 Q214,204 207,204 L143,204 Q136,204 136,197 L136,167 Q136,160 143,160 Z" fill="url(#format_ply_pill_glass)" stroke="#96F4FF" stroke-width="1.0" stroke-opacity="0.62"/>
+    <path d="M143.5,160.8 L206.5,160.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.92" stroke-linecap="round"/>
+    <line x1="145" y1="199.5" x2="205" y2="199.5" stroke="url(#format_ply_pill_trim)" stroke-width="2.4" stroke-linecap="round"/>
+    <g id="format_ply_format_label_glyphs" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M151,192.2 L151,174.6 L157.5,174.6 C160.8,174.6 162.6,176.4 162.6,179.3 C162.6,182.2 160.8,184 157.5,184 L151,184 M169.5,174.6 L169.5,192 L179.5,192 M186,174.6 L192.5,183.6 L199,174.6 M192.5,183.6 L192.5,192.2" stroke="#052430" stroke-width="3.2" stroke-opacity="0.60"/>
+      <path d="M151,190.8 L151,173.2 L157.5,173.2 C160.8,173.2 162.6,175 162.6,177.9 C162.6,180.8 160.8,182.6 157.5,182.6 L151,182.6 M169.5,173.2 L169.5,190.6 L179.5,190.6 M186,173.2 L192.5,182.2 L199,173.2 M192.5,182.2 L192.5,190.8" stroke="#FFFFFF" stroke-width="3.1"/>
+    </g>
+  </g>
+</svg>

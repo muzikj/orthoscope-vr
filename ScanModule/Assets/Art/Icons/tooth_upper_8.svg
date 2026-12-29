@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="tooth_18_bevel_skirt" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#E4E7EA"/><stop offset="48%" stop-color="#C5CBD0"/><stop offset="100%" stop-color="#969EA4"/></linearGradient>
+    <linearGradient id="tooth_18_crown_table" x1="25%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#FAFBFC"/><stop offset="52%" stop-color="#E4E8EB"/><stop offset="100%" stop-color="#CFD5DA"/></linearGradient>
+    <linearGradient id="tooth_18_occlusal_basin" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#90989F" stop-opacity="0.58"/><stop offset="55%" stop-color="#B3BAC0" stop-opacity="0.40"/><stop offset="100%" stop-color="#DCE1E5" stop-opacity="0.34"/></linearGradient>
+    <linearGradient id="tooth_18_cusp_dome" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="58%" stop-color="#F1F4F6"/><stop offset="100%" stop-color="#D7DDE2"/></linearGradient>
+    <linearGradient id="tooth_18_cusp_sub" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FAFBFC"/><stop offset="65%" stop-color="#E6EAED"/><stop offset="100%" stop-color="#CCD2D7"/></linearGradient>
+    <linearGradient id="tooth_18_valley_groove" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#8B949B" stop-opacity="0.18"/><stop offset="50%" stop-color="#7B848B" stop-opacity="0.50"/><stop offset="100%" stop-color="#8B949B" stop-opacity="0.18"/></linearGradient>
+  </defs>
+  <g id="tooth_18_bevel_base">
+    <path d="M193.4,128 C192.1,147.1 183,165.1 170,179 C159.8,189.8 146.2,199.2 130.7,199.1 C114.9,199.2 100.9,189.8 90.1,179 C76.6,165.4 67.1,147.3 65.7,128 C63.7,110.9 65.9,91.6 78.4,78.7 C90.9,65.2 110.4,62.1 128,62.5 C146.2,62.1 166.1,65.3 179.5,78.7 C192.7,91.2 195.5,110.7 193.4,128 Z" fill="url(#tooth_18_bevel_skirt)" stroke="#9DA6AD" stroke-width="1.2" stroke-opacity="0.55"/>
+    <path d="M184.3,128 C183.1,144.4 175.3,159.9 164.1,171.8 C155.4,181.2 143.6,189.3 130.3,189.1 C116.8,189.2 104.7,181.1 95.4,171.8 C83.8,160.1 75.7,144.6 74.4,128 C72.7,113.3 74.6,96.7 85.3,85.6 C96.1,74 112.9,71.3 128,71.6 C143.6,71.3 160.8,74.1 172.3,85.6 C183.6,96.4 186,113.1 184.3,128 Z" fill="url(#tooth_18_crown_table)" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.72"/>
+  </g>
+  <g id="tooth_18_occlusal_basin">
+    <path d="M160.7,130 C159.8,141.7 152.4,152.2 142.8,158.7 C134.8,164.4 123.6,164.2 115.6,158.7 C105.7,152.4 97.9,141.9 96.8,130 C95.1,119.6 98.9,107.4 109.2,102.9 C121.1,98.1 135.4,98.3 147.4,102.9 C157.9,107.2 162.6,119.3 160.7,130 Z" fill="url(#tooth_18_occlusal_basin)" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.45"/>
+    <path d="M126,102 Q138,129 106,136" fill="none" stroke="url(#tooth_18_valley_groove)" stroke-width="2.0" stroke-linecap="round"/>
+    <path d="M127,124 Q140.5,129.5 152,137" fill="none" stroke="url(#tooth_18_valley_groove)" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+  <g id="tooth_18_cusp_lobes">
+    <path d="M126.5,100.1 C130.5,112.6 120.9,125.7 108.2,127 C96,131 81.9,122.9 80.5,109.9 C76.5,97.4 86.1,84.3 98.8,83 C111,79 125.1,87.1 126.5,100.1 Z" fill="url(#tooth_18_cusp_dome)" stroke="#FFFFFF" stroke-width="0.8" stroke-opacity="0.66"/>
+    <path d="M178.4,110.5 C176.8,125 160.6,132.8 147.5,128.5 C133.8,127.1 122.2,113.4 126.6,99.5 C128.2,85 144.4,77.2 157.5,81.5 C171.2,82.9 182.8,96.6 178.4,110.5 Z" fill="url(#tooth_18_cusp_dome)" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.68"/>
+    <path d="M163.9,150.6 C166.3,168.3 147.1,178.7 131.8,178.4 C116.6,180.9 96.2,173.2 96.1,155.4 C93.7,137.7 112.9,127.3 128.2,127.6 C143.4,125.1 163.8,132.8 163.9,150.6 Z" fill="url(#tooth_18_cusp_sub)" stroke="#FFFFFF" stroke-width="0.85" stroke-opacity="0.66"/>
+  </g>
+  <g id="tooth_18_specular_highlights" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M140,93 Q155,84.5 166,98" stroke-width="1.9" stroke-opacity="0.94"/>
+    <path d="M92,98 Q104,87.5 116,95" stroke-width="1.7" stroke-opacity="0.88"/>
+    <path d="M111,165 Q130,173.5 149,164" stroke-width="1.8" stroke-opacity="0.86"/>
+  </g>
+</svg>

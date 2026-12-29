@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="mode_segment_gum_extrude" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#073544"/><stop offset="50%" stop-color="#0E5A6E"/><stop offset="100%" stop-color="#041F2A"/></linearGradient>
+    <linearGradient id="mode_segment_gum_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#2FC0D8"/><stop offset="52%" stop-color="#14758B"/><stop offset="100%" stop-color="#084152"/></linearGradient>
+    <linearGradient id="mode_segment_socket_dark" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#041A24"/><stop offset="100%" stop-color="#0B4759"/></linearGradient>
+    <linearGradient id="mode_segment_lift_glow" x1="50%" y1="100%" x2="50%" y2="0%"><stop offset="0%" stop-color="#6CE9F8" stop-opacity="0.34"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="mode_segment_crown_ext" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5C70"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="mode_segment_crown_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="48%" stop-color="#F1FAFC"/><stop offset="84%" stop-color="#D3EBF3"/><stop offset="100%" stop-color="#B0D5E3"/></linearGradient>
+    <linearGradient id="mode_segment_disk_glass" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.34"/><stop offset="100%" stop-color="#48D8EE" stop-opacity="0.16"/></linearGradient>
+    <linearGradient id="mode_segment_sphere_cyan" x1="20%" y1="15%" x2="85%" y2="85%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#9BF5FF"/><stop offset="100%" stop-color="#1AB8D4"/></linearGradient>
+    <linearGradient id="mode_segment_spline_cyan" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#4ADCF0"/><stop offset="50%" stop-color="#D8FAFF"/><stop offset="100%" stop-color="#22BDD6"/></linearGradient>
+    <linearGradient id="mode_segment_axis_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#B8F8FF"/><stop offset="100%" stop-color="#1EBAD4"/></linearGradient>
+    <linearGradient id="mode_segment_handle_face" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#8DF4FF"/><stop offset="100%" stop-color="#1698B4"/></linearGradient>
+    <linearGradient id="mode_segment_rail_bg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#194B5C" stop-opacity="0.82"/><stop offset="100%" stop-color="#0A2835" stop-opacity="0.90"/></linearGradient>
+    <linearGradient id="mode_segment_rail_active_pip" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#DDF8FD"/><stop offset="100%" stop-color="#6FE8F8"/></linearGradient>
+  </defs>
+  <g id="mode_segment_gingival_collar_and_socket">
+    <path d="M68,162 C92,178 164,178 188,162 L185,173 C162,186 94,186 71,173 Z" fill="url(#mode_segment_gum_extrude)"/>
+    <path d="M68,162 L75,149 C98,141 158,141 181,149 L188,162 C164,178 92,178 68,162 Z" fill="url(#mode_segment_gum_face)" stroke="#7AEBF8" stroke-width="1.0" stroke-opacity="0.52"/>
+    <path d="M73,153 Q78,149 89,147" fill="none" stroke="#CCF9FF" stroke-width="1.4" stroke-opacity="0.72" stroke-linecap="round"/>
+    <path d="M167,147 Q178,149 183,153" fill="none" stroke="#CCF9FF" stroke-width="1.4" stroke-opacity="0.72" stroke-linecap="round"/>
+    <path d="M97,156 C97,149 159,149 159,156 C159,164 97,164 97,156 Z" fill="url(#mode_segment_socket_dark)" stroke="#6AEBFD" stroke-width="0.9" stroke-opacity="0.52"/>
+    <path d="M99,155 L157,155 L154,132 L102,132 Z" fill="url(#mode_segment_lift_glow)"/>
+  </g>
+  <g id="mode_segment_stage3_spline_back">
+    <path d="M79,136 C86,125 170,125 177,136" fill="none" stroke="#48D8EE" stroke-width="4.2" stroke-opacity="0.42" stroke-linecap="round"/>
+  </g>
+  <g id="mode_segment_stage1_separating_disks">
+    <path d="M88,80 C94,80 94,132 88,132 C82,132 82,80 88,80 Z" fill="url(#mode_segment_disk_glass)" stroke="#9DF6FF" stroke-width="0.9" stroke-opacity="0.58"/>
+    <path d="M168,80 C174,80 174,132 168,132 C162,132 162,80 168,80 Z" fill="url(#mode_segment_disk_glass)" stroke="#9DF6FF" stroke-width="0.9" stroke-opacity="0.58"/>
+  </g>
+  <g id="mode_segment_hero_labial_crown">
+    <path d="M130.5,68.7 C144.8,63.5 162.5,70.5 164.5,95 C165.5,127.8 157,147.5 130.5,147.5 C104,147.5 95.5,127.8 96.5,95 C98.5,70.5 116.2,63.5 130.5,68.7 Z" fill="url(#mode_segment_crown_ext)"/>
+    <path d="M128,65.7 C142.3,60.5 160,67.5 162,92 C163,124.8 154.5,144.5 128,144.5 C101.5,144.5 93,124.8 94,92 C96,67.5 113.7,60.5 128,65.7 Z" fill="url(#mode_segment_crown_pearl)" stroke="#CCF9FF" stroke-width="1.1" stroke-opacity="0.80"/>
+    <path d="M107,79 C103,95 104,114 110,129" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.74" stroke-linecap="round"/>
+  </g>
+  <g id="mode_segment_stage3_margin_spline_front">
+    <path d="M79,136 C84,151 172,151 177,136" fill="none" stroke="#062B38" stroke-width="6.5" stroke-opacity="0.42" stroke-linecap="round"/>
+    <path d="M79,136 C84,151 172,151 177,136" fill="none" stroke="url(#mode_segment_spline_cyan)" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M88,142 C104,149 152,149 168,142" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.88" stroke-linecap="round"/>
+    <circle cx="158" cy="146" r="8.2" fill="#062B38" fill-opacity="0.45"/>
+    <circle cx="157" cy="144.5" r="7.6" fill="url(#mode_segment_sphere_cyan)" stroke="#FFFFFF" stroke-width="1.4"/>
+    <circle cx="157" cy="144.5" r="2.6" fill="#FFFFFF"/>
+  </g>
+  <g id="mode_segment_stage1_contact_spheres">
+    <circle cx="88.5" cy="108" r="7.5" fill="#062B38" fill-opacity="0.48"/>
+    <circle cx="88" cy="106" r="7.2" fill="url(#mode_segment_sphere_cyan)" stroke="#FFFFFF" stroke-width="1.2"/>
+    <circle cx="168.5" cy="108" r="7.5" fill="#062B38" fill-opacity="0.48"/>
+    <circle cx="168" cy="106" r="7.2" fill="url(#mode_segment_sphere_cyan)" stroke="#FFFFFF" stroke-width="1.2"/>
+  </g>
+  <g id="mode_segment_stage2_long_axis_tool">
+    <path d="M130,111.6 Q131.5,112 131.9,110.6 L144.3,67.3 Q144.7,65.9 143.2,65.4 L139.2,64.3 Q137.8,63.9 137.4,65.3 L125,108.6 Q124.5,110 126,110.4 Z" fill="#052430" fill-opacity="0.62"/>
+    <path d="M145.7,75.5 Q146.4,73.1 144,72.4 L134.9,69.8 Q132.5,69.1 131.8,71.5 L129.6,79.2 Q128.9,81.6 131.3,82.3 L140.4,84.9 Q142.8,85.6 143.5,83.2 Z" fill="#052430" fill-opacity="0.62"/>
+    <path d="M144.7,49.1 Q146.2,47.8 146.8,49.7 L151.7,66.3 Q152.3,68.2 150.4,67.7 L132.1,62.4 Q130.2,61.9 131.7,60.6 Z" fill="#052430" fill-opacity="0.62"/>
+    <path d="M128,108.6 Q129.5,109 129.9,107.6 L142.3,64.3 Q142.7,62.9 141.2,62.4 L137.2,61.3 Q135.8,60.9 135.4,62.3 L123,105.6 Q122.5,107 124,107.4 Z" fill="url(#mode_segment_axis_face)" stroke="#D8FAFF" stroke-width="0.8" stroke-opacity="0.72"/>
+    <path d="M143.7,72.5 Q144.4,70.1 142,69.4 L132.9,66.8 Q130.5,66.1 129.8,68.5 L127.6,76.2 Q126.9,78.6 129.3,79.3 L138.4,81.9 Q140.8,82.6 141.5,80.2 Z" fill="url(#mode_segment_handle_face)" stroke="#CCF9FF" stroke-width="1.0" stroke-opacity="0.86"/>
+    <path d="M142.7,45.9 Q144.2,44.6 144.8,46.5 L149.7,63.1 Q150.3,65 148.4,64.5 L130.1,59.2 Q128.2,58.7 129.7,57.4 Z" fill="url(#mode_segment_axis_face)" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.85"/>
+    <circle cx="127" cy="110" r="8.2" fill="#052430" fill-opacity="0.55"/>
+    <circle cx="126" cy="108" r="7.8" fill="url(#mode_segment_sphere_cyan)" stroke="#FFFFFF" stroke-width="1.4"/>
+  </g>
+  <g id="mode_segment_mode_indicator_rail">
+    <path d="M80.5,192 L175.5,192 Q186,192 186,202.5 L186,202.5 Q186,213 175.5,213 L80.5,213 Q70,213 70,202.5 L70,202.5 Q70,192 80.5,192 Z" fill="url(#mode_segment_rail_bg)" stroke="#62D8EB" stroke-width="1.0" stroke-opacity="0.46"/>
+    <path d="M81,192.8 L175,192.8" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
+    <g id="mode_segment_pip_inactive_b">
+      <path d="M86.8,195.7 L97.2,195.7 Q104,195.7 104,202.5 L104,202.5 Q104,209.3 97.2,209.3 L86.8,209.3 Q80,209.3 80,202.5 L80,202.5 Q80,195.7 86.8,195.7 Z" fill="#0B3B4C" fill-opacity="0.72" stroke="#4DC6DB" stroke-width="0.9" stroke-opacity="0.42"/>
+      <path d="M89.4,206.2 L89.4,198.8 L93,198.8 C95,198.8 95,202.5 92.8,202.5 L89.4,202.5 M92.8,202.5 C95.4,202.5 95.4,206.2 93.2,206.2 L89.4,206.2" fill="none" stroke="#82EAF7" stroke-width="1.45" stroke-opacity="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="mode_segment_pip_active_s">
+      <path d="M119.2,195.3 L136.8,195.3 Q144,195.3 144,202.5 L144,202.5 Q144,209.7 136.8,209.7 L119.2,209.7 Q112,209.7 112,202.5 L112,202.5 Q112,195.3 119.2,195.3 Z" fill="url(#mode_segment_rail_active_pip)" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.90"/>
+      <path d="M130.8,199.7 C130.2,198.1 124.8,198.1 125.2,200.3 C125.4,201.9 131,202.3 130.8,204.6 C130.6,206.9 125.6,206.9 125.2,205.3" fill="none" stroke="#073444" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="mode_segment_pip_inactive_a">
+      <path d="M158.8,195.7 L169.2,195.7 Q176,195.7 176,202.5 L176,202.5 Q176,209.3 169.2,209.3 L158.8,209.3 Q152,209.3 152,202.5 L152,202.5 Q152,195.7 158.8,195.7 Z" fill="#0B3B4C" fill-opacity="0.72" stroke="#4DC6DB" stroke-width="0.9" stroke-opacity="0.42"/>
+      <path d="M161.1,206.2 L164,198.8 L166.9,206.2 M162.4,204.1 L165.6,204.1" fill="none" stroke="#82EAF7" stroke-width="1.45" stroke-opacity="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
