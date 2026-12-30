@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="segmentation_mark_missing_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D576B"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="segmentation_mark_missing_gum_collar" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#2FC0D8"/><stop offset="52%" stop-color="#14748A"/><stop offset="100%" stop-color="#083C4C"/></linearGradient>
+    <linearGradient id="segmentation_mark_missing_socket_dark" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#041923"/><stop offset="100%" stop-color="#0B4759"/></linearGradient>
+    <linearGradient id="segmentation_mark_missing_socket_void_fade" x1="50%" y1="100%" x2="50%" y2="0%"><stop offset="0%" stop-color="#5CE3F5" stop-opacity="0.22"/><stop offset="55%" stop-color="#7EEBF8" stop-opacity="0.08"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="segmentation_mark_missing_ghost_crown" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.18"/><stop offset="52%" stop-color="#62E3F5" stop-opacity="0.09"/><stop offset="100%" stop-color="#14758B" stop-opacity="0.04"/></linearGradient>
+    <linearGradient id="segmentation_mark_missing_ghost_outline" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="50%" stop-color="#9DF6FF" stop-opacity="0.82"/><stop offset="100%" stop-color="#48D6EC" stop-opacity="0.68"/></linearGradient>
+    <linearGradient id="segmentation_mark_missing_badge_coral_side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8C2232"/><stop offset="100%" stop-color="#5C1320"/></linearGradient>
+    <linearGradient id="segmentation_mark_missing_badge_coral_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#F2646D"/><stop offset="100%" stop-color="#C43747"/></linearGradient>
+    <linearGradient id="segmentation_mark_missing_badge_x_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#F2F8FA"/><stop offset="100%" stop-color="#DCE8EE"/></linearGradient>
+  </defs>
+  <g id="segmentation_mark_missing_gingival_collar_and_empty_socket">
+    <path d="M48,167 C74,185 154,185 180,167 L176,180 C152,193 76,193 52,180 Z" fill="url(#segmentation_mark_missing_teal_extrude)"/>
+    <path d="M48,167 L56,152 C82,143 146,143 172,152 L180,167 C154,185 74,185 48,167 Z" fill="url(#segmentation_mark_missing_gum_collar)" stroke="#85F0FC" stroke-width="1.0" stroke-opacity="0.52"/>
+    <path d="M54,156 Q62,150 76,148" fill="none" stroke="#D8FAFF" stroke-width="1.4" stroke-opacity="0.72" stroke-linecap="round"/>
+    <path d="M152,148 Q166,150 174,156" fill="none" stroke="#D8FAFF" stroke-width="1.4" stroke-opacity="0.72" stroke-linecap="round"/>
+    <path d="M81,161 C81,152 147,152 147,161 C147,171 81,171 81,161 Z" fill="url(#segmentation_mark_missing_socket_dark)" stroke="#6AEBFD" stroke-width="1.0" stroke-opacity="0.58"/>
+    <path d="M90,164 C98,168 130,168 138,164" fill="none" stroke="#8EF4FF" stroke-width="1.0" stroke-opacity="0.45" stroke-linecap="round"/>
+    <path d="M84,160 L144,160 L141,134 L87,134 Z" fill="url(#segmentation_mark_missing_socket_void_fade)"/>
+  </g>
+  <g id="segmentation_mark_missing_ghosted_missing_crown">
+    <path d="M77.1,80.4 C83.1,59 99.7,55.5 114,61.4 C128.3,55.5 144.9,59 150.9,80.4 C158,104.2 154.5,135.2 143.8,151.8 C135.4,161.4 92.6,161.4 84.2,151.8 C73.5,135.2 70,104.2 77.1,80.4 Z" fill="url(#segmentation_mark_missing_ghost_crown)"/>
+    <path d="M77.1,80.4 C83.1,59 99.7,55.5 114,61.4 C128.3,55.5 144.9,59 150.9,80.4 C158,104.2 154.5,135.2 143.8,151.8 C135.4,161.4 92.6,161.4 84.2,151.8 C73.5,135.2 70,104.2 77.1,80.4 Z" fill="none" stroke="url(#segmentation_mark_missing_ghost_outline)" stroke-width="2.9" stroke-dasharray="9.2 6.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92.6,82.8 C87.8,104.2 90.2,125.7 97.3,139.9" fill="none" stroke="#E6FCFF" stroke-width="2.6" stroke-opacity="0.22" stroke-dasharray="14 8" stroke-linecap="round"/>
+  </g>
+  <g id="segmentation_mark_missing_missing_corner_badge">
+    <path d="M157,159 L209,159 L209,202.2 Q209,209.2 202,209.2 L164,209.2 Q157,209.2 157,202.2 Z" fill="url(#segmentation_mark_missing_badge_coral_side)"/>
+    <path d="M164,152 L202,152 Q209,152 209,159 L209,197 Q209,204 202,204 L164,204 Q157,204 157,197 L157,159 Q157,152 164,152 Z" fill="url(#segmentation_mark_missing_badge_coral_face)" stroke="#FFADB4" stroke-width="0.9" stroke-opacity="0.55"/>
+    <path d="M164,152.9 L202,152.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
+    <g id="segmentation_mark_missing_missing_cross_glyph">
+      <path d="M189.8,169 Q190.9,167.8 192.1,169 L194,170.9 Q195.2,172.1 194,173.2 L188.2,179.1 Q187.2,180 188.2,180.9 L194,186.8 Q195.2,187.9 194,189.1 L192.1,191 Q190.9,192.2 189.8,191 L183.9,185.2 Q183,184.2 182.1,185.2 L176.2,191 Q175.1,192.2 173.9,191 L172,189.1 Q170.8,187.9 172,186.8 L177.8,180.9 Q178.8,180 177.8,179.1 L172,173.2 Q170.8,172.1 172,170.9 L173.9,169 Q175.1,167.8 176.2,169 L182.1,174.8 Q183,175.8 183.9,174.8 Z" fill="#841E2D" fill-opacity="0.65"/>
+      <path d="M189.8,167 Q190.9,165.8 192.1,167 L194,168.9 Q195.2,170.1 194,171.2 L188.2,177.1 Q187.2,178 188.2,178.9 L194,184.8 Q195.2,185.9 194,187.1 L192.1,189 Q190.9,190.2 189.8,189 L183.9,183.2 Q183,182.2 182.1,183.2 L176.2,189 Q175.1,190.2 173.9,189 L172,187.1 Q170.8,185.9 172,184.8 L177.8,178.9 Q178.8,178 177.8,177.1 L172,171.2 Q170.8,170.1 172,168.9 L173.9,167 Q175.1,165.8 176.2,167 L182.1,172.8 Q183,173.8 183.9,172.8 Z" fill="url(#segmentation_mark_missing_badge_x_pearl)"/>
+    </g>
+  </g>
+</svg>

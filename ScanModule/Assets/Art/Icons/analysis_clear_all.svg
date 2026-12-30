@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_clear_all_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_clear_all_card_glass" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#1E8BA3" stop-opacity="0.72"/><stop offset="52%" stop-color="#0F596E" stop-opacity="0.82"/><stop offset="100%" stop-color="#072D3B" stop-opacity="0.90"/></linearGradient>
+    <linearGradient id="analysis_clear_all_bar_pearl" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#DDF8FC"/><stop offset="100%" stop-color="#6CE9F8"/></linearGradient>
+    <linearGradient id="analysis_clear_all_cobalt_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4C72"/><stop offset="100%" stop-color="#041E32"/></linearGradient>
+    <linearGradient id="analysis_clear_all_node_cobalt" x1="18%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="28%" stop-color="#B0E2FF"/><stop offset="66%" stop-color="#3C9DF0"/><stop offset="100%" stop-color="#165CAD"/></linearGradient>
+    <linearGradient id="analysis_clear_all_amber_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#784808"/><stop offset="100%" stop-color="#331C03"/></linearGradient>
+    <linearGradient id="analysis_clear_all_node_amber" x1="18%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="26%" stop-color="#FFF0A8"/><stop offset="66%" stop-color="#F5BD38"/><stop offset="100%" stop-color="#C27B0E"/></linearGradient>
+    <linearGradient id="analysis_clear_all_badge_coral_side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8C2232"/><stop offset="100%" stop-color="#5C1320"/></linearGradient>
+    <linearGradient id="analysis_clear_all_badge_coral_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#F2646D"/><stop offset="100%" stop-color="#C43747"/></linearGradient>
+    <linearGradient id="analysis_clear_all_badge_glyph" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#F2F8FA"/><stop offset="100%" stop-color="#DCE8EE"/></linearGradient>
+  </defs>
+  <g id="analysis_clear_all_annotation_card_1">
+    <path d="M57,54.5 L165,54.5 Q174,54.5 174,63.5 L174,79.5 Q174,88.5 165,88.5 L57,88.5 Q48,88.5 48,79.5 L48,63.5 Q48,54.5 57,54.5 Z" fill="url(#analysis_clear_all_teal_extrude)"/>
+    <path d="M57,50 L165,50 Q174,50 174,59 L174,75 Q174,84 165,84 L57,84 Q48,84 48,75 L48,59 Q48,50 57,50 Z" fill="url(#analysis_clear_all_card_glass)" stroke="#93F4FF" stroke-width="1.1" stroke-opacity="0.68"/>
+    <path d="M57.5,51 L164.5,51" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.88" stroke-linecap="round"/>
+    <circle cx="68" cy="69.5" r="8.0" fill="url(#analysis_clear_all_cobalt_extrude)"/>
+    <circle cx="68" cy="67" r="8.0" fill="url(#analysis_clear_all_node_cobalt)" stroke="#D8F3FF" stroke-width="1.1" stroke-opacity="0.88"/>
+    <path d="M62.8,65.5 Q63.7,62.6 66.6,61.7" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.90" stroke-linecap="round"/>
+    <path d="M90,65.5 L154,65.5 Q158,65.5 158,69.5 L158,69.5 Q158,73.5 154,73.5 L90,73.5 Q86,73.5 86,69.5 L86,69.5 Q86,65.5 90,65.5 Z" fill="#052430" fill-opacity="0.52"/>
+    <path d="M90,63 L154,63 Q158,63 158,67 L158,67 Q158,71 154,71 L90,71 Q86,71 86,67 L86,67 Q86,63 90,63 Z" fill="url(#analysis_clear_all_bar_pearl)"/>
+  </g>
+  <g id="analysis_clear_all_annotation_card_2">
+    <path d="M63,98.5 L171,98.5 Q180,98.5 180,107.5 L180,123.5 Q180,132.5 171,132.5 L63,132.5 Q54,132.5 54,123.5 L54,107.5 Q54,98.5 63,98.5 Z" fill="url(#analysis_clear_all_teal_extrude)"/>
+    <path d="M63,94 L171,94 Q180,94 180,103 L180,119 Q180,128 171,128 L63,128 Q54,128 54,119 L54,103 Q54,94 63,94 Z" fill="url(#analysis_clear_all_card_glass)" stroke="#93F4FF" stroke-width="1.1" stroke-opacity="0.68"/>
+    <path d="M63.5,95 L170.5,95" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.88" stroke-linecap="round"/>
+    <circle cx="74" cy="113.5" r="8.0" fill="url(#analysis_clear_all_amber_extrude)"/>
+    <circle cx="74" cy="111" r="8.0" fill="url(#analysis_clear_all_node_amber)" stroke="#FFF6CC" stroke-width="1.1" stroke-opacity="0.90"/>
+    <path d="M68.8,109.5 Q69.7,106.6 72.6,105.7" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.90" stroke-linecap="round"/>
+    <path d="M96,109.5 L160,109.5 Q164,109.5 164,113.5 L164,113.5 Q164,117.5 160,117.5 L96,117.5 Q92,117.5 92,113.5 L92,113.5 Q92,109.5 96,109.5 Z" fill="#052430" fill-opacity="0.52"/>
+    <path d="M96,107 L160,107 Q164,107 164,111 L164,111 Q164,115 160,115 L96,115 Q92,115 92,111 L92,111 Q92,107 96,107 Z" fill="url(#analysis_clear_all_bar_pearl)"/>
+  </g>
+  <g id="analysis_clear_all_annotation_card_3">
+    <path d="M69,142.5 L177,142.5 Q186,142.5 186,151.5 L186,167.5 Q186,176.5 177,176.5 L69,176.5 Q60,176.5 60,167.5 L60,151.5 Q60,142.5 69,142.5 Z" fill="url(#analysis_clear_all_teal_extrude)"/>
+    <path d="M69,138 L177,138 Q186,138 186,147 L186,163 Q186,172 177,172 L69,172 Q60,172 60,163 L60,147 Q60,138 69,138 Z" fill="url(#analysis_clear_all_card_glass)" stroke="#93F4FF" stroke-width="1.1" stroke-opacity="0.68"/>
+    <path d="M69.5,139 L176.5,139" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.88" stroke-linecap="round"/>
+    <circle cx="80" cy="157.5" r="8.0" fill="url(#analysis_clear_all_cobalt_extrude)"/>
+    <circle cx="80" cy="155" r="8.0" fill="url(#analysis_clear_all_node_cobalt)" stroke="#D8F3FF" stroke-width="1.1" stroke-opacity="0.88"/>
+    <path d="M74.8,153.5 Q75.7,150.6 78.6,149.7" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.90" stroke-linecap="round"/>
+    <path d="M102,153.5 L154,153.5 Q158,153.5 158,157.5 L158,157.5 Q158,161.5 154,161.5 L102,161.5 Q98,161.5 98,157.5 L98,157.5 Q98,153.5 102,153.5 Z" fill="#052430" fill-opacity="0.52"/>
+    <path d="M102,151 L154,151 Q158,151 158,155 L158,155 Q158,159 154,159 L102,159 Q98,159 98,155 L98,155 Q98,151 102,151 Z" fill="url(#analysis_clear_all_bar_pearl)"/>
+  </g>
+  <g id="analysis_clear_all_coral_badge">
+    <path d="M158,163.5 L210,163.5 L210,205.5 Q210,213 202.5,213 L165.5,213 Q158,213 158,205.5 Z" fill="url(#analysis_clear_all_badge_coral_side)"/>
+    <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#analysis_clear_all_badge_coral_face)" stroke="#FFADB4" stroke-width="0.9" stroke-opacity="0.55"/>
+    <path d="M165.5,156.9 L202.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
+    <g id="analysis_clear_all_cross_glyph" fill="none" stroke-linecap="round">
+      <path d="M173.5,173.5 L194.5,194.5 M194.5,173.5 L173.5,194.5" stroke="#841E2D" stroke-width="5.6" stroke-opacity="0.65"/>
+      <path d="M173.5,171.5 L194.5,192.5 M194.5,171.5 L173.5,192.5" stroke="url(#analysis_clear_all_badge_glyph)" stroke-width="5.0"/>
+    </g>
+  </g>
+</svg>

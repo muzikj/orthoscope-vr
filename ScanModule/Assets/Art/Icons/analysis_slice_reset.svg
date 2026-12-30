@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_slice_reset_slab_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5A7A"/><stop offset="100%" stop-color="#052236"/></linearGradient>
+    <linearGradient id="analysis_slice_reset_plane_glass" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#E6F7FF" stop-opacity="0.56"/><stop offset="42%" stop-color="#78C8FF" stop-opacity="0.36"/><stop offset="80%" stop-color="#268CE0" stop-opacity="0.28"/><stop offset="100%" stop-color="#0E4D82" stop-opacity="0.38"/></linearGradient>
+    <linearGradient id="analysis_slice_reset_plane_sheen" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/><stop offset="55%" stop-color="#B8ECFF" stop-opacity="0.08"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="analysis_slice_reset_badge_coral_side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8C2232"/><stop offset="100%" stop-color="#5C1320"/></linearGradient>
+    <linearGradient id="analysis_slice_reset_badge_coral_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#F2646D"/><stop offset="100%" stop-color="#C43747"/></linearGradient>
+    <linearGradient id="analysis_slice_reset_glyph_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#F2F8FA"/><stop offset="100%" stop-color="#DCE8EE"/></linearGradient>
+  </defs>
+  <g id="analysis_slice_reset_vertical_slice_plane">
+    <path d="M66,68 L160,46 L164.5,50.5 L162.5,166.5 L72.5,190.5 L68,186 Z" fill="url(#analysis_slice_reset_slab_extrude)"/>
+    <path d="M66,68 L160,46 L158,162 L68,186 Z" fill="url(#analysis_slice_reset_plane_glass)" stroke="#B8E6FF" stroke-width="1.5" stroke-opacity="0.88" stroke-linejoin="round"/>
+    <path d="M66.4,92 L134,52.1 L152,47.9 L66.8,116 Z" fill="url(#analysis_slice_reset_plane_sheen)"/>
+    <path d="M75.4,72.8 L150.6,55.2 L149,152.8 L77,172 Z" fill="none" stroke="#D8F4FF" stroke-width="0.95" stroke-opacity="0.44" stroke-linejoin="round"/>
+    <g id="analysis_slice_reset_plane_reticle" fill="none" stroke="#E8F9FF" stroke-linecap="round">
+      <line x1="113" y1="66" x2="113" y2="165" stroke-width="1.25" stroke-opacity="0.56" stroke-dasharray="4.5,3.5"/>
+      <line x1="93" y1="120.2" x2="133" y2="110.8" stroke-width="1.15" stroke-opacity="0.50"/>
+      <circle cx="113" cy="115.5" r="2.2" fill="#E8F9FF" fill-opacity="0.65" stroke="none"/>
+    </g>
+    <path d="M70.8,66.9 L155.2,47.1" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.94" stroke-linecap="round"/>
+    <path d="M66.1,73 L67.9,181" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.86" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_slice_reset_coral_badge">
+    <path d="M158,163.5 L210,163.5 L210,205.5 Q210,213 202.5,213 L165.5,213 Q158,213 158,205.5 Z" fill="url(#analysis_slice_reset_badge_coral_side)"/>
+    <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#analysis_slice_reset_badge_coral_face)" stroke="#FFADB4" stroke-width="0.9" stroke-opacity="0.55"/>
+    <path d="M165.5,156.9 L202.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
+    <g id="analysis_slice_reset_ccw_arrow" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M176.1,191.7 C178.2,193.8 181,195 184,195 C190.2,195 195.2,190 195.2,183.8 C195.2,177.6 190.2,172.6 184,172.6 C180.4,172.6 176.9,174.4 174.8,177.4 M172.1,172.3 L173.4,179.4 L180.6,178.6" stroke="#841E2D" stroke-width="4.0" stroke-opacity="0.65"/>
+      <path d="M176.1,189.9 C178.2,192 181,193.2 184,193.2 C190.2,193.2 195.2,188.2 195.2,182 C195.2,175.8 190.2,170.8 184,170.8 C180.4,170.8 176.9,172.6 174.8,175.6 M172.1,170.5 L173.4,177.6 L180.6,176.8" stroke="url(#analysis_slice_reset_glyph_pearl)" stroke-width="3.5"/>
+    </g>
+  </g>
+</svg>

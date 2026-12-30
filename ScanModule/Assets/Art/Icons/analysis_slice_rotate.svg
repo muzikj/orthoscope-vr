@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_slice_rotate_slab_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5A7A"/><stop offset="100%" stop-color="#052236"/></linearGradient>
+    <linearGradient id="analysis_slice_rotate_plane_glass" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#E6F7FF" stop-opacity="0.56"/><stop offset="42%" stop-color="#78C8FF" stop-opacity="0.36"/><stop offset="80%" stop-color="#268CE0" stop-opacity="0.28"/><stop offset="100%" stop-color="#0E4D82" stop-opacity="0.38"/></linearGradient>
+    <linearGradient id="analysis_slice_rotate_plane_sheen" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/><stop offset="55%" stop-color="#B8ECFF" stop-opacity="0.08"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="analysis_slice_rotate_ribbon_back" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#5CE3F5" stop-opacity="0.46"/><stop offset="50%" stop-color="#DDFBFF" stop-opacity="0.34"/><stop offset="100%" stop-color="#1EB8D2" stop-opacity="0.24"/></linearGradient>
+    <linearGradient id="analysis_slice_rotate_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_slice_rotate_ribbon_front" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#E6F8FC"/><stop offset="78%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="analysis_slice_rotate_diamond_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E28"/><stop offset="100%" stop-color="#052611"/></linearGradient>
+    <linearGradient id="analysis_slice_rotate_diamond_emerald" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EAFFF0"/><stop offset="36%" stop-color="#7CF29C"/><stop offset="74%" stop-color="#2DC258"/><stop offset="100%" stop-color="#147C34"/></linearGradient>
+  </defs>
+  <g id="analysis_slice_rotate_yaw_ribbon_back">
+    <path d="M56,159 C56,146 88,139 128,139 C156,139 177,143 187,149.5 Q190,151.5 188,154.5 Q186,157 183,155.5 C173,150 153,147 128,147 C88,147 56,155 56,169 Z" fill="url(#analysis_slice_rotate_ribbon_back)" stroke="#9CF5FF" stroke-width="0.95" stroke-opacity="0.54"/>
+    <path d="M66,151 C82,143 104,140 128,140 C152,140 171,143 183,148.5" fill="none" stroke="#C8FAFF" stroke-width="1.05" stroke-opacity="0.52" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_slice_rotate_occlusal_axis_poles" fill="none" stroke-linecap="round">
+    <line x1="128" y1="44" x2="128" y2="65" stroke="#062B38" stroke-width="4.0" stroke-opacity="0.48"/>
+    <line x1="128" y1="44" x2="128" y2="65" stroke="#CCF9FF" stroke-width="2.4"/>
+    <circle cx="128" cy="44" r="3.5" fill="#FFFFFF" stroke="#5BE2F5" stroke-width="1.1"/>
+    <line x1="128" y1="172" x2="128" y2="210" stroke="#062B38" stroke-width="4.0" stroke-opacity="0.48"/>
+    <line x1="128" y1="172" x2="128" y2="210" stroke="#8EF4FF" stroke-width="2.3" stroke-opacity="0.88"/>
+  </g>
+  <g id="analysis_slice_rotate_vertical_slice_plane">
+    <path d="M99,74 L157,56 L161.5,60.5 L159.5,166.5 L105.5,186.5 L101,182 Z" fill="url(#analysis_slice_rotate_slab_extrude)"/>
+    <path d="M99,74 L157,56 L155,162 L101,182 Z" fill="url(#analysis_slice_rotate_plane_glass)" stroke="#B8E6FF" stroke-width="1.5" stroke-opacity="0.88" stroke-linejoin="round"/>
+    <path d="M99.4,94 L136,62.5 L150,58.2 L99.8,116 Z" fill="url(#analysis_slice_rotate_plane_sheen)"/>
+    <path d="M105.5,79.5 L150.5,65.5 L149,154.5 L107,171 Z" fill="none" stroke="#D8F4FF" stroke-width="0.95" stroke-opacity="0.44" stroke-linejoin="round"/>
+    <line x1="128" y1="69" x2="128" y2="167" fill="none" stroke="#E8F9FF" stroke-width="1.4" stroke-opacity="0.72" stroke-dasharray="4.5,3.5" stroke-linecap="round"/>
+    <path d="M103.8,72.5 L152.2,57.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.94" stroke-linecap="round"/>
+    <path d="M99.1,79 L100.9,177" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.86" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_slice_rotate_emerald_handle">
+    <path d="M126.4,113.1 Q128,111.5 129.6,113.1 L138.4,121.9 Q140,123.5 138.4,125.1 L129.6,133.9 Q128,135.5 126.4,133.9 L117.6,125.1 Q116,123.5 117.6,121.9 Z" fill="url(#analysis_slice_rotate_diamond_extrude)"/>
+    <path d="M126.4,108.6 Q128,107 129.6,108.6 L138.4,117.4 Q140,119 138.4,120.6 L129.6,129.4 Q128,131 126.4,129.4 L117.6,120.6 Q116,119 117.6,117.4 Z" fill="url(#analysis_slice_rotate_diamond_emerald)" stroke="#D4FFE0" stroke-width="1.1" stroke-opacity="0.90"/>
+    <path d="M127.2,113.6 Q128,112.8 128.8,113.6 L133.4,118.2 Q134.2,119 133.4,119.8 L128.8,124.4 Q128,125.2 127.2,124.4 L122.6,119.8 Q121.8,119 122.6,118.2 Z" fill="#FFFFFF" fill-opacity="0.28"/>
+    <path d="M119.4,115.7 L128,107.8 L136.6,115.7" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.94" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="analysis_slice_rotate_yaw_ribbon_front">
+    <path d="M56,163.8 C56,176.8 88,184.8 128,184.8 C146,184.8 162,182.8 172.5,179.3 L169.5,173.6 Q168.2,171.1 171,171.1 L196,171.6 Q199,171.7 197.3,174.2 L182.2,196.4 Q180.6,198.8 179.4,196.2 L176.2,189.2 C163,193.2 146,195.3 128,195.3 C88,195.3 56,186.8 56,173.8 Z" fill="url(#analysis_slice_rotate_teal_extrude)"/>
+    <path d="M56,159 C56,172 88,180 128,180 C146,180 162,178 172.5,174.5 L169.5,168.8 Q168.2,166.3 171,166.3 L196,166.8 Q199,166.9 197.3,169.4 L182.2,191.6 Q180.6,194 179.4,191.4 L176.2,184.4 C163,188.4 146,190.5 128,190.5 C88,190.5 56,182 56,169 Z" fill="url(#analysis_slice_rotate_ribbon_front)" stroke="#C8FAFF" stroke-width="0.95" stroke-opacity="0.78" stroke-linejoin="round"/>
+    <path d="M60,167.5 C73,176.5 98,180.8 128,180.8 C144,180.8 159,179.2 170,176 M172.5,167.1 L194.5,167.5" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-opacity="0.94" stroke-linecap="round"/>
+  </g>
+</svg>

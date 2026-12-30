@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_dist_polyline_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_dist_polyline_rod_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#E6F8FC"/><stop offset="80%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="analysis_dist_polyline_sphere_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4C72"/><stop offset="100%" stop-color="#041E32"/></linearGradient>
+    <linearGradient id="analysis_dist_polyline_node_cobalt" x1="18%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="28%" stop-color="#B0E2FF"/><stop offset="66%" stop-color="#3C9DF0"/><stop offset="100%" stop-color="#165CAD"/></linearGradient>
+    <linearGradient id="analysis_dist_polyline_diamond_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E28"/><stop offset="100%" stop-color="#052611"/></linearGradient>
+    <linearGradient id="analysis_dist_polyline_diamond_emerald" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EAFFF0"/><stop offset="36%" stop-color="#7CF29C"/><stop offset="74%" stop-color="#2DC258"/><stop offset="100%" stop-color="#147C34"/></linearGradient>
+  </defs>
+  <g id="analysis_dist_polyline_segment_ticks" fill="none" stroke-linecap="round">
+    <line x1="70.5" y1="132.8" x2="89.5" y2="141.6" stroke="#062B38" stroke-width="2.4" stroke-opacity="0.45"/>
+    <line x1="70.5" y1="130.6" x2="89.5" y2="139.4" stroke="#9DF6FF" stroke-width="2.0" stroke-opacity="0.76"/>
+    <line x1="126.3" y1="122.5" x2="108.7" y2="133.9" stroke="#062B38" stroke-width="2.4" stroke-opacity="0.45"/>
+    <line x1="126.3" y1="120.3" x2="108.7" y2="131.7" stroke="#9DF6FF" stroke-width="2.0" stroke-opacity="0.76"/>
+    <line x1="152.9" y1="117.2" x2="170.1" y2="129.2" stroke="#062B38" stroke-width="2.4" stroke-opacity="0.45"/>
+    <line x1="152.9" y1="115" x2="170.1" y2="127" stroke="#9DF6FF" stroke-width="2.0" stroke-opacity="0.76"/>
+  </g>
+  <g id="analysis_dist_polyline_snap_halo">
+    <circle cx="186" cy="86" r="25.5" fill="none" stroke="#88F5A6" stroke-width="1.2" stroke-opacity="0.34" stroke-dasharray="5,3.5"/>
+    <circle cx="186" cy="86" r="20.5" fill="#48DC72" fill-opacity="0.14" stroke="#88F5A6" stroke-width="1.3" stroke-opacity="0.62"/>
+  </g>
+  <g id="analysis_dist_polyline_polyline_rods">
+    <path d="M66.5,181.1 L102.5,103.1 C103.7,100.6 102.6,97.6 100.1,96.5 C97.6,95.3 94.6,96.4 93.5,98.9 L57.5,176.9 C56.3,179.4 57.4,182.4 59.9,183.5 C62.4,184.7 65.4,183.6 66.5,181.1 Z" fill="url(#analysis_dist_polyline_teal_extrude)"/>
+    <path d="M93.8,103.7 L132.8,163.7 C134.3,166 137.4,166.7 139.7,165.2 C142,163.7 142.7,160.6 141.2,158.3 L102.2,98.3 C100.7,96 97.6,95.3 95.3,96.8 C93,98.3 92.3,101.4 93.8,103.7 Z" fill="url(#analysis_dist_polyline_teal_extrude)"/>
+    <path d="M141.1,163.9 L190.1,93.9 C191.7,91.6 191.1,88.5 188.9,86.9 C186.6,85.3 183.5,85.9 181.9,88.1 L132.9,158.1 C131.3,160.4 131.9,163.5 134.1,165.1 C136.4,166.7 139.5,166.1 141.1,163.9 Z" fill="url(#analysis_dist_polyline_teal_extrude)"/>
+    <path d="M66.5,176.1 L102.5,98.1 C103.7,95.6 102.6,92.6 100.1,91.5 C97.6,90.3 94.6,91.4 93.5,93.9 L57.5,171.9 C56.3,174.4 57.4,177.4 59.9,178.5 C62.4,179.7 65.4,178.6 66.5,176.1 Z" fill="url(#analysis_dist_polyline_rod_pearl)" stroke="#C8FAFF" stroke-width="0.85" stroke-opacity="0.68"/>
+    <path d="M93.8,98.7 L132.8,158.7 C134.3,161 137.4,161.7 139.7,160.2 C142,158.7 142.7,155.6 141.2,153.3 L102.2,93.3 C100.7,91 97.6,90.3 95.3,91.8 C93,93.3 92.3,96.4 93.8,98.7 Z" fill="url(#analysis_dist_polyline_rod_pearl)" stroke="#C8FAFF" stroke-width="0.85" stroke-opacity="0.68"/>
+    <path d="M141.1,158.9 L190.1,88.9 C191.7,86.6 191.1,83.5 188.9,81.9 C186.6,80.3 183.5,80.9 181.9,83.1 L132.9,153.1 C131.3,155.4 131.9,158.5 134.1,160.1 C136.4,161.7 139.5,161.1 141.1,158.9 Z" fill="url(#analysis_dist_polyline_rod_pearl)" stroke="#C8FAFF" stroke-width="0.85" stroke-opacity="0.68"/>
+    <path d="M64.9,158.8 L88.4,108.1" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.92" stroke-linecap="round"/>
+    <path d="M109.3,106.6 L131.9,141.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.92" stroke-linecap="round"/>
+    <path d="M142.6,141.6 L174.4,96.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.92" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_dist_polyline_chain_spheres">
+    <circle cx="62" cy="179" r="13.5" fill="url(#analysis_dist_polyline_sphere_extrude)"/>
+    <circle cx="62" cy="174" r="13.5" fill="url(#analysis_dist_polyline_node_cobalt)" stroke="#D8F3FF" stroke-width="1.25" stroke-opacity="0.88"/>
+    <path d="M53.2,171.5 Q54.6,166.6 59.5,165.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.90" stroke-linecap="round"/>
+    <circle cx="57.4" cy="169.4" r="1.5" fill="#FFFFFF" fill-opacity="0.72"/>
+    <path d="M71.6,178.3 Q69.7,182.6 65.3,184" fill="none" stroke="#8CE4FF" stroke-width="1.1" stroke-opacity="0.48" stroke-linecap="round"/>
+    <circle cx="98" cy="101" r="13.5" fill="url(#analysis_dist_polyline_sphere_extrude)"/>
+    <circle cx="98" cy="96" r="13.5" fill="url(#analysis_dist_polyline_node_cobalt)" stroke="#D8F3FF" stroke-width="1.25" stroke-opacity="0.88"/>
+    <path d="M89.2,93.5 Q90.6,88.6 95.5,87.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.90" stroke-linecap="round"/>
+    <circle cx="93.4" cy="91.4" r="1.5" fill="#FFFFFF" fill-opacity="0.72"/>
+    <path d="M107.6,100.3 Q105.7,104.6 101.3,106" fill="none" stroke="#8CE4FF" stroke-width="1.1" stroke-opacity="0.48" stroke-linecap="round"/>
+    <circle cx="137" cy="161" r="13.5" fill="url(#analysis_dist_polyline_sphere_extrude)"/>
+    <circle cx="137" cy="156" r="13.5" fill="url(#analysis_dist_polyline_node_cobalt)" stroke="#D8F3FF" stroke-width="1.25" stroke-opacity="0.88"/>
+    <path d="M128.2,153.5 Q129.6,148.6 134.5,147.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.90" stroke-linecap="round"/>
+    <circle cx="132.4" cy="151.4" r="1.5" fill="#FFFFFF" fill-opacity="0.72"/>
+    <path d="M146.6,160.3 Q144.7,164.6 140.3,166" fill="none" stroke="#8CE4FF" stroke-width="1.1" stroke-opacity="0.48" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_dist_polyline_terminal_diamond">
+    <path d="M183.9,75.6 Q186,73.5 188.1,75.6 L201.4,88.9 Q203.5,91 201.4,93.1 L188.1,106.4 Q186,108.5 183.9,106.4 L170.6,93.1 Q168.5,91 170.6,88.9 Z" fill="url(#analysis_dist_polyline_diamond_extrude)"/>
+    <path d="M183.9,70.6 Q186,68.5 188.1,70.6 L201.4,83.9 Q203.5,86 201.4,88.1 L188.1,101.4 Q186,103.5 183.9,101.4 L170.6,88.1 Q168.5,86 170.6,83.9 Z" fill="url(#analysis_dist_polyline_diamond_emerald)" stroke="#D4FFE0" stroke-width="1.15" stroke-opacity="0.90"/>
+    <path d="M185,78.2 Q186,77.2 187,78.2 L193.8,85 Q194.8,86 193.8,87 L187,93.8 Q186,94.8 185,93.8 L178.2,87 Q177.2,86 178.2,85 Z" fill="#FFFFFF" fill-opacity="0.28"/>
+    <path d="M173.4,81.1 L186,69.5 L198.6,81.1" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.94" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_stop_tool_plinth_base" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0A4758"/><stop offset="50%" stop-color="#157890"/><stop offset="100%" stop-color="#073240"/></linearGradient>
+    <linearGradient id="analysis_stop_tool_plinth_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.32"/><stop offset="52%" stop-color="#4ADCF0" stop-opacity="0.18"/><stop offset="100%" stop-color="#0C5D72" stop-opacity="0.36"/></linearGradient>
+    <linearGradient id="analysis_stop_tool_inner_ring" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8EF4FF" stop-opacity="0.30"/><stop offset="100%" stop-color="#0D6378" stop-opacity="0.14"/></linearGradient>
+    <linearGradient id="analysis_stop_tool_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_stop_tool_cursor_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#E6F8FC"/><stop offset="80%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+  </defs>
+  <g id="analysis_stop_tool_standby_disc">
+    <ellipse cx="128" cy="145.5" rx="74" ry="54" fill="url(#analysis_stop_tool_plinth_base)"/>
+    <ellipse cx="128" cy="138" rx="74" ry="54" fill="url(#analysis_stop_tool_plinth_glass)" stroke="#93F4FF" stroke-width="1.2" stroke-opacity="0.60"/>
+    <ellipse cx="128" cy="138" rx="46" ry="33.5" fill="url(#analysis_stop_tool_inner_ring)" stroke="#88F2FF" stroke-width="1.05" stroke-opacity="0.48"/>
+    <path d="M68.2,107.6 C86,87.5 110,85 128,85 C146,85 170,87.5 187.8,107.6" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.88" stroke-linecap="round"/>
+    <g id="analysis_stop_tool_cardinal_ticks" fill="none" stroke="#CCF9FF" stroke-width="1.8" stroke-opacity="0.72" stroke-linecap="round">
+      <line x1="60" y1="138" x2="72" y2="138"/>
+      <line x1="184" y1="138" x2="196" y2="138"/>
+      <line x1="128" y1="89" x2="128" y2="98"/>
+      <line x1="128" y1="178" x2="128" y2="187"/>
+    </g>
+  </g>
+  <g id="analysis_stop_tool_vr_cursor">
+    <path d="M100.2,66.5 Q100,60 104.6,64.3 L169.2,124.5 Q174.2,129.1 167.8,129.8 L142,132.5 L156.6,164.5 Q159.2,170.2 153.6,172.8 L145.8,176.4 Q140.4,178.8 138,173.5 L124.5,140.5 L107.2,156.9 Q102.6,161.3 102.5,154.8 Z" fill="#052430" fill-opacity="0.40"/>
+    <path d="M98.7,62.5 Q98.5,56 103.1,60.3 L167.7,120.5 Q172.7,125.1 166.3,125.8 L140.5,128.5 L155.1,160.5 Q157.7,166.2 152.1,168.8 L144.3,172.4 Q138.9,174.8 136.5,169.5 L123,136.5 L105.7,152.9 Q101.1,157.3 101,150.8 Z" fill="url(#analysis_stop_tool_teal_extrude)"/>
+    <path d="M97.2,56.5 Q97,50 101.6,54.3 L166.2,114.5 Q171.2,119.1 164.8,119.8 L139,122.5 L153.6,154.5 Q156.2,160.2 150.6,162.8 L142.8,166.4 Q137.4,168.8 135,163.5 L121.5,130.5 L104.2,146.9 Q99.6,151.3 99.5,144.8 Z" fill="url(#analysis_stop_tool_cursor_pearl)" stroke="#D8FAFF" stroke-width="1.05" stroke-opacity="0.82" stroke-linejoin="round"/>
+    <path d="M98.2,60 L100.2,142 M103.2,57.2 L163.5,113.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-opacity="0.95" stroke-linecap="round"/>
+    <line x1="102.5" y1="64" x2="128.5" y2="124" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.34" stroke-linecap="round"/>
+  </g>
+</svg>

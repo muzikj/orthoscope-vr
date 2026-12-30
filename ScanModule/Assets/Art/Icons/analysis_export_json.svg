@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_export_json_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_export_json_doc_glass" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#1E8BA3" stop-opacity="0.76"/><stop offset="52%" stop-color="#0E586D" stop-opacity="0.84"/><stop offset="100%" stop-color="#062B38" stop-opacity="0.92"/></linearGradient>
+    <linearGradient id="analysis_export_json_doc_sheen" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.28"/><stop offset="65%" stop-color="#7EEBF8" stop-opacity="0.06"/><stop offset="100%" stop-color="#062B38" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="analysis_export_json_flap_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#DDF7FC"/><stop offset="100%" stop-color="#6AE8F8"/></linearGradient>
+    <linearGradient id="analysis_export_json_glyph_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="46%" stop-color="#E6F8FC"/><stop offset="84%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="analysis_export_json_bar_cyan" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#DDF8FC" stop-opacity="0.85"/><stop offset="100%" stop-color="#5CE3F5" stop-opacity="0.55"/></linearGradient>
+    <linearGradient id="analysis_export_json_badge_side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D5E74"/><stop offset="100%" stop-color="#04232E"/></linearGradient>
+    <linearGradient id="analysis_export_json_badge_face" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#60E6F7"/><stop offset="48%" stop-color="#1CA9C3"/><stop offset="100%" stop-color="#0D5E73"/></linearGradient>
+    <linearGradient id="analysis_export_json_badge_glyph" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#EEF9FC"/><stop offset="100%" stop-color="#CBE7F0"/></linearGradient>
+  </defs>
+  <g id="analysis_export_json_document_card">
+    <path d="M68,49.5 L146,49.5 L174,77.5 L174,187.5 Q174,197.5 164,197.5 L68,197.5 Q58,197.5 58,187.5 L58,59.5 Q58,49.5 68,49.5 Z" fill="url(#analysis_export_json_teal_extrude)"/>
+    <path d="M68,44 L146,44 L174,72 L174,182 Q174,192 164,192 L68,192 Q58,192 58,182 L58,54 Q58,44 68,44 Z" fill="url(#analysis_export_json_doc_glass)" stroke="#9CF5FF" stroke-width="1.2" stroke-opacity="0.74" stroke-linejoin="round"/>
+    <path d="M68,45 L136,45 L59,122 L59,54 Q59,45 68,45 Z" fill="url(#analysis_export_json_doc_sheen)"/>
+    <path d="M68,45.2 L143,45.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.94" stroke-linecap="round"/>
+    <path d="M146,47.5 L146,68.5 Q146,75.5 153,75.5 L174,75.5 Z" fill="#052430" fill-opacity="0.54"/>
+    <path d="M146,44 L146,65 Q146,72 153,72 L174,72 Z" fill="url(#analysis_export_json_flap_pearl)" stroke="#C8FAFF" stroke-width="0.95" stroke-opacity="0.80" stroke-linejoin="round"/>
+    <path d="M148,46 L171,69" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.88" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_export_json_braces_and_data">
+    <g id="analysis_export_json_data_rows" stroke-linecap="round">
+      <circle cx="100.5" cy="108" r="3.3" fill="#5CB8FF"/>
+      <line x1="108.5" y1="108" x2="128" y2="108" stroke="url(#analysis_export_json_bar_cyan)" stroke-width="4.0"/>
+      <circle cx="100.5" cy="121" r="3.3" fill="#F7CA44"/>
+      <line x1="108.5" y1="121" x2="123.5" y2="121" stroke="url(#analysis_export_json_bar_cyan)" stroke-width="4.0"/>
+      <circle cx="100.5" cy="134" r="3.3" fill="#5CE888"/>
+      <line x1="108.5" y1="134" x2="129" y2="134" stroke="url(#analysis_export_json_bar_cyan)" stroke-width="4.0"/>
+    </g>
+    <g id="analysis_export_json_curly_braces" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M93,91.8 C87,91.8 85,95.3 85,100.8 L85,114.8 C85,120.3 82.5,123.8 77,123.8 C82.5,123.8 85,127.3 85,132.8 L85,146.8 C85,152.3 87,155.8 93,155.8 M135,91.8 C141,91.8 143,95.3 143,100.8 L143,114.8 C143,120.3 145.5,123.8 151,123.8 C145.5,123.8 143,127.3 143,132.8 L143,146.8 C143,152.3 141,155.8 135,155.8" stroke="#041A26" stroke-width="6.4" stroke-opacity="0.72"/>
+      <path d="M93,89 C87,89 85,92.5 85,98 L85,112 C85,117.5 82.5,121 77,121 C82.5,121 85,124.5 85,130 L85,144 C85,149.5 87,153 93,153 M135,89 C141,89 143,92.5 143,98 L143,112 C143,117.5 145.5,121 151,121 C145.5,121 143,124.5 143,130 L143,144 C143,149.5 141,153 135,153" stroke="url(#analysis_export_json_glyph_pearl)" stroke-width="5.6"/>
+    </g>
+  </g>
+  <g id="analysis_export_json_export_badge">
+    <path d="M158,163.5 L210,163.5 L210,205.5 Q210,213 202.5,213 L165.5,213 Q158,213 158,205.5 Z" fill="url(#analysis_export_json_badge_side)"/>
+    <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#analysis_export_json_badge_face)" stroke="#C8FAFF" stroke-width="1.0" stroke-opacity="0.80"/>
+    <path d="M165.5,156.9 L202.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.94" stroke-linecap="round"/>
+    <g id="analysis_export_json_outward_arrow" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M174.5,193.3 L193.5,174.3 M181.5,174.3 L193.5,174.3 L193.5,186.3" stroke="#062B38" stroke-width="4.4" stroke-opacity="0.52"/>
+      <path d="M174.5,191.5 L193.5,172.5 M181.5,172.5 L193.5,172.5 L193.5,184.5" stroke="url(#analysis_export_json_badge_glyph)" stroke-width="4.0"/>
+    </g>
+  </g>
+</svg>

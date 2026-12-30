@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_wala_clear_gum_extrude" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#073544"/><stop offset="50%" stop-color="#0E5A6E"/><stop offset="100%" stop-color="#041F2A"/></linearGradient>
+    <linearGradient id="analysis_wala_clear_gum_upper" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#38C6DE"/><stop offset="50%" stop-color="#157A91"/><stop offset="100%" stop-color="#083F50"/></linearGradient>
+    <linearGradient id="analysis_wala_clear_gum_lower" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#2BB5CE"/><stop offset="52%" stop-color="#137086"/><stop offset="100%" stop-color="#073848"/></linearGradient>
+    <linearGradient id="analysis_wala_clear_gum_sulcus" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#05212C"/><stop offset="100%" stop-color="#0C4C5E"/></linearGradient>
+    <linearGradient id="analysis_wala_clear_crown_ext" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5C70"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_wala_clear_crown_pearl" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="46%" stop-color="#EFF8FB"/><stop offset="82%" stop-color="#CFE6EE"/><stop offset="100%" stop-color="#A6CBD8"/></linearGradient>
+    <linearGradient id="analysis_wala_clear_badge_coral_side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8C2232"/><stop offset="100%" stop-color="#5C1320"/></linearGradient>
+    <linearGradient id="analysis_wala_clear_badge_coral_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#F2646D"/><stop offset="100%" stop-color="#C43747"/></linearGradient>
+    <linearGradient id="analysis_wala_clear_badge_glyph" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#F2F8FA"/><stop offset="100%" stop-color="#DCE8EE"/></linearGradient>
+  </defs>
+  <g id="analysis_wala_clear_upper_coronal_arch">
+    <path d="M46.4,67.2 C48.8,56.8 52,50.4 56.8,48 Q108,44 159.2,48 C164,50.4 167.2,56.8 169.6,67.2 C165.6,71.2 161.6,71.2 158.4,67.2 C149.6,62.4 140,62.4 134.4,68.8 C127.2,59.2 119.2,55.2 108,55.2 C96.8,55.2 88.8,59.2 81.6,68.8 C76,62.4 66.4,62.4 57.6,67.2 C54.4,71.2 50.4,71.2 46.4,67.2 Z" fill="url(#analysis_wala_clear_gum_extrude)"/>
+    <path d="M49.6,61.6 Q66.4,66.4 82.4,62.4 Q66.4,55.2 49.6,61.6 Z" fill="url(#analysis_wala_clear_gum_sulcus)"/>
+    <path d="M166.4,61.6 Q149.6,66.4 133.6,62.4 Q149.6,55.2 166.4,61.6 Z" fill="url(#analysis_wala_clear_gum_sulcus)"/>
+    <g id="analysis_wala_clear_upper_molars">
+      <path d="M52.4,62.8 C48,70 47.6,80.4 49.6,88.4 C51.2,94.4 54.4,97.2 58.4,96.8 C62.4,96.4 64.8,90.8 68,90.8 C71.2,90.8 74,97.6 78.4,97.2 C83.2,96.8 85.2,86.8 84.4,76.4 C84,70.8 83.2,66.8 82.8,65.2 Q67.6,59.6 52.4,62.8 Z" fill="url(#analysis_wala_clear_crown_ext)"/>
+      <path d="M51.2,59.2 C46.8,66.4 46.4,76.8 48.4,84.8 C50,90.8 53.2,93.6 57.2,93.2 C61.2,92.8 63.6,87.2 66.8,87.2 C70,87.2 72.8,94 77.2,93.6 C82,93.2 84,83.2 83.2,72.8 C82.8,67.2 82,63.2 81.6,61.6 Q66.4,56 51.2,59.2 Z" fill="url(#analysis_wala_clear_crown_pearl)" stroke="#CCF9FF" stroke-width="0.95" stroke-opacity="0.78" stroke-linejoin="round"/>
+      <path d="M66.8,84.8 C66.4,78.4 66.8,72.8 68,68" fill="none" stroke="#8CC2D4" stroke-width="1.15" stroke-opacity="0.40" stroke-linecap="round"/>
+      <path d="M54,65.6 C51.6,72.8 51.6,80 53.6,86.4" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-opacity="0.76" stroke-linecap="round"/>
+      <path d="M166,62.8 C170.4,70 170.8,80.4 168.8,88.4 C167.2,94.4 164,97.2 160,96.8 C156,96.4 153.6,90.8 150.4,90.8 C147.2,90.8 144.4,97.6 140,97.2 C135.2,96.8 133.2,86.8 134,76.4 C134.4,70.8 135.2,66.8 135.6,65.2 Q150.8,59.6 166,62.8 Z" fill="url(#analysis_wala_clear_crown_ext)"/>
+      <path d="M164.8,59.2 C169.2,66.4 169.6,76.8 167.6,84.8 C166,90.8 162.8,93.6 158.8,93.2 C154.8,92.8 152.4,87.2 149.2,87.2 C146,87.2 143.2,94 138.8,93.6 C134,93.2 132,83.2 132.8,72.8 C133.2,67.2 134,63.2 134.4,61.6 Q149.6,56 164.8,59.2 Z" fill="url(#analysis_wala_clear_crown_pearl)" stroke="#CCF9FF" stroke-width="0.95" stroke-opacity="0.78" stroke-linejoin="round"/>
+      <path d="M149.2,84.8 C149.6,78.4 149.2,72.8 148,68" fill="none" stroke="#8CC2D4" stroke-width="1.15" stroke-opacity="0.40" stroke-linecap="round"/>
+      <path d="M137.6,68 C136.4,74.4 136.8,81.6 138.8,87.2" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-opacity="0.70" stroke-linecap="round"/>
+    </g>
+    <g id="analysis_wala_clear_upper_gingiva">
+      <path d="M46.4,63.2 C48.8,52.8 52,46.4 56.8,44 Q108,40 159.2,44 C164,46.4 167.2,52.8 169.6,63.2 C165.6,67.2 161.6,67.2 158.4,63.2 C149.6,58.4 140,58.4 134.4,64.8 C127.2,55.2 119.2,51.2 108,51.2 C96.8,51.2 88.8,55.2 81.6,64.8 C76,58.4 66.4,58.4 57.6,63.2 C54.4,67.2 50.4,67.2 46.4,63.2 Z" fill="url(#analysis_wala_clear_gum_upper)" stroke="#7AEBF8" stroke-width="0.95" stroke-opacity="0.54" stroke-linejoin="round"/>
+      <path d="M58.4,44.2 Q108,41 157.6,44.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.90" stroke-linecap="round"/>
+      <path d="M81.6,65.2 C88.8,56 96.8,52 108,52 C119.2,52 127.2,56 134.4,65.2" fill="none" stroke="#9CF5FF" stroke-width="1.05" stroke-opacity="0.58" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="analysis_wala_clear_lower_coronal_arch">
+    <path d="M54.4,145.2 C47.2,150.8 42,158 42.4,166 C42.8,173.2 48.8,178 58.4,180.4 Q108,183.6 157.6,180.4 C167.2,178 173.2,173.2 173.6,166 C174,158 168.8,150.8 161.6,145.2 C158.4,143.6 155.2,144.4 152,146.8 C143.2,150 133.6,149.2 125.6,146 C120,154.8 115.2,159.6 108,159.6 C100.8,159.6 96,154.8 90.4,146 C82.4,149.2 72.8,150 64,146.8 C60.8,144.4 57.6,143.6 54.4,145.2 Z" fill="url(#analysis_wala_clear_gum_extrude)"/>
+    <path d="M57.6,142.8 Q74.4,138 91.2,142.8 Q74.4,148.4 57.6,142.8 Z" fill="url(#analysis_wala_clear_gum_sulcus)"/>
+    <path d="M158.4,142.8 Q141.6,138 124.8,142.8 Q141.6,148.4 158.4,142.8 Z" fill="url(#analysis_wala_clear_gum_sulcus)"/>
+    <g id="analysis_wala_clear_lower_molars">
+      <path d="M59.6,145.6 C57.6,136.8 58.4,124.8 61.2,118.4 C62.8,114.8 65.6,114 68.8,115.2 C72.8,116.8 74.8,122.8 78,122.8 C81.2,122.8 83.6,117.2 87.2,116 C91.2,114.8 94.4,119.2 94.8,128 C95.2,135.2 93.6,141.6 91.6,145.6 Q75.6,150.4 59.6,145.6 Z" fill="url(#analysis_wala_clear_crown_ext)"/>
+      <path d="M58.4,142 C56.4,133.2 57.2,121.2 60,114.8 C61.6,111.2 64.4,110.4 67.6,111.6 C71.6,113.2 73.6,119.2 76.8,119.2 C80,119.2 82.4,113.6 86,112.4 C90,111.2 93.2,115.6 93.6,124.4 C94,131.6 92.4,138 90.4,142 Q74.4,146.8 58.4,142 Z" fill="url(#analysis_wala_clear_crown_pearl)" stroke="#CCF9FF" stroke-width="0.95" stroke-opacity="0.78" stroke-linejoin="round"/>
+      <path d="M76.8,121.2 C76.4,126.8 76.4,131.6 76.8,135.6" fill="none" stroke="#8CC2D4" stroke-width="1.1" stroke-opacity="0.38" stroke-linecap="round"/>
+      <path d="M62.8,118.8 C61.2,125.2 61.2,131.6 62.8,137.2" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.74" stroke-linecap="round"/>
+      <path d="M158.8,145.6 C160.8,136.8 160,124.8 157.2,118.4 C155.6,114.8 152.8,114 149.6,115.2 C145.6,116.8 143.6,122.8 140.4,122.8 C137.2,122.8 134.8,117.2 131.2,116 C127.2,114.8 124,119.2 123.6,128 C123.2,135.2 124.8,141.6 126.8,145.6 Q142.8,150.4 158.8,145.6 Z" fill="url(#analysis_wala_clear_crown_ext)"/>
+      <path d="M157.6,142 C159.6,133.2 158.8,121.2 156,114.8 C154.4,111.2 151.6,110.4 148.4,111.6 C144.4,113.2 142.4,119.2 139.2,119.2 C136,119.2 133.6,113.6 130,112.4 C126,111.2 122.8,115.6 122.4,124.4 C122,131.6 123.6,138 125.6,142 Q141.6,146.8 157.6,142 Z" fill="url(#analysis_wala_clear_crown_pearl)" stroke="#CCF9FF" stroke-width="0.95" stroke-opacity="0.78" stroke-linejoin="round"/>
+      <path d="M139.2,121.2 C139.6,126.8 139.6,131.6 139.2,135.6" fill="none" stroke="#8CC2D4" stroke-width="1.1" stroke-opacity="0.38" stroke-linecap="round"/>
+      <path d="M128.4,119.6 C127.2,126 127.6,132.4 129.2,137.2" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.68" stroke-linecap="round"/>
+    </g>
+    <g id="analysis_wala_clear_lower_gingiva_wala">
+      <path d="M54.4,141.2 C47.2,146.8 42,154 42.4,162 C42.8,169.2 48.8,174 58.4,176.4 Q108,179.6 157.6,176.4 C167.2,174 173.2,169.2 173.6,162 C174,154 168.8,146.8 161.6,141.2 C158.4,139.6 155.2,140.4 152,142.8 C143.2,146 133.6,145.2 125.6,142 C120,150.8 115.2,155.6 108,155.6 C100.8,155.6 96,150.8 90.4,142 C82.4,145.2 72.8,146 64,142.8 C60.8,140.4 57.6,139.6 54.4,141.2 Z" fill="url(#analysis_wala_clear_gum_lower)" stroke="#7AEBF8" stroke-width="0.95" stroke-opacity="0.54" stroke-linejoin="round"/>
+      <path d="M50.4,147.6 C44,153.2 43.2,160.4 46.4,167.6 M165.6,147.6 C170.2,151.4 172.2,154.2 172.6,155.2" fill="none" stroke="#9CF5FF" stroke-width="1.2" stroke-opacity="0.66" stroke-linecap="round"/>
+      <path d="M91.2,143.2 C96.4,151.6 101.2,156 108,156 C114.8,156 119.6,151.6 124.8,143.2" fill="none" stroke="#9CF5FF" stroke-width="1.0" stroke-opacity="0.50" stroke-linecap="round"/>
+      <path d="M61.6,175.6 Q108,178.6 154,175.8" fill="none" stroke="#6CE9F8" stroke-width="1.0" stroke-opacity="0.46" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="analysis_wala_clear_muted_width_cue" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="70.5" y1="105.8" x2="145.5" y2="105.8" stroke="#062B38" stroke-width="3.2" stroke-opacity="0.36" stroke-dasharray="7,6.6"/>
+    <path d="M72.5,100.3 L66,105.8 L72.5,111.3 M143.5,100.3 L150,105.8 L143.5,111.3" stroke="#062B38" stroke-width="3.2" stroke-opacity="0.36"/>
+    <line x1="70.5" y1="104" x2="145.5" y2="104" stroke="#8ADFF0" stroke-width="2.8" stroke-opacity="0.48" stroke-dasharray="7,6.6"/>
+    <path d="M72.5,98.5 L66,104 L72.5,109.5 M143.5,98.5 L150,104 L143.5,109.5" stroke="#8ADFF0" stroke-width="2.8" stroke-opacity="0.48"/>
+  </g>
+  <g id="analysis_wala_clear_coral_badge">
+    <path d="M158,163.5 L210,163.5 L210,205.5 Q210,213 202.5,213 L165.5,213 Q158,213 158,205.5 Z" fill="url(#analysis_wala_clear_badge_coral_side)"/>
+    <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#analysis_wala_clear_badge_coral_face)" stroke="#FFADB4" stroke-width="0.9" stroke-opacity="0.55"/>
+    <path d="M165.5,156.9 L202.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
+    <g id="analysis_wala_clear_cross_glyph" fill="none" stroke-linecap="round">
+      <path d="M173.5,173.5 L194.5,194.5 M194.5,173.5 L173.5,194.5" stroke="#841E2D" stroke-width="5.6" stroke-opacity="0.65"/>
+      <path d="M173.5,171.5 L194.5,192.5 M194.5,171.5 L173.5,192.5" stroke="url(#analysis_wala_clear_badge_glyph)" stroke-width="5.0"/>
+    </g>
+  </g>
+</svg>

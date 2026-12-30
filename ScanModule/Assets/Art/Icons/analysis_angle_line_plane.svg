@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_angle_line_plane_plane_tint" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0C5063" stop-opacity="0.34"/><stop offset="100%" stop-color="#041F2A" stop-opacity="0.46"/></linearGradient>
+    <linearGradient id="analysis_angle_line_plane_plane_wall_l" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0E5A6E"/><stop offset="55%" stop-color="#18849C"/><stop offset="100%" stop-color="#0C5266"/></linearGradient>
+    <linearGradient id="analysis_angle_line_plane_plane_wall_r" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4B5C"/><stop offset="100%" stop-color="#041F2A"/></linearGradient>
+    <linearGradient id="analysis_angle_line_plane_plane_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.36"/><stop offset="50%" stop-color="#4ADCF0" stop-opacity="0.20"/><stop offset="100%" stop-color="#0C5D72" stop-opacity="0.40"/></linearGradient>
+    <linearGradient id="analysis_angle_line_plane_shadow_rod" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A8F6FF" stop-opacity="0.62"/><stop offset="100%" stop-color="#38CCE2" stop-opacity="0.40"/></linearGradient>
+    <linearGradient id="analysis_angle_line_plane_sector_amber" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFF0A8" stop-opacity="0.48"/><stop offset="55%" stop-color="#F7CA44" stop-opacity="0.28"/><stop offset="100%" stop-color="#D69212" stop-opacity="0.16"/></linearGradient>
+    <linearGradient id="analysis_angle_line_plane_arc_amber" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFF4B8"/><stop offset="48%" stop-color="#F7CA44"/><stop offset="100%" stop-color="#D69212"/></linearGradient>
+    <linearGradient id="analysis_angle_line_plane_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_angle_line_plane_rod_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#E6F8FC"/><stop offset="80%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="analysis_angle_line_plane_sphere_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#784808"/><stop offset="100%" stop-color="#331C03"/></linearGradient>
+    <linearGradient id="analysis_angle_line_plane_node_amber" x1="18%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="26%" stop-color="#FFF0A8"/><stop offset="66%" stop-color="#F5BD38"/><stop offset="100%" stop-color="#C27B0E"/></linearGradient>
+  </defs>
+  <g id="analysis_angle_line_plane_tilted_reference_plane">
+    <path d="M47.9,172.2 L158.4,200.5 L207.9,158.6 L207.3,164.8 L158.1,208.7 L48.6,179.1 Z" fill="#05232E"/>
+    <path d="M47.9,172.2 L158.4,200.5 L158.1,208.7 L48.6,179.1 Z" fill="url(#analysis_angle_line_plane_plane_wall_l)"/>
+    <path d="M158.4,200.5 L207.9,158.6 L207.3,164.8 L158.1,208.7 Z" fill="url(#analysis_angle_line_plane_plane_wall_r)"/>
+    <path d="M116.4,142.9 L207.9,158.6 L158.4,200.5 L47.9,172.2 Z" fill="url(#analysis_angle_line_plane_plane_tint)"/>
+    <path d="M116.4,142.9 L207.9,158.6 L158.4,200.5 L47.9,172.2 Z" fill="url(#analysis_angle_line_plane_plane_glass)" stroke="#98F4FF" stroke-width="1.25" stroke-opacity="0.74" stroke-linejoin="round"/>
+    <g id="analysis_angle_line_plane_plane_cad_axes" fill="none" stroke="#8EF4FF" stroke-width="1.0" stroke-opacity="0.30" stroke-linecap="round">
+      <line x1="92.2" y1="156.7" x2="179.5" y2="174.6"/>
+      <line x1="155.7" y1="151.8" x2="102.7" y2="182"/>
+    </g>
+    <path d="M120.9,143.6 L203.3,157.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.88" stroke-linecap="round"/>
+    <path d="M111.6,144.9 L52.7,170.2" fill="none" stroke="#E6FCFF" stroke-width="1.35" stroke-opacity="0.76" stroke-linecap="round"/>
+    <path d="M53.4,173.6 L152.8,199.1" fill="none" stroke="#B8F7FF" stroke-width="1.2" stroke-opacity="0.68" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_angle_line_plane_projected_shadow_and_drop">
+    <path d="M109.7,164.3 C108.5,164.9 106.7,165.5 104.8,165.9 C102.9,166.3 100.4,166.6 98.3,166.7 C96.1,166.8 93.6,166.7 91.6,166.5 C89.6,166.3 87.7,165.8 86.3,165.3 C84.9,164.8 83.9,164.1 83.4,163.4 C83,162.8 83,162 83.5,161.3 C84,160.6 85,159.9 86.3,159.3 C87.6,158.7 89.4,158.2 91.3,157.8 C93.1,157.5 95.3,157.2 97.3,157.1 C99.4,157 101.6,157.1 103.5,157.3 C105.3,157.5 107.2,157.9 108.6,158.3 C109.9,158.8 111.1,159.4 111.7,160.1 C112.3,160.7 112.5,161.5 112.2,162.2 C111.8,162.9 111,163.6 109.7,164.3 Z" fill="#F7CA44" fill-opacity="0.20" stroke="#FFE078" stroke-width="1.15" stroke-opacity="0.68"/>
+    <path d="M181.9,172.7 C181.1,173.3 179.6,174 177.9,174.3 C176.2,174.7 173.9,174.9 171.8,174.9 C169.7,174.9 167.2,174.6 165.3,174.2 C163.4,173.9 161.6,173.2 160.5,172.5 C159.3,171.9 158.6,171.1 158.4,170.3 C158.3,169.6 158.8,168.8 159.7,168.2 C160.6,167.6 162.1,167.1 163.7,166.7 C165.4,166.4 167.5,166.2 169.5,166.2 C171.5,166.2 173.7,166.4 175.6,166.8 C177.4,167.1 179.2,167.7 180.4,168.3 C181.6,168.9 182.5,169.8 182.8,170.5 C183,171.2 182.7,172 181.9,172.7 Z" fill="#5BE2F5" fill-opacity="0.22" stroke="#9DF6FF" stroke-width="1.15" stroke-opacity="0.72"/>
+    <path d="M97.4,164.7 L170.2,173.4 C171.9,173.6 173.4,172.4 173.6,170.8 C173.8,169.1 172.6,167.6 171,167.4 L98.1,158.7 C96.5,158.6 95,159.7 94.8,161.4 C94.6,163 95.8,164.5 97.4,164.7 Z" fill="url(#analysis_angle_line_plane_shadow_rod)" stroke="#CCF9FF" stroke-width="0.85" stroke-opacity="0.68"/>
+    <path d="M175.8,171.5 C175.4,171.7 174.7,172 173.9,172.2 C173.2,172.4 172.1,172.5 171.1,172.5 C170.2,172.5 169.1,172.3 168.2,172.2 C167.3,172 166.5,171.7 165.9,171.4 C165.4,171.1 165,170.7 165,170.4 C164.9,170 165.1,169.7 165.5,169.4 C165.9,169.1 166.6,168.8 167.4,168.7 C168.1,168.5 169.2,168.4 170.1,168.4 C171,168.4 172.1,168.5 172.9,168.7 C173.8,168.9 174.6,169.1 175.2,169.4 C175.8,169.7 176.2,170.1 176.3,170.4 C176.4,170.8 176.2,171.2 175.8,171.5 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+    <path d="M170.6,170.4 L154.7,168.5 L155.1,153 L171.3,154.7 Z" fill="#5BE2F5" fill-opacity="0.18"/>
+    <path d="M154.7,168.5 L155.1,153 L171.3,154.7" fill="none" stroke="#CCF9FF" stroke-width="1.4" stroke-opacity="0.82" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="174.3" y1="83.7" x2="170.8" y2="166.3" fill="none" stroke="#9DF6FF" stroke-width="2.1" stroke-opacity="0.82" stroke-dasharray="4.5,3.5" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_angle_line_plane_amber_inclination_sector">
+    <path d="M97.8,161.7 L143.3,167.1 C143.2,166.4 143.2,164.4 143.1,162.9 C143,161.5 142.8,160.1 142.6,158.7 C142.4,157.3 142,155.8 141.7,154.4 C141.3,153 140.9,151.6 140.4,150.2 C139.9,148.8 139.4,147.4 138.8,146 C138.1,144.7 137.5,143.3 136.7,142 C136,140.7 135.2,139.4 134.4,138.1 C133.6,136.9 132.7,135.6 131.7,134.4 C130.8,133.2 129.8,132.1 128.8,130.9 C127.7,129.8 126.1,128.3 125.6,127.7 Z" fill="url(#analysis_angle_line_plane_sector_amber)"/>
+    <path d="M143.3,169.9 C143.2,169.2 143.2,167.2 143.1,165.7 C143,164.3 142.8,162.9 142.6,161.5 C142.4,160.1 142,158.6 141.7,157.2 C141.3,155.8 140.9,154.4 140.4,153 C139.9,151.6 139.4,150.2 138.8,148.8 C138.1,147.5 137.5,146.1 136.7,144.8 C136,143.5 135.2,142.2 134.4,140.9 C133.6,139.7 132.7,138.4 131.7,137.2 C130.8,136 129.8,134.9 128.8,133.7 C127.7,132.6 126.1,131.1 125.6,130.5" fill="none" stroke="#062B38" stroke-width="4.0" stroke-opacity="0.48" stroke-linecap="round"/>
+    <path d="M143.3,167.1 C143.2,166.4 143.2,164.4 143.1,162.9 C143,161.5 142.8,160.1 142.6,158.7 C142.4,157.3 142,155.8 141.7,154.4 C141.3,153 140.9,151.6 140.4,150.2 C139.9,148.8 139.4,147.4 138.8,146 C138.1,144.7 137.5,143.3 136.7,142 C136,140.7 135.2,139.4 134.4,138.1 C133.6,136.9 132.7,135.6 131.7,134.4 C130.8,133.2 129.8,132.1 128.8,130.9 C127.7,129.8 126.1,128.3 125.6,127.7" fill="none" stroke="url(#analysis_angle_line_plane_arc_amber)" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M143.9,163 C143.8,162.2 143.6,160.1 143.4,158.6 C143.2,157.2 142.8,155.7 142.5,154.3 C142.1,152.9 141.7,151.4 141.2,150 C140.7,148.6 140.1,147.2 139.5,145.8 C138.9,144.4 138.2,143 137.5,141.6 C136.7,140.3 135.9,139 135.1,137.7 C134.2,136.4 133.3,135.1 132.4,133.9 C131.4,132.7 129.8,131 129.3,130.4" fill="none" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.82" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_angle_line_plane_inclined_rod">
+    <path d="M101.6,169.9 L178.9,75.3 C180.7,73.2 180.4,70.1 178.2,68.3 C176.1,66.6 172.9,66.9 171.2,69 L93.9,163.6 C92.2,165.7 92.5,168.9 94.6,170.6 C96.7,172.3 99.9,172 101.6,169.9 Z" fill="url(#analysis_angle_line_plane_teal_extrude)"/>
+    <path d="M101.6,164.9 L178.9,70.3 C180.7,68.2 180.4,65.1 178.2,63.3 C176.1,61.6 172.9,61.9 171.2,64 L93.9,158.6 C92.2,160.7 92.5,163.9 94.6,165.6 C96.7,167.3 99.9,167 101.6,164.9 Z" fill="url(#analysis_angle_line_plane_rod_pearl)" stroke="#C8FAFF" stroke-width="0.9" stroke-opacity="0.72"/>
+    <path d="M105.1,147.1 L162.1,77.3" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-opacity="0.94" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_angle_line_plane_rod_amber_spheres">
+    <circle cx="97.8" cy="166.5" r="14" fill="url(#analysis_angle_line_plane_sphere_extrude)"/>
+    <circle cx="97.8" cy="161.7" r="14" fill="url(#analysis_angle_line_plane_node_amber)" stroke="#FFF6CC" stroke-width="1.25" stroke-opacity="0.90"/>
+    <path d="M88.6,159.1 Q90.1,154 95.1,152.6" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.92" stroke-linecap="round"/>
+    <circle cx="93" cy="157" r="1.5" fill="#FFFFFF" fill-opacity="0.76"/>
+    <path d="M107.7,166.2 Q105.8,170.6 101.1,172.1" fill="none" stroke="#FFE078" stroke-width="1.1" stroke-opacity="0.52" stroke-linecap="round"/>
+    <circle cx="175.1" cy="72.2" r="15" fill="url(#analysis_angle_line_plane_sphere_extrude)"/>
+    <circle cx="175.1" cy="67.2" r="15" fill="url(#analysis_angle_line_plane_node_amber)" stroke="#FFF6CC" stroke-width="1.25" stroke-opacity="0.90"/>
+    <path d="M165.2,64.4 Q166.8,58.9 172.2,57.4" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.92" stroke-linecap="round"/>
+    <circle cx="170" cy="62.1" r="1.6" fill="#FFFFFF" fill-opacity="0.76"/>
+    <path d="M185.7,71.9 Q183.6,76.7 178.7,78.3" fill="none" stroke="#FFE078" stroke-width="1.1" stroke-opacity="0.52" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_refresh_summary_track_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.22"/><stop offset="52%" stop-color="#4ADCF0" stop-opacity="0.12"/><stop offset="100%" stop-color="#0C5D72" stop-opacity="0.24"/></linearGradient>
+    <linearGradient id="analysis_refresh_summary_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_refresh_summary_arrow_top" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#E6F8FC"/><stop offset="80%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="analysis_refresh_summary_arrow_bot" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E8FAFD"/><stop offset="44%" stop-color="#8DF1FC"/><stop offset="82%" stop-color="#2AC2DC"/><stop offset="100%" stop-color="#12829A"/></linearGradient>
+  </defs>
+  <g id="analysis_refresh_summary_frosted_track">
+    <circle cx="128" cy="128" r="62" fill="none" stroke="url(#analysis_refresh_summary_track_glass)" stroke-width="20"/>
+    <circle cx="128" cy="128" r="72" fill="none" stroke="#8EF4FF" stroke-width="1.0" stroke-opacity="0.30"/>
+    <circle cx="128" cy="128" r="52" fill="none" stroke="#8EF4FF" stroke-width="1.0" stroke-opacity="0.26"/>
+  </g>
+  <g id="analysis_refresh_summary_orbital_arrows">
+    <path d="M58.8,113.4 C66.4,86.9 88.4,67.1 115.5,62.3 C142.6,57.5 170,68.6 186.2,90.9 L194,85.3 Q197.6,82.7 197.6,87.2 L197.6,119 Q197.6,123.5 193.3,122.1 L163,112.3 Q158.7,110.9 162.3,108.3 L170.1,102.6 C158.4,86.5 138.6,78.5 119,82 C99.4,85.5 83.5,99.8 78,118.9 C74.3,131.7 55.1,126.2 58.8,113.4 Z" fill="url(#analysis_refresh_summary_teal_extrude)"/>
+    <path d="M197.2,153 C189.6,179.5 167.6,199.3 140.5,204.1 C113.4,208.9 86,197.8 69.8,175.5 L62,181.1 Q58.4,183.7 58.4,179.2 L58.4,147.4 Q58.4,142.9 62.7,144.3 L93,154.1 Q97.3,155.5 93.7,158.1 L85.9,163.8 C97.6,179.9 117.4,187.9 137,184.4 C156.6,180.9 172.5,166.6 178,147.5 C181.7,134.7 200.9,140.2 197.2,153 Z" fill="url(#analysis_refresh_summary_teal_extrude)"/>
+    <path d="M58.8,108.2 C66.4,81.7 88.4,61.9 115.5,57.1 C142.6,52.3 170,63.4 186.2,85.7 L194,80.1 Q197.6,77.5 197.6,82 L197.6,113.8 Q197.6,118.3 193.3,116.9 L163,107.1 Q158.7,105.7 162.3,103.1 L170.1,97.4 C158.4,81.3 138.6,73.3 119,76.8 C99.4,80.3 83.5,94.6 78,113.7 C74.3,126.5 55.1,121 58.8,108.2 Z" fill="url(#analysis_refresh_summary_arrow_top)" stroke="#C8FAFF" stroke-width="1.0" stroke-opacity="0.78" stroke-linejoin="round"/>
+    <path d="M197.2,147.8 C189.6,174.3 167.6,194.1 140.5,198.9 C113.4,203.7 86,192.6 69.8,170.3 L62,175.9 Q58.4,178.5 58.4,174 L58.4,142.2 Q58.4,137.7 62.7,139.1 L93,148.9 Q97.3,150.3 93.7,152.9 L85.9,158.6 C97.6,174.7 117.4,182.7 137,179.2 C156.6,175.7 172.5,161.4 178,142.3 C181.7,129.5 200.9,135 197.2,147.8 Z" fill="url(#analysis_refresh_summary_arrow_bot)" stroke="#A8F5FF" stroke-width="1.0" stroke-opacity="0.74" stroke-linejoin="round"/>
+    <path d="M70.5,87.5 C86,65 113,55.5 140.5,58.5 C154,60 166.5,65.5 176.5,75" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-opacity="0.94" stroke-linecap="round"/>
+    <path d="M167.5,163.5 C154,177.5 133,183.5 113.5,179.5 C104,177.5 96,173.5 89.5,167.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.82" stroke-linecap="round"/>
+  </g>
+</svg>

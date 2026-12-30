@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_dist_pair_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_dist_pair_frosted_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0C5266" stop-opacity="0.60"/><stop offset="100%" stop-color="#05232E" stop-opacity="0.72"/></linearGradient>
+    <linearGradient id="analysis_dist_pair_frosted_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.34"/><stop offset="52%" stop-color="#55DFF2" stop-opacity="0.18"/><stop offset="100%" stop-color="#0E6B80" stop-opacity="0.34"/></linearGradient>
+    <linearGradient id="analysis_dist_pair_rod_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#E6F8FC"/><stop offset="80%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="analysis_dist_pair_sphere_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4C72"/><stop offset="100%" stop-color="#041E32"/></linearGradient>
+    <linearGradient id="analysis_dist_pair_node_cobalt" x1="18%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="28%" stop-color="#B0E2FF"/><stop offset="66%" stop-color="#3C9DF0"/><stop offset="100%" stop-color="#165CAD"/></linearGradient>
+  </defs>
+  <g id="analysis_dist_pair_frosted_ruler_strip">
+    <path d="M58.8,172 Q56.2,169.2 59,166.6 L167.5,63.8 Q170.2,61.2 172.8,64 L186.2,78 Q188.8,80.8 186,83.4 L77.5,186.2 Q74.8,188.8 72.2,186 Z" fill="url(#analysis_dist_pair_frosted_extrude)"/>
+    <path d="M58.8,167.2 Q56.2,164.4 59,161.8 L167.5,59 Q170.2,56.4 172.8,59.2 L186.2,73.2 Q188.8,76 186,78.6 L77.5,181.4 Q74.8,184 72.2,181.2 Z" fill="url(#analysis_dist_pair_frosted_glass)" stroke="#93F4FF" stroke-width="1.1" stroke-opacity="0.56"/>
+    <path d="M62.7,158.2 L163.7,62.6" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.82" stroke-linecap="round"/>
+    <g id="analysis_dist_pair_center_ruler_ticks" fill="none" stroke-linecap="round">
+      <line x1="111.3" y1="135.5" x2="104.8" y2="128.6" stroke="#062B38" stroke-width="2.2" stroke-opacity="0.50"/>
+      <line x1="111.3" y1="133.5" x2="104.8" y2="126.6" stroke="#E6FCFF" stroke-width="1.8" stroke-opacity="0.92"/>
+      <line x1="123.9" y1="123.6" x2="113.9" y2="113.1" stroke="#062B38" stroke-width="2.6" stroke-opacity="0.50"/>
+      <line x1="123.9" y1="121.6" x2="113.9" y2="111.1" stroke="#E6FCFF" stroke-width="2.2" stroke-opacity="0.92"/>
+      <line x1="136.4" y1="111.8" x2="129.9" y2="104.9" stroke="#062B38" stroke-width="2.2" stroke-opacity="0.50"/>
+      <line x1="136.4" y1="109.8" x2="129.9" y2="102.9" stroke="#E6FCFF" stroke-width="1.8" stroke-opacity="0.92"/>
+    </g>
+  </g>
+  <g id="analysis_dist_pair_frosted_end_ticks">
+    <path d="M47,162.7 L87.9,205.9 C88.9,207 90.7,207.1 91.8,206 C93,204.9 93,203.2 91.9,202 L51,158.8 C50,157.7 48.2,157.7 47.1,158.7 C45.9,159.8 45.9,161.6 47,162.7 Z" fill="url(#analysis_dist_pair_frosted_extrude)"/>
+    <path d="M47,158.7 L87.9,201.9 C88.9,203 90.7,203.1 91.8,202 C93,200.9 93,199.2 91.9,198 L51,154.8 C50,153.7 48.2,153.7 47.1,154.7 C45.9,155.8 45.9,157.6 47,158.7 Z" fill="url(#analysis_dist_pair_frosted_glass)" stroke="#A6F6FF" stroke-width="1.05" stroke-opacity="0.76"/>
+    <path d="M161,54.7 L201.9,97.9 C202.9,99 204.7,99.1 205.8,98 C207,96.9 207,95.2 205.9,94 L165,50.8 C164,49.7 162.2,49.7 161.1,50.7 C159.9,51.8 159.9,53.6 161,54.7 Z" fill="url(#analysis_dist_pair_frosted_extrude)"/>
+    <path d="M161,50.7 L201.9,93.9 C202.9,95 204.7,95.1 205.8,94 C207,92.9 207,91.2 205.9,90 L165,46.8 C164,45.7 162.2,45.7 161.1,46.7 C159.9,47.8 159.9,49.6 161,50.7 Z" fill="url(#analysis_dist_pair_frosted_glass)" stroke="#A6F6FF" stroke-width="1.05" stroke-opacity="0.76"/>
+  </g>
+  <g id="analysis_dist_pair_connecting_rod">
+    <path d="M75.1,189.4 L189.1,81.4 C191.5,79.1 191.6,75.3 189.4,72.9 C187.1,70.5 183.3,70.4 180.9,72.6 L66.9,180.6 C64.5,182.9 64.4,186.7 66.6,189.1 C68.9,191.5 72.7,191.6 75.1,189.4 Z" fill="url(#analysis_dist_pair_teal_extrude)"/>
+    <path d="M75.1,184.4 L189.1,76.4 C191.5,74.1 191.6,70.3 189.4,67.9 C187.1,65.5 183.3,65.4 180.9,67.6 L66.9,175.6 C64.5,177.9 64.4,181.7 66.6,184.1 C68.9,186.5 72.7,186.6 75.1,184.4 Z" fill="url(#analysis_dist_pair_rod_pearl)" stroke="#C8FAFF" stroke-width="0.9" stroke-opacity="0.70"/>
+    <path d="M83.8,161.5 L165.9,83.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.95" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_dist_pair_endpoint_spheres">
+    <circle cx="71" cy="185" r="19" fill="url(#analysis_dist_pair_sphere_extrude)"/>
+    <circle cx="71" cy="180" r="19" fill="url(#analysis_dist_pair_node_cobalt)" stroke="#D8F3FF" stroke-width="1.25" stroke-opacity="0.88"/>
+    <path d="M58.6,176.4 Q60.6,169.6 67.4,167.6" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.90" stroke-linecap="round"/>
+    <circle cx="64.5" cy="173.5" r="2.1" fill="#FFFFFF" fill-opacity="0.72"/>
+    <path d="M84.5,186 Q81.9,192.1 75.6,194.1" fill="none" stroke="#8CE4FF" stroke-width="1.1" stroke-opacity="0.48" stroke-linecap="round"/>
+    <circle cx="185" cy="77" r="19" fill="url(#analysis_dist_pair_sphere_extrude)"/>
+    <circle cx="185" cy="72" r="19" fill="url(#analysis_dist_pair_node_cobalt)" stroke="#D8F3FF" stroke-width="1.25" stroke-opacity="0.88"/>
+    <path d="M172.6,68.4 Q174.6,61.6 181.4,59.6" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity="0.90" stroke-linecap="round"/>
+    <circle cx="178.5" cy="65.5" r="2.1" fill="#FFFFFF" fill-opacity="0.72"/>
+    <path d="M198.5,78 Q195.9,84.1 189.6,86.1" fill="none" stroke="#8CE4FF" stroke-width="1.1" stroke-opacity="0.48" stroke-linecap="round"/>
+  </g>
+</svg>

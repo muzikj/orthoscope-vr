@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_slice_perp_md_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_slice_perp_md_crown_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#EEF8FB"/><stop offset="100%" stop-color="#C6E2EC"/></linearGradient>
+    <linearGradient id="analysis_slice_perp_md_occlusal_basin" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#76B9CE" stop-opacity="0.52"/><stop offset="55%" stop-color="#A8DBE8" stop-opacity="0.34"/><stop offset="100%" stop-color="#EBF9FD" stop-opacity="0.28"/></linearGradient>
+    <linearGradient id="analysis_slice_perp_md_sphere_cyan" x1="20%" y1="15%" x2="85%" y2="85%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#9BF5FF"/><stop offset="100%" stop-color="#1AB8D4"/></linearGradient>
+    <linearGradient id="analysis_slice_perp_md_cobalt_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4C72"/><stop offset="100%" stop-color="#041E32"/></linearGradient>
+    <linearGradient id="analysis_slice_perp_md_slice_cobalt" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#B0E2FF"/><stop offset="48%" stop-color="#3C9DF0"/><stop offset="100%" stop-color="#165CAD"/></linearGradient>
+    <linearGradient id="analysis_slice_perp_md_perp_fill" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#7CF29C" stop-opacity="0.44"/><stop offset="100%" stop-color="#1E9E45" stop-opacity="0.30"/></linearGradient>
+    <linearGradient id="analysis_slice_perp_md_emerald_stroke" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EAFFF0"/><stop offset="48%" stop-color="#7CF29C"/><stop offset="100%" stop-color="#2DC258"/></linearGradient>
+  </defs>
+  <g id="analysis_slice_perp_md_arch_curve_guide" fill="none" stroke-linecap="round">
+    <path d="M48,98 C92,102 162,130 198,178" stroke="#7AEBF8" stroke-width="2.0" stroke-opacity="0.38" stroke-dasharray="5,4"/>
+  </g>
+  <g id="analysis_slice_perp_md_occlusal_incisor">
+    <path d="M80.5,112.4 C91.1,88.6 117.9,87.4 143.5,98.8 C169.1,110.2 186.1,130.8 175.5,154.6 C166.6,174.7 133.9,184.3 110.1,173.7 C86.3,163.1 71.6,132.5 80.5,112.4 Z" fill="url(#analysis_slice_perp_md_teal_extrude)"/>
+    <path d="M80.5,106.9 C91.1,83.1 117.9,81.9 143.5,93.3 C169.1,104.7 186.1,125.3 175.5,149.1 C166.6,169.2 133.9,178.8 110.1,168.2 C86.3,157.6 71.6,127 80.5,106.9 Z" fill="url(#analysis_slice_perp_md_crown_pearl)" stroke="#0C566A" stroke-width="0.7" stroke-opacity="0.38" stroke-linejoin="round"/>
+    <path d="M99.8,117.6 C105.9,103.9 121.1,104.1 135.7,110.6 C150.3,117.2 160.7,128.3 154.6,142 C149.7,153 131.1,157.9 117.4,151.8 C103.7,145.7 94.9,128.6 99.8,117.6 Z" fill="url(#analysis_slice_perp_md_occlusal_basin)"/>
+    <path d="M104.3,97.7 Q145.8,87.8 166.4,125.4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.82" stroke-linecap="round"/>
+    <path d="M103.6,143.4 Q115,157.2 132.9,156.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.58" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_slice_perp_md_md_width_chord">
+    <line x1="69.5" y1="104.4" x2="186.5" y2="156.4" stroke="#062B38" stroke-width="5.2" stroke-opacity="0.56" stroke-linecap="round"/>
+    <line x1="69.5" y1="102" x2="186.5" y2="154" stroke="#A6F6FF" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="80.5" cy="110.1" r="6.2" fill="url(#analysis_slice_perp_md_teal_extrude)"/>
+    <circle cx="80.5" cy="106.9" r="6.2" fill="url(#analysis_slice_perp_md_sphere_cyan)" stroke="#FFFFFF" stroke-width="1.2"/>
+    <circle cx="175.5" cy="152.3" r="6.2" fill="url(#analysis_slice_perp_md_teal_extrude)"/>
+    <circle cx="175.5" cy="149.1" r="6.2" fill="url(#analysis_slice_perp_md_sphere_cyan)" stroke="#FFFFFF" stroke-width="1.2"/>
+  </g>
+  <g id="analysis_slice_perp_md_perpendicular_square">
+    <path d="M128,128 L151.8,138.6 L162.4,114.8 L138.6,104.2 Z" fill="url(#analysis_slice_perp_md_perp_fill)"/>
+    <path d="M151.8,140.8 L162.4,117 L138.6,106.4" fill="none" stroke="#052611" stroke-width="5.6" stroke-opacity="0.68" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M151.8,138.6 L162.4,114.8 L138.6,104.2" fill="none" stroke="url(#analysis_slice_perp_md_emerald_stroke)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M152.5,137 L162.4,114.8 L140.2,104.9" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.88" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="145.2" cy="121.4" r="3.6" fill="#052611" fill-opacity="0.55"/>
+    <circle cx="145.2" cy="121.4" r="2.4" fill="#EAFFF0"/>
+  </g>
+  <g id="analysis_slice_perp_md_slicing_blade" fill="none" stroke-linecap="round">
+    <line x1="161.4" y1="57.3" x2="94.6" y2="207.1" stroke="url(#analysis_slice_perp_md_cobalt_extrude)" stroke-width="8.5"/>
+    <line x1="161.4" y1="53.1" x2="94.6" y2="202.9" stroke="#D8F3FF" stroke-width="8.2" stroke-opacity="0.88"/>
+    <line x1="161.4" y1="53.1" x2="94.6" y2="202.9" stroke="url(#analysis_slice_perp_md_slice_cobalt)" stroke-width="6.4"/>
+    <line x1="158.5" y1="59.5" x2="97.5" y2="196.5" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.92"/>
+    <circle cx="128" cy="128" r="3.4" fill="#FFFFFF" stroke="#165CAD" stroke-width="1.2"/>
+  </g>
+</svg>

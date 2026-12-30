@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_panel_nudge_yaw_minus_slab_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5A7A"/><stop offset="100%" stop-color="#052236"/></linearGradient>
+    <linearGradient id="analysis_panel_nudge_yaw_minus_plane_glass" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#E6F7FF" stop-opacity="0.76"/><stop offset="44%" stop-color="#78C8FF" stop-opacity="0.58"/><stop offset="80%" stop-color="#268CE0" stop-opacity="0.50"/><stop offset="100%" stop-color="#0E4D82" stop-opacity="0.62"/></linearGradient>
+    <linearGradient id="analysis_panel_nudge_yaw_minus_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_panel_nudge_yaw_minus_arrow_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#E6F8FC"/><stop offset="80%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="analysis_panel_nudge_yaw_minus_diamond_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E28"/><stop offset="100%" stop-color="#052611"/></linearGradient>
+    <linearGradient id="analysis_panel_nudge_yaw_minus_diamond_emerald" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EAFFF0"/><stop offset="36%" stop-color="#7CF29C"/><stop offset="74%" stop-color="#2DC258"/><stop offset="100%" stop-color="#147C34"/></linearGradient>
+  </defs>
+  <g id="analysis_panel_nudge_yaw_minus_pivot_datum_ticks" fill="none" stroke-linecap="round">
+    <line x1="128" y1="116" x2="128" y2="147" stroke="#062B38" stroke-width="3.2" stroke-opacity="0.48" stroke-dasharray="4,3.5"/>
+    <line x1="128" y1="114" x2="128" y2="145" stroke="#9CF5FF" stroke-width="2.2" stroke-opacity="0.78" stroke-dasharray="4,3.5"/>
+    <line x1="106.2" y1="144.4" x2="100.3" y2="139.1" stroke="#88F2FF" stroke-width="1.8" stroke-opacity="0.56"/>
+    <line x1="149.8" y1="144.4" x2="155.7" y2="139.1" stroke="#88F2FF" stroke-width="1.8" stroke-opacity="0.56"/>
+  </g>
+  <g id="analysis_panel_nudge_yaw_minus_pivot_collar">
+    <circle cx="128" cy="169" r="19" fill="url(#analysis_panel_nudge_yaw_minus_slab_extrude)"/>
+    <circle cx="128" cy="164" r="19" fill="url(#analysis_panel_nudge_yaw_minus_plane_glass)" stroke="#B8E6FF" stroke-width="1.4" stroke-opacity="0.88"/>
+    <path d="M115.5,152.5 Q128,144.5 140.5,152.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.88" stroke-linecap="round"/>
+    <g id="analysis_panel_nudge_yaw_minus_emerald_pivot">
+      <path d="M126.8,159 Q128,157.7 129.2,159 L136.2,166 Q137.5,167.2 136.2,168.4 L129.2,175.4 Q128,176.7 126.8,175.4 L119.8,168.4 Q118.5,167.2 119.8,166 Z" fill="url(#analysis_panel_nudge_yaw_minus_diamond_extrude)"/>
+      <path d="M126.8,155.8 Q128,154.5 129.2,155.8 L136.2,162.8 Q137.5,164 136.2,165.2 L129.2,172.2 Q128,173.5 126.8,172.2 L119.8,165.2 Q118.5,164 119.8,162.8 Z" fill="url(#analysis_panel_nudge_yaw_minus_diamond_emerald)" stroke="#D4FFE0" stroke-width="1.05" stroke-opacity="0.90"/>
+      <path d="M121.4,161.2 L128,155.3 L134.6,161.2" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.92" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="analysis_panel_nudge_yaw_minus_step_arc">
+    <path d="M186.4,108.6 C161.8,84.8 125.1,78.4 93.8,92.3 L89.7,83.2 Q87.7,78.6 85,82.8 L65.9,112.7 Q63.2,116.9 68.1,117.7 L103.2,123.4 Q108.1,124.2 106.1,119.6 L102,110.5 C125.8,99.9 153.7,104.9 172.5,123 C182.1,132.3 196,117.9 186.4,108.6 Z" fill="url(#analysis_panel_nudge_yaw_minus_teal_extrude)"/>
+    <path d="M186.4,103.6 C161.8,79.8 125.1,73.4 93.8,87.3 L89.7,78.2 Q87.7,73.6 85,77.8 L65.9,107.7 Q63.2,111.9 68.1,112.7 L103.2,118.4 Q108.1,119.2 106.1,114.6 L102,105.5 C125.8,94.9 153.7,99.9 172.5,118 C182.1,127.3 196,112.9 186.4,103.6 Z" fill="url(#analysis_panel_nudge_yaw_minus_arrow_pearl)" stroke="#C8FAFF" stroke-width="1.0" stroke-opacity="0.78" stroke-linejoin="round"/>
+    <path d="M176.5,97.3 C156,82.4 129.7,77.7 105.3,84.7" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-opacity="0.94" stroke-linecap="round"/>
+  </g>
+</svg>

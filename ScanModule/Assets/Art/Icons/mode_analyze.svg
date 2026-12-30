@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="mode_analyze_metal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="mode_analyze_jaw_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#E6F8FC"/><stop offset="78%" stop-color="#7AEAF9"/><stop offset="100%" stop-color="#22B9D4"/></linearGradient>
+    <linearGradient id="mode_analyze_beam_steel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F2FCFE"/><stop offset="48%" stop-color="#CBEAF3"/><stop offset="100%" stop-color="#7EC9DC"/></linearGradient>
+    <linearGradient id="mode_analyze_molar_skirt" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#E4F6FA"/><stop offset="48%" stop-color="#B5DCE8"/><stop offset="100%" stop-color="#6EB2C7"/></linearGradient>
+    <linearGradient id="mode_analyze_molar_table" x1="25%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#EBF8FC"/><stop offset="100%" stop-color="#C8E4EE"/></linearGradient>
+    <linearGradient id="mode_analyze_molar_basin" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#5BA2B8" stop-opacity="0.58"/><stop offset="55%" stop-color="#8EC8D9" stop-opacity="0.38"/><stop offset="100%" stop-color="#DCF4FA" stop-opacity="0.30"/></linearGradient>
+    <linearGradient id="mode_analyze_molar_cusp" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="56%" stop-color="#F2FBFE"/><stop offset="100%" stop-color="#D2EBF3"/></linearGradient>
+    <linearGradient id="mode_analyze_molar_cusp_sub" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#FAFDFE"/><stop offset="62%" stop-color="#E5F5FA"/><stop offset="100%" stop-color="#C1E1EC"/></linearGradient>
+    <linearGradient id="mode_analyze_molar_groove" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#1E7B94" stop-opacity="0.24"/><stop offset="50%" stop-color="#0E596E" stop-opacity="0.58"/><stop offset="100%" stop-color="#1E7B94" stop-opacity="0.24"/></linearGradient>
+    <linearGradient id="mode_analyze_contact_flare" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#6CE9F8" stop-opacity="0.0"/><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="100%" stop-color="#6CE9F8" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="mode_analyze_carriage_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0A4759"/><stop offset="100%" stop-color="#041E28"/></linearGradient>
+    <linearGradient id="mode_analyze_carriage_body" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#34C6DE"/><stop offset="46%" stop-color="#157A92"/><stop offset="100%" stop-color="#094254"/></linearGradient>
+    <linearGradient id="mode_analyze_roller_face" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4ADCF0"/><stop offset="48%" stop-color="#E8FCFF"/><stop offset="100%" stop-color="#1898B2"/></linearGradient>
+    <linearGradient id="mode_analyze_lcd_well" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#03161F"/><stop offset="58%" stop-color="#062836"/><stop offset="100%" stop-color="#0B4254"/></linearGradient>
+    <linearGradient id="mode_analyze_lcd_sheen" x1="10%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.20"/><stop offset="42%" stop-color="#7EEBF8" stop-opacity="0.06"/><stop offset="100%" stop-color="#041A24" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="mode_analyze_digit_glow" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#E2FAFF"/><stop offset="100%" stop-color="#6CE9F8"/></linearGradient>
+    <linearGradient id="mode_analyze_rail_bg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#194B5C" stop-opacity="0.82"/><stop offset="100%" stop-color="#0A2835" stop-opacity="0.90"/></linearGradient>
+    <linearGradient id="mode_analyze_rail_active_pip" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#DDF8FD"/><stop offset="100%" stop-color="#6FE8F8"/></linearGradient>
+  </defs>
+  <g id="mode_analyze_caliper_fixed_jaw_and_beam">
+    <path d="M40.5,96.2 C40.5,91.5 42.2,86.5 45.2,79 L52.8,60 Q53.8,58.2 55,58.2 L55,94.2 L212,94.2 Q215.5,94.2 215.5,97.7 L215.5,118.7 Q215.5,122.2 212,122.2 L55,122.2 L55,180.7 Q55,183 53.2,182.2 C45.8,174.5 40.5,155.5 40.5,133 Z" fill="url(#mode_analyze_metal_extrude)"/>
+    <path d="M54.5,89 L212,89 Q215.5,89 215.5,92.5 L215.5,113.5 Q215.5,117 212,117 L54.5,117 Z" fill="url(#mode_analyze_beam_steel)" stroke="#9CF5FF" stroke-width="0.95" stroke-opacity="0.78"/>
+    <path d="M57,109.5 L211.5,109.5" fill="none" stroke="#14758B" stroke-width="1.0" stroke-opacity="0.28" stroke-linecap="round"/>
+    <path d="M57,110.7 L211.5,110.7" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round"/>
+    <g id="mode_analyze_beam_engraved_scale" fill="none" stroke-linecap="round">
+      <path d="M59.4,89.6 L59.4,96.4 M63.8,89.6 L63.8,96.4 M68.2,89.6 L68.2,96.4 M72.6,89.6 L72.6,96.4 M81.4,89.6 L81.4,96.4 M85.8,89.6 L85.8,96.4 M90.2,89.6 L90.2,96.4 M94.6,89.6 L94.6,96.4 M191.4,89.6 L191.4,96.4 M195.8,89.6 L195.8,96.4 M200.2,89.6 L200.2,96.4 M204.6,89.6 L204.6,96.4" stroke="#083C4E" stroke-width="1.4" stroke-opacity="0.88"/>
+      <path d="M77,89.6 L77,101.6 M209,89.6 L209,101.6" stroke="#052A38" stroke-width="1.85" stroke-opacity="0.94"/>
+    </g>
+    <path d="M56.2,89.8 L95.6,89.8 M189,89.8 L211.8,89.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.90" stroke-linecap="round"/>
+    <path d="M40.5,91 C40.5,86.3 42.2,81.3 45.2,73.8 L52.8,54.8 Q53.8,53 55,53 L55,175.5 Q55,177.8 53.2,177 C45.8,169.3 40.5,150.3 40.5,127.8 Z" fill="url(#mode_analyze_jaw_pearl)" stroke="#72E8F8" stroke-width="1.05" stroke-opacity="0.88"/>
+    <path d="M41.7,90 C42,85.2 43.7,80.5 46.4,73.8 L53,56.2" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.90" stroke-linecap="round"/>
+    <path d="M54.1,56.8 L54.1,173.5" fill="none" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.76" stroke-linecap="round"/>
+  </g>
+  <g id="mode_analyze_caliper_sliding_jaws">
+    <path d="M97.1,58.2 Q98.4,58.2 99.4,60 L109.2,78 L114.5,78 L114.5,137 C112.5,154 106.5,174.5 99,182.2 Q97.1,183 97.1,180.7 Z" fill="url(#mode_analyze_metal_extrude)"/>
+    <path d="M97.1,53 Q98.4,53 99.4,54.8 L109.6,73 L114.5,73 L114.5,132 C112.5,149 106.5,169.3 99,177 Q97.1,177.8 97.1,175.5 Z" fill="url(#mode_analyze_jaw_pearl)" stroke="#72E8F8" stroke-width="1.05" stroke-opacity="0.88"/>
+    <path d="M98,56.8 L98,173.5" fill="none" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.76" stroke-linecap="round"/>
+    <path d="M100.1,56.5 L108.5,71.2" fill="none" stroke="#FFFFFF" stroke-width="1.45" stroke-opacity="0.88" stroke-linecap="round"/>
+  </g>
+  <g id="mode_analyze_measured_molar_17">
+    <path d="M96.5,153.8 C96.2,159.9 95.1,166.7 90.4,171.2 C86,175.5 79.5,176.3 73.6,175.9 C68.5,175.4 62.9,173.9 59.6,169.7 C56,165.2 55.3,159.3 55.2,153.8 C55.7,147.7 57.1,141.1 61.7,136.7 C66,132.5 72.3,131.5 78.1,131.7 C83.6,131.5 89.9,132.2 93.5,136.7 C97.4,141.4 97.2,148 96.5,153.8 Z" fill="url(#mode_analyze_metal_extrude)"/>
+    <path d="M96.5,150.2 C96.2,156.3 95.1,163.1 90.4,167.6 C86,171.9 79.5,172.7 73.6,172.3 C68.5,171.8 62.9,170.3 59.6,166.1 C56,161.6 55.3,155.7 55.2,150.2 C55.7,144.1 57.1,137.5 61.7,133.1 C66,128.9 72.3,127.9 78.1,128.1 C83.6,127.9 89.9,128.6 93.5,133.1 C97.4,137.8 97.2,144.4 96.5,150.2 Z" fill="url(#mode_analyze_molar_skirt)" stroke="#0C566A" stroke-width="0.9" stroke-opacity="0.52"/>
+    <path d="M93.8,150.2 C93.6,155.5 92.6,161.4 88.5,165.3 C84.7,169.1 79,169.8 73.9,169.4 C69.4,169 64.6,167.7 61.7,164 C58.6,160.1 58,154.9 57.9,150.2 C58.3,144.9 59.5,139.1 63.5,135.3 C67.3,131.6 72.8,130.8 77.8,130.9 C82.6,130.8 88,131.4 91.2,135.3 C94.6,139.5 94.4,145.2 93.8,150.2 Z" fill="url(#mode_analyze_molar_table)" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.76"/>
+    <path d="M87.3,150.2 C87.3,154.5 85.7,159.4 81.5,161.4 C77.5,163.2 72.5,163 68.8,160.5 C65.5,158.2 64.4,154 64.4,150.2 C64.6,145.9 66.3,141.2 70.3,139.2 C74.3,137.3 79.5,137.2 83.5,139.2 C87.3,141.3 87.9,146.2 87.3,150.2 Z" fill="url(#mode_analyze_molar_basin)" stroke="#FFFFFF" stroke-width="0.5" stroke-opacity="0.45"/>
+    <path d="M67.3,150.7 Q74.4,148.9 83.9,149.9" fill="none" stroke="url(#mode_analyze_molar_groove)" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M76.7,141.5 Q75.9,150.4 72.7,158.2" fill="none" stroke="url(#mode_analyze_molar_groove)" stroke-width="1.0" stroke-linecap="round"/>
+    <g id="mode_analyze_molar_cusp_lobes" stroke="#FFFFFF" stroke-width="0.55" stroke-opacity="0.68">
+      <path d="M73.3,158.6 C73,161.9 69.5,164.3 66.3,163.2 C62.9,162.9 60.8,159.3 61.8,156.1 C62.1,152.8 65.6,150.4 68.8,151.4 C72.1,151.8 74.3,155.4 73.3,158.6 Z" fill="url(#mode_analyze_molar_cusp_sub)"/>
+      <path d="M76.5,141.1 C77.6,145.1 74.4,149.2 70.3,149.2 C66.3,150.3 62.1,147.3 62,143.1 C60.9,139.1 64.2,135.1 68.3,135 C72.2,133.9 76.4,137 76.5,141.1 Z" fill="url(#mode_analyze_molar_cusp)"/>
+      <path d="M91.7,143.6 C91.6,148.1 86.9,151.2 82.5,150.1 C78.1,150 74.3,145.7 75.5,141.3 C75.6,136.7 80.4,133.6 84.7,134.7 C89.2,134.8 92.9,139.1 91.7,143.6 Z" fill="url(#mode_analyze_molar_cusp)"/>
+      <path d="M90.8,156 C92.3,160.9 88.2,165.7 83.4,166 C78.7,167.4 73.3,164.3 73,159.2 C71.5,154.3 75.5,149.5 80.4,149.3 C85.1,147.8 90.5,151 90.8,156 Z" fill="url(#mode_analyze_molar_cusp_sub)"/>
+    </g>
+    <g id="mode_analyze_molar_specular_highlights" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+      <path d="M80.2,138.7 Q84.3,136.2 87.9,140.1" stroke-width="1.15" stroke-opacity="0.94"/>
+      <path d="M65.5,139.8 Q69.3,136.7 73,139.2" stroke-width="1.05" stroke-opacity="0.90"/>
+      <path d="M78.4,161.6 Q83,164.1 86.5,160.2" stroke-width="1.0" stroke-opacity="0.86"/>
+      <path d="M65.2,159.1 Q67.8,161.6 70.4,159.6" stroke-width="0.85" stroke-opacity="0.76"/>
+    </g>
+    <g id="mode_analyze_jaw_contact_cues">
+      <path d="M55.1,143.7 Q56.4,147.3 56.4,150.2 Q56.4,153.1 55.1,156.7 Q53.8,153.1 53.8,150.2 Q53.8,147.3 55.1,143.7 Z" fill="url(#mode_analyze_contact_flare)"/>
+      <circle cx="55.1" cy="150.2" r="2.3" fill="#76EAF9" fill-opacity="0.55"/>
+      <circle cx="55.1" cy="150.2" r="1.25" fill="#FFFFFF"/>
+      <path d="M97,137.9 Q98.3,141.5 98.3,144.4 Q98.3,147.3 97,150.9 Q95.7,147.3 95.7,144.4 Q95.7,141.5 97,137.9 Z" fill="url(#mode_analyze_contact_flare)"/>
+      <circle cx="97" cy="144.4" r="2.3" fill="#76EAF9" fill-opacity="0.55"/>
+      <circle cx="97" cy="144.4" r="1.25" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <g id="mode_analyze_caliper_hardware_controls">
+    <g id="mode_analyze_top_lock_screw">
+      <path d="M163.5,68.5 L169.5,68.5 L169.5,73 L163.5,73 Z" fill="#0A4759"/>
+      <path d="M161,61.5 L172,61.5 Q174,61.5 174,63.5 L174,67.5 Q174,69.5 172,69.5 L161,69.5 Q159,69.5 159,67.5 L159,63.5 Q159,61.5 161,61.5 Z" fill="url(#mode_analyze_roller_face)" stroke="#CCF9FF" stroke-width="0.85" stroke-opacity="0.72"/>
+      <path d="M162.6,63.1 L162.6,68.1 M166.5,63.1 L166.5,68.1 M170.4,63.1 L170.4,68.1" fill="none" stroke="#0B4F62" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round"/>
+      <path d="M161.5,62.2 L171.5,62.2" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.92" stroke-linecap="round"/>
+    </g>
+    <g id="mode_analyze_bottom_thumb_roller">
+      <path d="M153,136 L179,136 L179,145 Q179,149.5 174.5,149.5 L157.5,149.5 Q153,149.5 153,145 Z" fill="url(#mode_analyze_carriage_extrude)"/>
+      <path d="M153,134 L179,134 L179,141.5 Q179,146 174.5,146 L157.5,146 Q153,146 153,141.5 Z" fill="url(#mode_analyze_roller_face)" stroke="#B8F8FF" stroke-width="0.9" stroke-opacity="0.70"/>
+      <path d="M156.8,137.8 L156.8,144.4 M161.4,137.8 L161.4,144.4 M166,137.8 L166,144.4 M170.6,137.8 L170.6,144.4 M175.2,137.8 L175.2,144.4" fill="none" stroke="#094557" stroke-width="1.3" stroke-opacity="0.74" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="mode_analyze_digital_carriage">
+    <path d="M97.1,80 L187.5,80 L187.5,131.5 Q187.5,137.5 181.5,137.5 L103.1,137.5 Q97.1,137.5 97.1,131.5 Z" fill="url(#mode_analyze_carriage_extrude)"/>
+    <path d="M103.1,72 L181.5,72 Q187.5,72 187.5,78 L187.5,126 Q187.5,132 181.5,132 L103.1,132 Q97.1,132 97.1,126 L97.1,78 Q97.1,72 103.1,72 Z" fill="url(#mode_analyze_carriage_body)" stroke="#9CF5FF" stroke-width="1.1" stroke-opacity="0.76"/>
+    <path d="M104.5,72.9 L180,72.9" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.94" stroke-linecap="round"/>
+    <path d="M105,130.2 L179.5,130.2" fill="none" stroke="#88F2FF" stroke-width="0.9" stroke-opacity="0.45" stroke-linecap="round"/>
+    <g id="mode_analyze_lcd_display_screen">
+      <path d="M106.8,77.5 L177.8,77.5 Q182.3,77.5 182.3,82 L182.3,122 Q182.3,126.5 177.8,126.5 L106.8,126.5 Q102.3,126.5 102.3,122 L102.3,82 Q102.3,77.5 106.8,77.5 Z" fill="url(#mode_analyze_lcd_well)" stroke="#7CEAF8" stroke-width="1.0" stroke-opacity="0.60"/>
+      <path d="M106.8,78.3 L177.8,78.3 Q181.5,78.3 181.5,82 L181.5,94.8 C158,98.3 127,104 103.1,111.5 L103.1,82 Q103.1,78.3 106.8,78.3 Z" fill="url(#mode_analyze_lcd_sheen)"/>
+      <g id="mode_analyze_lcd_unlit_ghost_segments" fill="#5CE3F5" fill-opacity="0.08">
+        <path d="M108.1,102.5 L109.7,104.1 L109.7,112.3 L108.1,113.8 L106.6,112.3 L106.6,104.1 Z M137.4,90.2 L139,91.7 L139,99.9 L137.4,101.5 L135.9,99.9 L135.9,91.7 Z M127.5,102.5 L129.1,104.1 L129.1,112.3 L127.5,113.8 L126,112.3 L126,104.1 Z M144.9,114.3 L146.4,112.8 L152.2,112.8 L153.7,114.3 L152.2,115.9 L146.4,115.9 Z M144.4,102.5 L145.9,104.1 L145.9,112.3 L144.4,113.8 L142.8,112.3 L142.8,104.1 Z M144.4,90.2 L145.9,91.7 L145.9,99.9 L144.4,101.5 L142.8,99.9 L142.8,91.7 Z M144.9,102 L146.4,100.5 L152.2,100.5 L153.7,102 L152.2,103.5 L146.4,103.5 Z"/>
+      </g>
+      <g id="mode_analyze_lcd_readout_digits">
+        <path d="M108.7,89.6 L110.2,88.1 L116,88.1 L117.5,89.6 L116,91.2 L110.2,91.2 Z M118,90.2 L119.6,91.7 L119.6,99.9 L118,101.5 L116.5,99.9 L116.5,91.7 Z M118,102.5 L119.6,104.1 L119.6,112.3 L118,113.8 L116.5,112.3 L116.5,104.1 Z M108.7,114.3 L110.2,112.8 L116,112.8 L117.5,114.3 L116,115.9 L110.2,115.9 Z M108.1,90.2 L109.7,91.7 L109.7,99.9 L108.1,101.5 L106.6,99.9 L106.6,91.7 Z M108.7,102 L110.2,100.5 L116,100.5 L117.5,102 L116,103.5 L110.2,103.5 Z M128.1,89.6 L129.6,88.1 L135.4,88.1 L136.9,89.6 L135.4,91.2 L129.6,91.2 Z M137.4,102.5 L139,104.1 L139,112.3 L137.4,113.8 L135.9,112.3 L135.9,104.1 Z M128.1,114.3 L129.6,112.8 L135.4,112.8 L136.9,114.3 L135.4,115.9 L129.6,115.9 Z M127.5,90.2 L129.1,91.7 L129.1,99.9 L127.5,101.5 L126,99.9 L126,91.7 Z M128.1,102 L129.6,100.5 L135.4,100.5 L136.9,102 L135.4,103.5 L129.6,103.5 Z M144.9,89.6 L146.4,88.1 L152.2,88.1 L153.7,89.6 L152.2,91.2 L146.4,91.2 Z M154.2,90.2 L155.8,91.7 L155.8,99.9 L154.2,101.5 L152.7,99.9 L152.7,91.7 Z M154.2,102.5 L155.8,104.1 L155.8,112.3 L154.2,113.8 L152.7,112.3 L152.7,104.1 Z" fill="url(#mode_analyze_digit_glow)"/>
+        <circle cx="122.8" cy="114.1" r="1.9" fill="url(#mode_analyze_digit_glow)"/>
+      </g>
+      <g id="mode_analyze_lcd_unit_mm" fill="none" stroke="#9DF6FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M159.6,115.6 L159.6,107.8 M159.6,109.6 C160.2,107.6 163,107.6 163.6,109.8 L163.6,115.6 M163.6,109.6 C164.2,107.6 167,107.6 167.6,109.8 L167.6,115.6"/>
+        <path d="M170,115.6 L170,107.8 M170,109.6 C170.6,107.6 173.4,107.6 174,109.8 L174,115.6 M174,109.6 C174.6,107.6 177.4,107.6 178,109.8 L178,115.6"/>
+      </g>
+      <path d="M107.8,125.7 L176.8,125.7" fill="none" stroke="#CCF9FF" stroke-width="0.9" stroke-opacity="0.46" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="mode_analyze_mode_indicator_rail">
+    <path d="M80.5,192 L175.5,192 Q186,192 186,202.5 L186,202.5 Q186,213 175.5,213 L80.5,213 Q70,213 70,202.5 L70,202.5 Q70,192 80.5,192 Z" fill="url(#mode_analyze_rail_bg)" stroke="#62D8EB" stroke-width="1.0" stroke-opacity="0.46"/>
+    <path d="M81,192.8 L175,192.8" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
+    <g id="mode_analyze_pip_inactive_b">
+      <path d="M86.8,195.7 L97.2,195.7 Q104,195.7 104,202.5 L104,202.5 Q104,209.3 97.2,209.3 L86.8,209.3 Q80,209.3 80,202.5 L80,202.5 Q80,195.7 86.8,195.7 Z" fill="#0B3B4C" fill-opacity="0.72" stroke="#4DC6DB" stroke-width="0.9" stroke-opacity="0.42"/>
+      <path d="M89.4,206.2 L89.4,198.8 L93,198.8 C95,198.8 95,202.5 92.8,202.5 L89.4,202.5 M92.8,202.5 C95.4,202.5 95.4,206.2 93.2,206.2 L89.4,206.2" fill="none" stroke="#82EAF7" stroke-width="1.45" stroke-opacity="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="mode_analyze_pip_inactive_s">
+      <path d="M122.8,195.7 L133.2,195.7 Q140,195.7 140,202.5 L140,202.5 Q140,209.3 133.2,209.3 L122.8,209.3 Q116,209.3 116,202.5 L116,202.5 Q116,195.7 122.8,195.7 Z" fill="#0B3B4C" fill-opacity="0.72" stroke="#4DC6DB" stroke-width="0.9" stroke-opacity="0.42"/>
+      <path d="M130.6,200 C130,198.4 125,198.4 125.4,200.6 C125.6,201.9 130.8,202.3 130.6,204.3 C130.4,206.6 125.8,206.6 125.4,205" fill="none" stroke="#82EAF7" stroke-width="1.45" stroke-opacity="0.62" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="mode_analyze_pip_active_a">
+      <path d="M155.2,195.3 L172.8,195.3 Q180,195.3 180,202.5 L180,202.5 Q180,209.7 172.8,209.7 L155.2,209.7 Q148,209.7 148,202.5 L148,202.5 Q148,195.3 155.2,195.3 Z" fill="url(#mode_analyze_rail_active_pip)" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.90"/>
+      <path d="M160.8,206.5 L164,198.5 L167.2,206.5 M162.1,204.1 L165.9,204.1" fill="none" stroke="#073444" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

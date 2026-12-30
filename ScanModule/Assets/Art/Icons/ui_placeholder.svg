@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="ui_placeholder_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73" stop-opacity="0.76"/><stop offset="100%" stop-color="#052430" stop-opacity="0.88"/></linearGradient>
+    <linearGradient id="ui_placeholder_bp_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#0F4C63" stop-opacity="0.74"/><stop offset="55%" stop-color="#082F40" stop-opacity="0.80"/><stop offset="100%" stop-color="#041A26" stop-opacity="0.88"/></linearGradient>
+    <linearGradient id="ui_placeholder_bp_sheen" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E8FCFF" stop-opacity="0.22"/><stop offset="55%" stop-color="#7EEBF8" stop-opacity="0.05"/><stop offset="100%" stop-color="#041A24" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="ui_placeholder_pink_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#781A4C"/><stop offset="100%" stop-color="#330820"/></linearGradient>
+    <linearGradient id="ui_placeholder_pink_glyph" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFE6F4"/><stop offset="30%" stop-color="#FFA8D8"/><stop offset="68%" stop-color="#EC56A8"/><stop offset="100%" stop-color="#B52472"/></linearGradient>
+    <linearGradient id="ui_placeholder_node_pink" x1="18%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="26%" stop-color="#FFD0EA"/><stop offset="66%" stop-color="#F05EA8"/><stop offset="100%" stop-color="#B52472"/></linearGradient>
+  </defs>
+  <g id="ui_placeholder_cad_corner_brackets" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g id="ui_placeholder_brackets_shadow" stroke="#062B38" stroke-width="3.2" stroke-opacity="0.48">
+      <path d="M44,66 L44,50 Q44,44 50,44 L66,44"/>
+      <path d="M190,44 L206,44 Q212,44 212,50 L212,66"/>
+      <path d="M44,190 L44,206 Q44,212 50,212 L66,212"/>
+      <path d="M190,212 L206,212 Q212,212 212,206 L212,190"/>
+    </g>
+    <g id="ui_placeholder_brackets_face" stroke="#A8F5FF" stroke-width="2.6" stroke-opacity="0.78">
+      <path d="M44,64 L44,48 Q44,42 50,42 L66,42"/>
+      <path d="M190,42 L206,42 Q212,42 212,48 L212,64"/>
+      <path d="M44,188 L44,204 Q44,210 50,210 L66,210"/>
+      <path d="M190,210 L206,210 Q212,210 212,204 L212,188"/>
+    </g>
+  </g>
+  <g id="ui_placeholder_frosted_blueprint_tile">
+    <path d="M74,55.5 L182,55.5 Q204,55.5 204,77.5 L204,185.5 Q204,207.5 182,207.5 L74,207.5 Q52,207.5 52,185.5 L52,77.5 Q52,55.5 74,55.5 Z" fill="url(#ui_placeholder_teal_extrude)"/>
+    <path d="M74,50 L182,50 Q204,50 204,72 L204,180 Q204,202 182,202 L74,202 Q52,202 52,180 L52,72 Q52,50 74,50 Z" fill="url(#ui_placeholder_bp_glass)"/>
+    <path d="M74,51 L176,51 L53,174 L53,72 Q53,51 74,51 Z" fill="url(#ui_placeholder_bp_sheen)"/>
+    <g id="ui_placeholder_construction_guides" fill="none" stroke="#7AEBF8" stroke-linecap="round">
+      <line x1="72" y1="70" x2="184" y2="182" stroke-width="1.1" stroke-opacity="0.18" stroke-dasharray="5,5"/>
+      <line x1="184" y1="70" x2="72" y2="182" stroke-width="1.1" stroke-opacity="0.18" stroke-dasharray="5,5"/>
+      <circle cx="128" cy="126" r="46" stroke-width="1.15" stroke-opacity="0.24" stroke-dasharray="4.5,4.5"/>
+    </g>
+    <path d="M74,50 L182,50 Q204,50 204,72 L204,180 Q204,202 182,202 L74,202 Q52,202 52,180 L52,72 Q52,50 74,50 Z" fill="none" stroke="#8EF4FF" stroke-width="2.0" stroke-opacity="0.76" stroke-dasharray="9,6.5" stroke-linecap="round"/>
+    <path d="M82,51.2 L174,51.2" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.54" stroke-linecap="round"/>
+  </g>
+  <g id="ui_placeholder_pink_question_glyph">
+    <g id="ui_placeholder_question_hook" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M105,107.8 C105,97.3 115.3,88.8 128,88.8 C140.7,88.8 151,97.3 151,107.8 C151,120.3 128,122.8 128,135.8 L128,144.8" stroke="url(#ui_placeholder_pink_extrude)" stroke-width="15.2"/>
+      <path d="M105,103 C105,92.5 115.3,84 128,84 C140.7,84 151,92.5 151,103 C151,115.5 128,118 128,131 L128,140" stroke="#FFE0F0" stroke-width="15.0" stroke-opacity="0.88"/>
+      <path d="M105,103 C105,92.5 115.3,84 128,84 C140.7,84 151,92.5 151,103 C151,115.5 128,118 128,131 L128,140" stroke="url(#ui_placeholder_pink_glyph)" stroke-width="13.2"/>
+      <path d="M108.5,97 C112,87.5 123,83.8 134,85.2" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.90"/>
+    </g>
+    <g id="ui_placeholder_question_dot">
+      <circle cx="128" cy="169.3" r="8.6" fill="url(#ui_placeholder_pink_extrude)"/>
+      <circle cx="128" cy="164.5" r="8.5" fill="url(#ui_placeholder_node_pink)" stroke="#FFE0F0" stroke-width="1.2" stroke-opacity="0.90"/>
+      <path d="M122.5,162.9 Q123.4,159.8 126.5,158.9" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.90" stroke-linecap="round"/>
+      <circle cx="125.1" cy="161.6" r="1.2" fill="#FFFFFF" fill-opacity="0.78"/>
+      <path d="M134,167.2 Q132.8,169.9 130,170.8" fill="none" stroke="#FF9ED2" stroke-width="1.0" stroke-opacity="0.56" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

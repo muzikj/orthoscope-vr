@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_panel_nudge_slide_minus_slab_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5A7A"/><stop offset="100%" stop-color="#052236"/></linearGradient>
+    <linearGradient id="analysis_panel_nudge_slide_minus_plane_glass" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#E6F7FF" stop-opacity="0.76"/><stop offset="44%" stop-color="#78C8FF" stop-opacity="0.58"/><stop offset="80%" stop-color="#268CE0" stop-opacity="0.50"/><stop offset="100%" stop-color="#0E4D82" stop-opacity="0.62"/></linearGradient>
+    <linearGradient id="analysis_panel_nudge_slide_minus_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_panel_nudge_slide_minus_arrow_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#E6F8FC"/><stop offset="80%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="analysis_panel_nudge_slide_minus_diamond_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E28"/><stop offset="100%" stop-color="#052611"/></linearGradient>
+    <linearGradient id="analysis_panel_nudge_slide_minus_diamond_emerald" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EAFFF0"/><stop offset="36%" stop-color="#7CF29C"/><stop offset="74%" stop-color="#2DC258"/><stop offset="100%" stop-color="#147C34"/></linearGradient>
+  </defs>
+  <g id="analysis_panel_nudge_slide_minus_slice_datum_bar">
+    <path d="M174,75 L194,75 L194,186.5 Q194,193.5 187,193.5 L181,193.5 Q174,193.5 174,186.5 Z" fill="url(#analysis_panel_nudge_slide_minus_slab_extrude)"/>
+    <path d="M181,68 L187,68 Q194,68 194,75 L194,181 Q194,188 187,188 L181,188 Q174,188 174,181 L174,75 Q174,68 181,68 Z" fill="url(#analysis_panel_nudge_slide_minus_plane_glass)" stroke="#B8E6FF" stroke-width="1.35" stroke-opacity="0.88"/>
+    <line x1="184" y1="79" x2="184" y2="177" fill="none" stroke="#E8F9FF" stroke-width="1.3" stroke-opacity="0.62" stroke-dasharray="4.5,3.5" stroke-linecap="round"/>
+    <path d="M179.5,69.1 L188.5,69.1" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.94" stroke-linecap="round"/>
+    <path d="M175.3,76.5 L175.3,179.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.72" stroke-linecap="round"/>
+    <g id="analysis_panel_nudge_slide_minus_emerald_pip">
+      <path d="M183.1,124.9 Q184,124 184.9,124.9 L188.6,128.6 Q189.5,129.5 188.6,130.4 L184.9,134.1 Q184,135 183.1,134.1 L179.4,130.4 Q178.5,129.5 179.4,128.6 Z" fill="url(#analysis_panel_nudge_slide_minus_diamond_extrude)"/>
+      <path d="M183.1,123.4 Q184,122.5 184.9,123.4 L188.6,127.1 Q189.5,128 188.6,128.9 L184.9,132.6 Q184,133.5 183.1,132.6 L179.4,128.9 Q178.5,128 179.4,127.1 Z" fill="url(#analysis_panel_nudge_slide_minus_diamond_emerald)" stroke="#D4FFE0" stroke-width="0.95" stroke-opacity="0.90"/>
+    </g>
+  </g>
+  <g id="analysis_panel_nudge_slide_minus_step_arrow">
+    <path d="M63.5,129.5 L105.8,92.1 Q111,87.5 111,94.5 L111,116.5 L151,116.5 Q157,116.5 157,122.5 L157,144.5 Q157,150.5 151,150.5 L111,150.5 L111,172.5 Q111,179.5 105.8,174.9 L63.5,137.5 Q59,133.5 63.5,129.5 Z" fill="url(#analysis_panel_nudge_slide_minus_teal_extrude)"/>
+    <path d="M63.5,124 L105.8,86.6 Q111,82 111,89 L111,111 L151,111 Q157,111 157,117 L157,139 Q157,145 151,145 L111,145 L111,167 Q111,174 105.8,169.4 L63.5,132 Q59,128 63.5,124 Z" fill="url(#analysis_panel_nudge_slide_minus_arrow_pearl)" stroke="#C8FAFF" stroke-width="1.0" stroke-opacity="0.76" stroke-linejoin="round"/>
+    <path d="M66.5,122.4 L104.2,89 M114,112.2 L150.5,112.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-opacity="0.94" stroke-linecap="round"/>
+  </g>
+</svg>
