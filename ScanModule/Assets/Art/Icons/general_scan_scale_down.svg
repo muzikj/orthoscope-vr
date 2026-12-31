@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="scan_scale_down_origin_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#DDFBFF" stop-opacity="0.14"/><stop offset="55%" stop-color="#45D5EB" stop-opacity="0.08"/><stop offset="100%" stop-color="#0E6378" stop-opacity="0.20"/></linearGradient>
+    <linearGradient id="scan_scale_down_block_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D5E74"/><stop offset="100%" stop-color="#04232E"/></linearGradient>
+    <linearGradient id="scan_scale_down_block_face" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#60E6F7"/><stop offset="48%" stop-color="#1CA9C3"/><stop offset="100%" stop-color="#0D5E73"/></linearGradient>
+    <linearGradient id="scan_scale_down_block_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.22"/><stop offset="48%" stop-color="#4ADCF0" stop-opacity="0.06"/><stop offset="100%" stop-color="#062A36" stop-opacity="0.14"/></linearGradient>
+    <linearGradient id="scan_scale_down_arrow_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="scan_scale_down_arrow_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#E4F8FC"/><stop offset="80%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+  </defs>
+  <g id="scan_scale_down_large_origin_footprint">
+    <rect x="76" y="76" width="104" height="104" rx="14" fill="url(#scan_scale_down_origin_glass)" stroke="#93F4FF" stroke-width="1.75" stroke-opacity="0.46" stroke-dasharray="6,4.5" stroke-linecap="round"/>
+  </g>
+  <g id="scan_scale_down_small_target_block">
+    <rect x="101" y="106" width="54" height="54" rx="8.5" fill="url(#scan_scale_down_block_extrude)"/>
+    <rect x="101" y="101" width="54" height="54" rx="8.5" fill="url(#scan_scale_down_block_face)"/>
+    <rect x="101" y="101" width="54" height="54" rx="8.5" fill="url(#scan_scale_down_block_glass)" stroke="#C8FAFF" stroke-width="1.15" stroke-opacity="0.82"/>
+    <path d="M109.5,102 L146.5,102" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.94" stroke-linecap="round"/>
+  </g>
+  <g id="scan_scale_down_inward_scale_arrows">
+    <path d="M88,89.4 Q88,92.2 85.2,92.2 L66.2,92.2 Q63,92.2 65.3,89.9 L72.2,83 L58.2,69 Q56.2,67 58.2,65 L60.8,62.4 Q62.8,60.4 64.8,62.4 L78.8,76.4 L85.7,69.5 Q88,67.2 88,70.4 Z" fill="url(#scan_scale_down_arrow_extrude)"/>
+    <path d="M168,89.4 Q168,92.2 170.8,92.2 L189.8,92.2 Q193,92.2 190.7,89.9 L183.8,83 L197.8,69 Q199.8,67 197.8,65 L195.2,62.4 Q193.2,60.4 191.2,62.4 L177.2,76.4 L170.3,69.5 Q168,67.2 168,70.4 Z" fill="url(#scan_scale_down_arrow_extrude)"/>
+    <path d="M88,175 Q88,172.2 85.2,172.2 L66.2,172.2 Q63,172.2 65.3,174.5 L72.2,181.4 L58.2,195.4 Q56.2,197.4 58.2,199.4 L60.8,202 Q62.8,204 64.8,202 L78.8,188 L85.7,194.9 Q88,197.2 88,194 Z" fill="url(#scan_scale_down_arrow_extrude)"/>
+    <path d="M168,175 Q168,172.2 170.8,172.2 L189.8,172.2 Q193,172.2 190.7,174.5 L183.8,181.4 L197.8,195.4 Q199.8,197.4 197.8,199.4 L195.2,202 Q193.2,204 191.2,202 L177.2,188 L170.3,194.9 Q168,197.2 168,194 Z" fill="url(#scan_scale_down_arrow_extrude)"/>
+    <path d="M88,85.2 Q88,88 85.2,88 L66.2,88 Q63,88 65.3,85.7 L72.2,78.8 L58.2,64.8 Q56.2,62.8 58.2,60.8 L60.8,58.2 Q62.8,56.2 64.8,58.2 L78.8,72.2 L85.7,65.3 Q88,63 88,66.2 Z" fill="url(#scan_scale_down_arrow_face)" stroke="#C8FAFF" stroke-width="0.9" stroke-opacity="0.72"/>
+    <path d="M168,85.2 Q168,88 170.8,88 L189.8,88 Q193,88 190.7,85.7 L183.8,78.8 L197.8,64.8 Q199.8,62.8 197.8,60.8 L195.2,58.2 Q193.2,56.2 191.2,58.2 L177.2,72.2 L170.3,65.3 Q168,63 168,66.2 Z" fill="url(#scan_scale_down_arrow_face)" stroke="#C8FAFF" stroke-width="0.9" stroke-opacity="0.72"/>
+    <path d="M88,170.8 Q88,168 85.2,168 L66.2,168 Q63,168 65.3,170.3 L72.2,177.2 L58.2,191.2 Q56.2,193.2 58.2,195.2 L60.8,197.8 Q62.8,199.8 64.8,197.8 L78.8,183.8 L85.7,190.7 Q88,193 88,189.8 Z" fill="url(#scan_scale_down_arrow_face)" stroke="#C8FAFF" stroke-width="0.9" stroke-opacity="0.72"/>
+    <path d="M168,170.8 Q168,168 170.8,168 L189.8,168 Q193,168 190.7,170.3 L183.8,177.2 L197.8,191.2 Q199.8,193.2 197.8,195.2 L195.2,197.8 Q193.2,199.8 191.2,197.8 L177.2,183.8 L170.3,190.7 Q168,193 168,189.8 Z" fill="url(#scan_scale_down_arrow_face)" stroke="#C8FAFF" stroke-width="0.9" stroke-opacity="0.72"/>
+    <g id="scan_scale_down_arrow_speculars" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.92" stroke-linecap="round">
+      <path d="M64.5,59.2 L78,72.7"/>
+      <path d="M191.5,59.2 L178,72.7"/>
+      <path d="M67,169 L84.5,169"/>
+      <path d="M171.5,169 L189,169"/>
+    </g>
+  </g>
+</svg>

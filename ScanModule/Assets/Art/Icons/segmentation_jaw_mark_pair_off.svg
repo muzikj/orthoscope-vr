@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="jaw_mark_pair_off_link_extrude" gradientUnits="userSpaceOnUse" x1="65" y1="65" x2="195" y2="195"><stop offset="0%" stop-color="#0E2632"/><stop offset="100%" stop-color="#05131B"/></linearGradient>
+    <linearGradient id="jaw_mark_pair_off_link_slate" gradientUnits="userSpaceOnUse" x1="72" y1="64" x2="188" y2="188"><stop offset="0%" stop-color="#A6CCD9"/><stop offset="46%" stop-color="#5B8596"/><stop offset="100%" stop-color="#284A59"/></linearGradient>
+    <linearGradient id="jaw_mark_pair_off_tick_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0A3C4C"/><stop offset="100%" stop-color="#041822"/></linearGradient>
+    <linearGradient id="jaw_mark_pair_off_tick_cyan" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF"/><stop offset="48%" stop-color="#88F2FF"/><stop offset="100%" stop-color="#2CC2DA"/></linearGradient>
+  </defs>
+  <g id="jaw_mark_pair_off_link_half_lower_left" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92.3,134.6 L69.7,157.2 C60.7,166.2 60.7,180.8 69.7,189.8 C78.7,198.8 93.3,198.8 102.3,189.8 L124.9,167.2" stroke="url(#jaw_mark_pair_off_link_extrude)" stroke-width="17"/>
+    <path d="M92.3,129.1 L69.7,151.7 C60.7,160.7 60.7,175.3 69.7,184.3 C78.7,193.3 93.3,193.3 102.3,184.3 L124.9,161.7" stroke="#081C26" stroke-width="18.2" stroke-opacity="0.52"/>
+    <path d="M92.3,129.1 L69.7,151.7 C60.7,160.7 60.7,175.3 69.7,184.3 C78.7,193.3 93.3,193.3 102.3,184.3 L124.9,161.7" stroke="url(#jaw_mark_pair_off_link_slate)" stroke-width="16"/>
+    <path d="M90.5,127.1 L68.8,148.8 C62.2,155.4 61.5,165.4 65.5,173.4" stroke="#E0F3FA" stroke-width="2.5" stroke-opacity="0.78"/>
+    <path d="M122.4,159.8 L104.2,178" stroke="#CFE9F2" stroke-width="2" stroke-opacity="0.54"/>
+  </g>
+  <g id="jaw_mark_pair_off_link_half_upper_right" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M131.1,95.8 L153.7,73.2 C162.7,64.2 177.3,64.2 186.3,73.2 C195.3,82.2 195.3,96.8 186.3,105.8 L163.7,128.4" stroke="url(#jaw_mark_pair_off_link_extrude)" stroke-width="17"/>
+    <path d="M131.1,90.3 L153.7,67.7 C162.7,58.7 177.3,58.7 186.3,67.7 C195.3,76.7 195.3,91.3 186.3,100.3 L163.7,122.9" stroke="#081C26" stroke-width="18.2" stroke-opacity="0.52"/>
+    <path d="M131.1,90.3 L153.7,67.7 C162.7,58.7 177.3,58.7 186.3,67.7 C195.3,76.7 195.3,91.3 186.3,100.3 L163.7,122.9" stroke="url(#jaw_mark_pair_off_link_slate)" stroke-width="16"/>
+    <path d="M132.5,85.6 L153.4,64.7 C161.6,57.2 174.4,57.2 183,65.2" stroke="#E0F3FA" stroke-width="2.6" stroke-opacity="0.82"/>
+    <path d="M187.5,88.2 C188.4,92.8 186.8,97.4 183.5,100.8 L165.8,118.5" stroke="#CFE9F2" stroke-width="2" stroke-opacity="0.52"/>
+  </g>
+  <g id="jaw_mark_pair_off_separation_snap_ticks" fill="none" stroke-linecap="round">
+    <path d="M111.5,112.5 L95.5,96.5" stroke="url(#jaw_mark_pair_off_tick_extrude)" stroke-width="5.2"/>
+    <path d="M123,124 L133,134" stroke="url(#jaw_mark_pair_off_tick_extrude)" stroke-width="4.6"/>
+    <path d="M144.5,145.5 L160.5,161.5" stroke="url(#jaw_mark_pair_off_tick_extrude)" stroke-width="5.2"/>
+    <path d="M111.5,109.5 L95.5,93.5" stroke="url(#jaw_mark_pair_off_tick_cyan)" stroke-width="4.2"/>
+    <path d="M123,121 L133,131" stroke="url(#jaw_mark_pair_off_tick_cyan)" stroke-width="3.6" stroke-opacity="0.88"/>
+    <path d="M144.5,142.5 L160.5,158.5" stroke="url(#jaw_mark_pair_off_tick_cyan)" stroke-width="4.2"/>
+    <path d="M110,108 L97,95" stroke="#FFFFFF" stroke-width="1.35" stroke-opacity="0.88"/>
+    <path d="M146,144 L159,157" stroke="#FFFFFF" stroke-width="1.35" stroke-opacity="0.88"/>
+  </g>
+</svg>

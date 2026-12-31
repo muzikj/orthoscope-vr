@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="odontogram_reselect_back_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#083B4B"/><stop offset="100%" stop-color="#031821"/></linearGradient>
+    <linearGradient id="odontogram_reselect_back_face" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#176D82"/><stop offset="55%" stop-color="#0C4A5C"/><stop offset="100%" stop-color="#062936"/></linearGradient>
+    <linearGradient id="odontogram_reselect_front_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="odontogram_reselect_front_face" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#1B849B"/><stop offset="52%" stop-color="#0D5164"/><stop offset="100%" stop-color="#062936"/></linearGradient>
+    <linearGradient id="odontogram_reselect_card_frost" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.24"/><stop offset="48%" stop-color="#4ADCF0" stop-opacity="0.08"/><stop offset="100%" stop-color="#052430" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="odontogram_reselect_hud_bar_active" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/><stop offset="100%" stop-color="#76EAF9" stop-opacity="0.52"/></linearGradient>
+    <linearGradient id="odontogram_reselect_palate_well" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#041C26" stop-opacity="0.54"/><stop offset="100%" stop-color="#083A4A" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="odontogram_reselect_arch_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0A4556"/><stop offset="100%" stop-color="#041C26"/></linearGradient>
+    <linearGradient id="odontogram_reselect_arch_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#E6F8FC"/><stop offset="80%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="odontogram_reselect_occlusal_basin" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#4C9BB4" stop-opacity="0.44"/><stop offset="55%" stop-color="#89CDE0" stop-opacity="0.24"/><stop offset="100%" stop-color="#EBF9FD" stop-opacity="0.16"/></linearGradient>
+    <linearGradient id="odontogram_reselect_arrow_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="odontogram_reselect_arrow_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#E4F8FC"/><stop offset="80%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+  </defs>
+  <g id="odontogram_reselect_back_standby_card">
+    <rect x="104" y="50" width="100" height="105" rx="13" fill="url(#odontogram_reselect_back_extrude)"/>
+    <rect x="104" y="50" width="100" height="100" rx="13" fill="url(#odontogram_reselect_back_face)" stroke="#5CC8DA" stroke-width="1.0" stroke-opacity="0.40"/>
+    <path d="M117,51 L191,51" fill="none" stroke="#9CEEF9" stroke-width="1.15" stroke-opacity="0.34" stroke-linecap="round"/>
+    <g id="odontogram_reselect_back_hud_chrome">
+      <circle cx="118" cy="63.5" r="2.4" fill="#5CC8DA" fill-opacity="0.42"/>
+      <rect x="124.5" y="61.5" width="34" height="4" rx="2" fill="#7DDCEB" fill-opacity="0.30"/>
+      <line x1="116" y1="71.5" x2="192" y2="71.5" stroke="#6CD9EA" stroke-width="0.9" stroke-opacity="0.20" stroke-linecap="round"/>
+    </g>
+    <g id="odontogram_reselect_back_standby_arch">
+      <path d="M128.2,123.8 C128.7,108 132.5,97.5 139.8,93.2 C146.2,89.8 161.8,89.8 168.2,93.2 C175.5,97.5 179.3,108 179.8,123.8" fill="none" stroke="#5CC8DA" stroke-width="6.0" stroke-opacity="0.12" stroke-linecap="round"/>
+      <path d="M152.9,90 C152.8,87.3 150,86 146.8,86.2 C143.4,86.4 140.8,88.1 140.6,90.8 C140.4,93.7 142.6,97 146.9,97.2 C150.9,97.4 153,95 152.9,90 Z M155.1,90 C155.2,87.3 158,86 161.2,86.2 C164.6,86.4 167.2,88.1 167.4,90.8 C167.6,93.7 165.4,97 161.1,97.2 C157.1,97.4 155,95 155.1,90 Z M138.5,92.5 C136.6,90.2 132.2,89.5 130.4,91 C128.6,92.4 128.6,96.9 130.5,99.2 C132.4,101.4 135.9,101.7 138,100 C140.1,98.2 140.4,94.7 138.5,92.5 Z M169.5,92.5 C171.4,90.2 175.8,89.5 177.6,91 C179.4,92.4 179.4,96.9 177.5,99.2 C175.6,101.4 172.1,101.7 170,100 C167.9,98.2 167.6,94.7 169.5,92.5 Z M130.1,102.6 C126.2,101.5 123.1,103 122.2,106.1 C121.4,109.1 123.4,112 127.3,113 C131.2,114.1 134.3,112.6 135.2,109.5 C136,106.4 134,103.6 130.1,102.6 Z M177.9,102.6 C181.8,101.5 184.9,103 185.8,106.1 C186.6,109.1 184.6,112 180.7,113 C176.8,114.1 173.7,112.6 172.8,109.5 C172,106.4 174,103.6 177.9,102.6 Z M127.5,115.3 C120.9,115.9 119.1,118 119.5,124.6 C120.2,131.1 122.4,132.8 128.9,132.2 C135.5,131.7 137.1,129.6 136.6,123.1 C136,116.5 134,114.8 127.5,115.3 Z M180.5,115.3 C187.1,115.9 188.9,118 188.5,124.6 C187.8,131.1 185.6,132.8 179.1,132.2 C172.5,131.7 170.9,129.6 171.4,123.1 C172,116.5 174,114.8 180.5,115.3 Z" fill="#7DDCEB" fill-opacity="0.30" stroke="#9AEBF7" stroke-width="0.95" stroke-opacity="0.42" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g id="odontogram_reselect_front_card_cast_shadow">
+    <path d="M104,100 L143,100 Q156,100 156,113 L156,150 L117,150 Q104,150 104,137 Z" fill="#031821" fill-opacity="0.44"/>
+  </g>
+  <g id="odontogram_reselect_front_active_card">
+    <rect x="50" y="96" width="100" height="105.5" rx="13" fill="url(#odontogram_reselect_front_extrude)"/>
+    <rect x="50" y="96" width="100" height="100" rx="13" fill="url(#odontogram_reselect_front_face)" stroke="#93F4FF" stroke-width="1.1" stroke-opacity="0.68"/>
+    <rect x="51" y="97" width="98" height="98" rx="12" fill="url(#odontogram_reselect_card_frost)"/>
+    <path d="M63,97.1 L137,97.1" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
+    <g id="odontogram_reselect_front_hud_chrome">
+      <circle cx="64" cy="109.5" r="2.4" fill="#9BF5FF"/>
+      <circle cx="64" cy="109.5" r="1.1" fill="#FFFFFF"/>
+      <rect x="70.5" y="107.5" width="34" height="4" rx="2" fill="url(#odontogram_reselect_hud_bar_active)"/>
+      <line x1="62" y1="117.5" x2="138" y2="117.5" stroke="#88F2FF" stroke-width="0.9" stroke-opacity="0.28" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="odontogram_reselect_front_odontogram_arch">
+    <path d="M82,160.5 C82,149.8 89.8,142.5 100,142.5 C110.2,142.5 118,149.8 118,160.5 C118,166.8 117.8,172 117.4,176.5 Q100,182 82.6,176.5 C82.2,172 82,166.8 82,160.5 Z" fill="url(#odontogram_reselect_palate_well)"/>
+    <path d="M74.2,169.8 C74.7,154 78.5,143.5 85.8,139.2 C92.2,135.8 107.8,135.8 114.2,139.2 C121.5,143.5 125.3,154 125.8,169.8" fill="none" stroke="#4ACFE3" stroke-width="6.2" stroke-opacity="0.22" stroke-linecap="round"/>
+    <path d="M98.9,138 C98.8,135.3 96,134 92.8,134.2 C89.4,134.4 86.8,136.1 86.6,138.8 C86.4,141.7 88.6,145 92.9,145.2 C96.9,145.4 99,143 98.9,138 Z M101.1,138 C101.2,135.3 104,134 107.2,134.2 C110.6,134.4 113.2,136.1 113.4,138.8 C113.6,141.7 111.4,145 107.1,145.2 C103.1,145.4 101,143 101.1,138 Z M84.5,140.5 C82.6,138.2 78.2,137.5 76.4,139 C74.6,140.4 74.6,144.9 76.5,147.2 C78.4,149.4 81.9,149.7 84,148 C86.1,146.2 86.4,142.7 84.5,140.5 Z M115.5,140.5 C117.4,138.2 121.8,137.5 123.6,139 C125.4,140.4 125.4,144.9 123.5,147.2 C121.6,149.4 118.1,149.7 116,148 C113.9,146.2 113.6,142.7 115.5,140.5 Z M76.1,150.6 C72.2,149.5 69.1,151 68.2,154.1 C67.4,157.1 69.4,160 73.3,161 C77.2,162.1 80.3,160.6 81.2,157.5 C82,154.4 80,151.6 76.1,150.6 Z M123.9,150.6 C127.8,149.5 130.9,151 131.8,154.1 C132.6,157.1 130.6,160 126.7,161 C122.8,162.1 119.7,160.6 118.8,157.5 C118,154.4 120,151.6 123.9,150.6 Z M73.5,163.3 C66.9,163.9 65.1,166 65.5,172.6 C66.2,179.1 68.4,180.8 74.9,180.2 C81.5,179.7 83.1,177.6 82.6,171.1 C82,164.5 80,162.8 73.5,163.3 Z M126.5,163.3 C133.1,163.9 134.9,166 134.5,172.6 C133.8,179.1 131.6,180.8 125.1,180.2 C118.5,179.7 116.9,177.6 117.4,171.1 C118,164.5 120,162.8 126.5,163.3 Z" fill="url(#odontogram_reselect_arch_extrude)"/>
+    <path d="M98.9,136 C98.8,133.3 96,132 92.8,132.2 C89.4,132.4 86.8,134.1 86.6,136.8 C86.4,139.7 88.6,143 92.9,143.2 C96.9,143.4 99,141 98.9,136 Z M101.1,136 C101.2,133.3 104,132 107.2,132.2 C110.6,132.4 113.2,134.1 113.4,136.8 C113.6,139.7 111.4,143 107.1,143.2 C103.1,143.4 101,141 101.1,136 Z M84.5,138.5 C82.6,136.2 78.2,135.5 76.4,137 C74.6,138.4 74.6,142.9 76.5,145.2 C78.4,147.4 81.9,147.7 84,146 C86.1,144.2 86.4,140.7 84.5,138.5 Z M115.5,138.5 C117.4,136.2 121.8,135.5 123.6,137 C125.4,138.4 125.4,142.9 123.5,145.2 C121.6,147.4 118.1,147.7 116,146 C113.9,144.2 113.6,140.7 115.5,138.5 Z M76.1,148.6 C72.2,147.5 69.1,149 68.2,152.1 C67.4,155.1 69.4,158 73.3,159 C77.2,160.1 80.3,158.6 81.2,155.5 C82,152.4 80,149.6 76.1,148.6 Z M123.9,148.6 C127.8,147.5 130.9,149 131.8,152.1 C132.6,155.1 130.6,158 126.7,159 C122.8,160.1 119.7,158.6 118.8,155.5 C118,152.4 120,149.6 123.9,148.6 Z M73.5,161.3 C66.9,161.9 65.1,164 65.5,170.6 C66.2,177.1 68.4,178.8 74.9,178.2 C81.5,177.7 83.1,175.6 82.6,169.1 C82,162.5 80,160.8 73.5,161.3 Z M126.5,161.3 C133.1,161.9 134.9,164 134.5,170.6 C133.8,177.1 131.6,178.8 125.1,178.2 C118.5,177.7 116.9,175.6 117.4,169.1 C118,162.5 120,160.8 126.5,161.3 Z" fill="url(#odontogram_reselect_arch_pearl)" stroke="#CCF9FF" stroke-width="0.95" stroke-opacity="0.78" stroke-linejoin="round"/>
+    <g id="odontogram_reselect_front_occlusal_basins" fill="url(#odontogram_reselect_occlusal_basin)">
+      <path d="M96.2,138.2 C94.6,136.9 91.2,137.1 89.9,138.5 C90.5,141.1 95.4,141 96.2,138.2 Z"/>
+      <path d="M103.8,138.2 C105.4,136.9 108.8,137.1 110.1,138.5 C109.5,141.1 104.6,141 103.8,138.2 Z"/>
+      <path d="M82.8,141.1 C81.3,139.8 79.3,140.4 78.7,142.2 C78.4,143.9 80.5,145.4 82.5,144.3 C83.6,143.5 83.8,142 82.8,141.1 Z"/>
+      <path d="M117.2,141.1 C118.7,139.8 120.7,140.4 121.3,142.2 C121.6,143.9 119.5,145.4 117.5,144.3 C116.4,143.5 116.2,142 117.2,141.1 Z"/>
+      <path d="M75.4,151.3 C73.3,150.7 71.6,151.5 71,152.8 C70.6,154.5 71.7,156.2 74,156.3 C76.1,156.9 77.8,156.1 78.4,154.8 C78.8,153.1 77.7,151.4 75.4,151.3 Z"/>
+      <path d="M124.6,151.3 C126.7,150.7 128.4,151.5 129,152.8 C129.4,154.5 128.3,156.2 126,156.3 C123.9,156.9 122.2,156.1 121.6,154.8 C121.2,153.1 122.3,151.4 124.6,151.3 Z"/>
+      <path d="M73.8,165.4 C70.2,165.7 69.2,166.9 69.7,170.2 C70.1,173.6 71.3,174.6 74.6,174.2 C78.1,173.9 79.1,172.7 78.7,169.4 C78.3,166 77.1,165 73.8,165.4 Z"/>
+      <path d="M126.2,165.4 C129.8,165.7 130.8,166.9 130.3,170.2 C129.9,173.6 128.7,174.6 125.4,174.2 C121.9,173.9 120.9,172.7 121.3,169.4 C121.7,166 122.9,165 126.2,165.4 Z"/>
+    </g>
+    <g id="odontogram_reselect_front_enamel_glints" fill="none" stroke="#FFFFFF" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round">
+      <path d="M90.1,134.2 Q93.4,132.9 96.8,134.2"/>
+      <path d="M103.2,134.2 Q106.6,132.9 109.9,134.2"/>
+      <path d="M68.2,164.6 Q70.6,162.7 74.2,162.9"/>
+      <path d="M125.8,162.9 Q129.4,162.7 131.8,164.6"/>
+    </g>
+  </g>
+  <g id="odontogram_reselect_swap_arrows">
+    <g id="odontogram_reselect_swap_arrow_upper_left">
+      <path d="M52.6,86.2 L52.6,82 C52.6,65 66.1,51.1 83.1,50.6 C83.6,50.6 84,50.2 84,49.7 L84,47.1 C84,46 85.1,45.4 86.1,45.9 L98.1,52.3 C98.7,52.7 99.1,53.3 99.1,54 L99.1,58.2 C99.1,58.9 98.7,59.5 98.1,59.9 L86.1,66.3 C85.1,66.8 84,66.2 84,65.1 L84,62.5 C84,62 83.6,61.6 83.1,61.6 C69.9,62.1 59.4,73 59.4,86.2 C59.4,87.3 58.5,88.2 57.4,88.2 L54.6,88.2 C53.5,88.2 52.6,87.3 52.6,86.2 Z" fill="url(#odontogram_reselect_arrow_extrude)"/>
+      <path d="M52.6,82 C52.6,65 66.1,51.1 83.1,50.6 C83.6,50.6 84,50.2 84,49.7 L84,47.1 C84,46 85.1,45.4 86.1,45.9 L98.1,52.3 C99.4,53 99.4,55 98.1,55.7 L86.1,62.1 C85.1,62.6 84,62 84,60.9 L84,58.3 C84,57.8 83.6,57.4 83.1,57.4 C69.9,57.9 59.4,68.8 59.4,82 C59.4,83.1 58.5,84 57.4,84 L54.6,84 C53.5,84 52.6,83.1 52.6,82 Z" fill="url(#odontogram_reselect_arrow_face)" stroke="#C8FAFF" stroke-width="0.9" stroke-opacity="0.72" stroke-linejoin="round"/>
+      <path d="M56,74.5 Q60.8,58.8 76.5,54" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.86" stroke-linecap="round"/>
+      <path d="M88.2,47 L96.4,51.4" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.90" stroke-linecap="round"/>
+    </g>
+    <g id="odontogram_reselect_swap_arrow_lower_right">
+      <path d="M201.4,170 L201.4,174.2 C201.4,191.2 187.9,205.1 170.9,205.6 C170.4,205.6 170,206 170,206.5 L170,209.1 C170,210.2 168.9,210.8 167.9,210.3 L155.9,203.9 C155.3,203.5 154.9,202.9 154.9,202.2 L154.9,198 C154.9,197.3 155.3,196.7 155.9,196.3 L167.9,189.9 C168.9,189.4 170,190 170,191.1 L170,193.7 C170,194.2 170.4,194.6 170.9,194.6 C184.1,194.1 194.6,183.2 194.6,170 C194.6,168.9 195.5,168 196.6,168 L199.4,168 C200.5,168 201.4,168.9 201.4,170 Z" fill="url(#odontogram_reselect_arrow_extrude)"/>
+      <path d="M201.4,170 C201.4,187 187.9,200.9 170.9,201.4 C170.4,201.4 170,201.8 170,202.3 L170,204.9 C170,206 168.9,206.6 167.9,206.1 L155.9,199.7 C154.6,199 154.6,197 155.9,196.3 L167.9,189.9 C168.9,189.4 170,190 170,191.1 L170,193.7 C170,194.2 170.4,194.6 170.9,194.6 C184.1,194.1 194.6,183.2 194.6,170 C194.6,168.9 195.5,168 196.6,168 L199.4,168 C200.5,168 201.4,168.9 201.4,170 Z" fill="url(#odontogram_reselect_arrow_face)" stroke="#C8FAFF" stroke-width="0.9" stroke-opacity="0.72" stroke-linejoin="round"/>
+      <path d="M196.4,169.2 L199.6,169.2" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.88" stroke-linecap="round"/>
+      <path d="M195.5,178.3 Q191,191 178.3,195.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.72" stroke-linecap="round"/>
+      <path d="M157.6,195.4 L166.2,190.8" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.86" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

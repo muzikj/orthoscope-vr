@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_summary_hide_panel_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4A5B"/><stop offset="100%" stop-color="#041E28"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_panel_body" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#13687D"/><stop offset="52%" stop-color="#0B4657"/><stop offset="100%" stop-color="#062734"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_panel_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#E6FCFF" stop-opacity="0.24"/><stop offset="48%" stop-color="#4ADCF0" stop-opacity="0.08"/><stop offset="100%" stop-color="#062A36" stop-opacity="0.14"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_header_bar" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#36BFD8" stop-opacity="0.72"/><stop offset="52%" stop-color="#167E96" stop-opacity="0.76"/><stop offset="100%" stop-color="#0C5165" stop-opacity="0.84"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_kpi_bg" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#0D4B5E" stop-opacity="0.88"/><stop offset="100%" stop-color="#062835" stop-opacity="0.92"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_kpi_emerald" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#92D6D2"/><stop offset="50%" stop-color="#3A9696"/><stop offset="100%" stop-color="#1A5C66"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_kpi_cobalt" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#94D2E6"/><stop offset="50%" stop-color="#3A8AA8"/><stop offset="100%" stop-color="#1A5570"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_dot_muted" x1="18%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="#D4F3FC"/><stop offset="48%" stop-color="#7AC2D8"/><stop offset="100%" stop-color="#297490"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_row_bar" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#BCECF6" stop-opacity="0.64"/><stop offset="100%" stop-color="#6EC9DC" stop-opacity="0.56"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_badge_side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4F62"/><stop offset="100%" stop-color="#041F2A"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_badge_face" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#38CCE2"/><stop offset="52%" stop-color="#147C94"/><stop offset="100%" stop-color="#094658"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_badge_knockout" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#239CB4"/><stop offset="50%" stop-color="#147A92"/><stop offset="100%" stop-color="#0D5D72"/></linearGradient>
+    <linearGradient id="analysis_summary_hide_badge_glyph" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#EEF9FC"/><stop offset="100%" stop-color="#CBE7F0"/></linearGradient>
+  </defs>
+  <g id="analysis_summary_hide_hud_window_frame">
+    <path d="M44,67 L192,67 L192,169 Q192,180 181,180 L55,180 Q44,180 44,169 Z" fill="url(#analysis_summary_hide_panel_extrude)"/>
+    <path d="M55,50 L181,50 Q192,50 192,61 L192,163 Q192,174 181,174 L55,174 Q44,174 44,163 L44,61 Q44,50 55,50 Z" fill="url(#analysis_summary_hide_panel_body)"/>
+    <path d="M55,50 L181,50 Q192,50 192,61 L192,74 L44,74 L44,61 Q44,50 55,50 Z" fill="url(#analysis_summary_hide_header_bar)"/>
+    <path d="M55,50 L181,50 Q192,50 192,61 L192,163 Q192,174 181,174 L55,174 Q44,174 44,163 L44,61 Q44,50 55,50 Z" fill="url(#analysis_summary_hide_panel_glass)" stroke="#8EF4FF" stroke-width="1.2" stroke-opacity="0.62"/>
+    <line x1="45" y1="74" x2="191" y2="74" stroke="#8EF4FF" stroke-width="1.1" stroke-opacity="0.58"/>
+    <path d="M56,51 L180,51" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.92" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_summary_hide_header_chrome">
+    <rect x="55" y="58.5" width="62" height="7" rx="3.5" fill="#B6EBF6" fill-opacity="0.64"/>
+    <rect x="165" y="58.5" width="16" height="7" rx="3.5" fill="#68CFE0" fill-opacity="0.38"/>
+  </g>
+  <g id="analysis_summary_hide_kpi_metric_cards">
+    <rect x="55" y="83" width="59" height="40" rx="6.5" fill="url(#analysis_summary_hide_kpi_bg)" stroke="#76E6F6" stroke-width="0.95" stroke-opacity="0.36"/>
+    <rect x="63" y="90.5" width="26" height="4.5" rx="2.2" fill="#8ED8E6" fill-opacity="0.48"/>
+    <rect x="63" y="102.8" width="43" height="13.5" rx="4.2" fill="#041F26" fill-opacity="0.48"/>
+    <rect x="63" y="101" width="43" height="13.5" rx="4.2" fill="url(#analysis_summary_hide_kpi_emerald)" stroke="#9CE0D8" stroke-width="0.85" stroke-opacity="0.44"/>
+    <path d="M67,102.5 L102,102.5" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.42" stroke-linecap="round"/>
+    <rect x="122" y="83" width="59" height="40" rx="6.5" fill="url(#analysis_summary_hide_kpi_bg)" stroke="#76E6F6" stroke-width="0.95" stroke-opacity="0.36"/>
+    <rect x="130" y="90.5" width="28" height="4.5" rx="2.2" fill="#8ED8E6" fill-opacity="0.48"/>
+    <rect x="130" y="102.8" width="43" height="13.5" rx="4.2" fill="#041C2B" fill-opacity="0.48"/>
+    <rect x="130" y="101" width="43" height="13.5" rx="4.2" fill="url(#analysis_summary_hide_kpi_cobalt)" stroke="#9AD4E8" stroke-width="0.85" stroke-opacity="0.44"/>
+    <path d="M134,102.5 L169,102.5" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.42" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_summary_hide_clinical_data_rows">
+    <rect x="55" y="132" width="96" height="13" rx="4.5" fill="#083444" fill-opacity="0.72" stroke="#6ADDF0" stroke-width="0.8" stroke-opacity="0.24"/>
+    <circle cx="63.5" cy="138.5" r="3.3" fill="url(#analysis_summary_hide_dot_muted)"/>
+    <rect x="72" y="136" width="69" height="5" rx="2.5" fill="url(#analysis_summary_hide_row_bar)"/>
+    <rect x="55" y="150" width="92" height="13" rx="4.5" fill="#083444" fill-opacity="0.72" stroke="#6ADDF0" stroke-width="0.8" stroke-opacity="0.24"/>
+    <circle cx="63.5" cy="156.5" r="3.3" fill="url(#analysis_summary_hide_dot_muted)"/>
+    <rect x="72" y="154" width="58" height="5" rx="2.5" fill="url(#analysis_summary_hide_row_bar)"/>
+  </g>
+  <g id="analysis_summary_hide_hide_badge">
+    <path d="M158,163.5 L210,163.5 L210,205.5 Q210,213 202.5,213 L165.5,213 Q158,213 158,205.5 Z" fill="url(#analysis_summary_hide_badge_side)"/>
+    <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#analysis_summary_hide_badge_face)" stroke="#A8F5FF" stroke-width="1" stroke-opacity="0.72"/>
+    <path d="M165.5,156.9 L202.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
+    <g id="analysis_summary_hide_slashed_eye_glyph">
+      <path d="M167.5,183.8 C172.5,174.4 178.4,173 184,173 C189.6,173 195.5,174.4 200.5,183.8 C195.5,193.2 189.6,194.6 184,194.6 C178.4,194.6 172.5,193.2 167.5,183.8 Z" fill="none" stroke="#062B38" stroke-width="3.5" stroke-opacity="0.50" stroke-linejoin="round"/>
+      <circle cx="184" cy="183.8" r="5.4" fill="#062B38" fill-opacity="0.50"/>
+      <path d="M167.5,182 C172.5,172.6 178.4,171.2 184,171.2 C189.6,171.2 195.5,172.6 200.5,182 C195.5,191.4 189.6,192.8 184,192.8 C178.4,192.8 172.5,191.4 167.5,182 Z" fill="none" stroke="url(#analysis_summary_hide_badge_glyph)" stroke-width="3" stroke-opacity="0.88" stroke-linejoin="round"/>
+      <circle cx="184" cy="182" r="5.4" fill="url(#analysis_summary_hide_badge_glyph)" fill-opacity="0.88"/>
+      <circle cx="184" cy="182" r="2" fill="#0B5266"/>
+      <path d="M170.5,168.5 L197.5,195.5" fill="none" stroke="url(#analysis_summary_hide_badge_knockout)" stroke-width="7.4" stroke-linecap="round"/>
+      <path d="M170.5,170.2 L197.5,197.2" fill="none" stroke="#062B38" stroke-width="3.4" stroke-opacity="0.50" stroke-linecap="round"/>
+      <path d="M170.5,168.5 L197.5,195.5" fill="none" stroke="url(#analysis_summary_hide_badge_glyph)" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

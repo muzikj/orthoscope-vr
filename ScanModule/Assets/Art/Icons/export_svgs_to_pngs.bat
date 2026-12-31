@@ -5,7 +5,7 @@ chcp 65001 >nul
 :: ============================================================
 ::  SETTINGS - Change these values as needed
 :: ============================================================
-set "TEXTURE_SIZE=512"
+set "TEXTURE_SIZE=2048"
 set "EXPORT_WIDTH=%TEXTURE_SIZE%"
 set "EXPORT_HEIGHT=%TEXTURE_SIZE%"
 set "OUTPUT_FOLDER=Export"

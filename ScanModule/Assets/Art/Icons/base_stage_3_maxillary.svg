@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="base_stage_3_upper_oral_shadow" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#041A24" stop-opacity="0.88"/><stop offset="100%" stop-color="#062734" stop-opacity="0.35"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_ghost_glass" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#DDFBFF" stop-opacity="0.18"/><stop offset="100%" stop-color="#2BB5CD" stop-opacity="0.09"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_ghost_tooth" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="100%" stop-color="#7EEBF8" stop-opacity="0.09"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_gum_upper" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#5AE2F5"/><stop offset="50%" stop-color="#1EAAC2"/><stop offset="100%" stop-color="#0D6378"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_pearl_front" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#F2FAFC"/><stop offset="84%" stop-color="#D4EAF2"/><stop offset="100%" stop-color="#B6D7E3"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_pearl_mid" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EFF8FB"/><stop offset="52%" stop-color="#D5EAF2"/><stop offset="100%" stop-color="#A6CDD9"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_pearl_back" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#D4EBF2"/><stop offset="100%" stop-color="#80B0C1"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_bp_glass_top" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#DCFBFD" stop-opacity="0.28"/><stop offset="55%" stop-color="#45D5EB" stop-opacity="0.14"/><stop offset="100%" stop-color="#0E6378" stop-opacity="0.26"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_bp_glass_wall_u" x1="50%" y1="100%" x2="50%" y2="0%"><stop offset="0%" stop-color="#5CE3F5" stop-opacity="0.34"/><stop offset="100%" stop-color="#14758B" stop-opacity="0.14"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_spline_cyan" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#4ADCF0"/><stop offset="50%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#22BDD6"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_sphere_cyan" x1="20%" y1="15%" x2="85%" y2="85%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#9BF5FF"/><stop offset="100%" stop-color="#1AB8D4"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_rail_track" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0A3F50" stop-opacity="0.62"/><stop offset="100%" stop-color="#041B24" stop-opacity="0.76"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_rail_done_pip" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#199AB5"/></linearGradient>
+    <linearGradient id="base_stage_3_upper_rail_active_pill" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#C8FAFF"/><stop offset="100%" stop-color="#48DCF0"/></linearGradient>
+  </defs>
+  <g id="base_stage_3_upper_ghost_lower_arch">
+    <path d="M80,120 C86,129 97,130 106,133 C120,136 136,136 150,133 C159,130 170,129 176,120 L178,134 C173,143 161,146 152,148 C136,152 120,152 104,148 C95,146 83,143 78,134 Z" fill="url(#base_stage_3_upper_ghost_glass)" stroke="#76E6F6" stroke-width="0.85" stroke-opacity="0.30"/>
+    <g id="base_stage_3_upper_ghost_lower_teeth" fill="url(#base_stage_3_upper_ghost_tooth)" stroke="#8CF2FF" stroke-width="0.65" stroke-opacity="0.32" stroke-linejoin="round">
+      <path d="M86,125 C86,129 83,126 81,121 C81,116 81,111 82,109 C83,109 85,110 86,112 C86,116 86,122 86,125 Z"/>
+      <path d="M170,125 C170,129 173,126 175,121 C175,116 175,111 174,109 C173,109 171,110 170,112 C170,116 170,122 170,125 Z"/>
+      <path d="M97,130 C96,135 91,132 88,126 C86,120 87,116 88,115 Q91,113 93,112 Q95,115 97,118 C99,121 98,126 97,130 Z"/>
+      <path d="M159,130 C160,135 165,132 168,126 C170,120 169,116 168,115 Q165,113 163,112 Q161,115 159,118 C157,121 158,126 159,130 Z"/>
+      <path d="M111,133 C110,138 103,136 101,131 C99,126 99,120 101,117 C104,116 108,117 111,119 C113,122 113,129 111,133 Z"/>
+      <path d="M145,133 C146,138 153,136 155,131 C157,126 157,120 155,117 C152,116 148,117 145,119 C143,122 143,129 145,133 Z"/>
+      <path d="M126,134 C124,139 117,139 115,134 C113,129 113,122 115,119 C118,118 123,118 126,120 C128,123 128,130 126,134 Z"/>
+      <path d="M130,134 C132,139 139,139 141,134 C143,129 143,122 141,119 C138,118 133,118 130,120 C128,123 128,130 130,134 Z"/>
+    </g>
+  </g>
+  <g id="base_stage_3_upper_cut_spline_back">
+    <path d="M66,77 C78,69 102,67 128,67 C154,67 178,69 190,77" fill="none" stroke="#48D8EE" stroke-width="3.6" stroke-opacity="0.42" stroke-dasharray="7,5" stroke-linecap="round"/>
+  </g>
+  <g id="base_stage_3_upper_active_upper_arch">
+    <path d="M84,90 C96,98 113,98 128,98 C143,98 160,98 172,90 L170,117 C160,124 142,124 128,125 C114,124 96,124 86,117 Z" fill="url(#base_stage_3_upper_oral_shadow)"/>
+    <path d="M74,77 C82,83 93,83 102,85 C119,87 137,87 154,85 C163,83 174,83 182,77 L179,92 C173,99 161,100 152,102 C136,104 120,104 104,102 C95,100 83,99 77,92 Z" fill="url(#base_stage_3_upper_gum_upper)"/>
+    <g id="base_stage_3_upper_active_upper_teeth" stroke="#0C566A" stroke-width="0.55" stroke-opacity="0.28" stroke-linejoin="round">
+      <path d="M80,97 C80,90 77,88 75,93 C75,98 76,104 77,107 C78,110 80,111 81,111 C81,109 80,102 80,97 Z" fill="url(#base_stage_3_upper_pearl_back)"/>
+      <path d="M176,97 C176,90 179,88 181,93 C181,98 180,104 179,107 C178,110 176,111 175,111 C175,109 176,102 176,97 Z" fill="url(#base_stage_3_upper_pearl_back)"/>
+      <path d="M92,101 C91,93 84,91 82,97 C81,103 81,109 83,111 Q86,115 89,118 Q91,117 93,115 C94,112 94,107 92,101 Z" fill="url(#base_stage_3_upper_pearl_mid)"/>
+      <path d="M164,101 C165,93 172,91 174,97 C175,103 175,109 173,111 Q170,115 167,118 Q165,117 163,115 C162,112 162,107 164,101 Z" fill="url(#base_stage_3_upper_pearl_mid)"/>
+      <path d="M108,104 C106,97 98,96 96,102 C94,107 95,114 97,117 C101,119 105,120 109,119 C110,116 110,110 108,104 Z" fill="url(#base_stage_3_upper_pearl_front)"/>
+      <path d="M148,104 C150,97 158,96 160,102 C162,107 161,114 159,117 C155,119 151,120 147,119 C146,116 146,110 148,104 Z" fill="url(#base_stage_3_upper_pearl_front)"/>
+      <path d="M125,104 C124,96 114,95 112,103 C110,110 111,117 113,122 C117,123 122,124 126,122 C128,118 127,110 125,104 Z" fill="url(#base_stage_3_upper_pearl_front)"/>
+      <path d="M131,104 C132,96 142,95 144,103 C146,110 145,117 143,122 C139,123 134,124 130,122 C128,118 129,110 131,104 Z" fill="url(#base_stage_3_upper_pearl_front)"/>
+    </g>
+    <g id="base_stage_3_upper_upper_teeth_specular" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.66" stroke-linecap="round">
+      <path d="M86,100 L86,109"/>
+      <path d="M100,104 L100,113"/>
+      <path d="M116,104 L116,115"/>
+      <path d="M136,104 L136,115"/>
+      <path d="M153,104 L153,113"/>
+    </g>
+  </g>
+  <g id="base_stage_3_upper_upper_blueprint_plinth">
+    <path d="M63.1,44.8 L60.1,49 L128,52 L195.9,49 L192.9,44.8 L191.7,68.3 L194.5,76.2 L128,81.7 L61.5,76.2 L64.3,68.3 Z" fill="url(#base_stage_3_upper_bp_glass_wall_u)"/>
+    <path d="M76.1,43.6 L179.9,43.6 L192.9,44.8 L195.9,49 L128,52 L60.1,49 L63.1,44.8 Z" fill="url(#base_stage_3_upper_bp_glass_top)" stroke="#9DF6FF" stroke-width="1.15" stroke-opacity="0.72" stroke-dasharray="4.5,3"/>
+    <path d="M63.1,44.8 L60.1,49 L128,52 L195.9,49 L192.9,44.8" fill="none" stroke="#FFFFFF" stroke-width="1.45" stroke-opacity="0.88" stroke-dasharray="5,3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="base_stage_3_upper_upper_blueprint_verticals" fill="none" stroke="#7AEBF8" stroke-width="1.15" stroke-opacity="0.70" stroke-dasharray="3.5,2.5" stroke-linecap="round">
+      <line x1="60.1" y1="49" x2="61.5" y2="76.2"/>
+      <line x1="128" y1="52" x2="128" y2="81.7"/>
+      <line x1="195.9" y1="49" x2="194.5" y2="76.2"/>
+    </g>
+  </g>
+  <g id="base_stage_3_upper_cut_spline_front_and_snap">
+    <path d="M66,77 C78,86 102,88 128,88 C154,88 178,86 190,77" fill="none" stroke="#041E28" stroke-width="7" stroke-opacity="0.50" stroke-linecap="round"/>
+    <path d="M66,77 C78,86 102,88 128,88 C154,88 178,86 190,77" fill="none" stroke="url(#base_stage_3_upper_spline_cyan)" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M74,80.8 C90,86.6 110,88 128,88 C146,88 166,86.6 182,80.8" fill="none" stroke="#FFFFFF" stroke-width="1.35" stroke-opacity="0.92" stroke-linecap="round"/>
+    <circle cx="84" cy="83.4" r="3.2" fill="#D8FAFF" stroke="#148AA4" stroke-width="1"/>
+    <circle cx="172" cy="83.4" r="3.2" fill="#D8FAFF" stroke="#148AA4" stroke-width="1"/>
+    <circle cx="154" cy="86.2" r="10.4" fill="none" stroke="#B8F8FF" stroke-width="1.1" stroke-opacity="0.62" stroke-dasharray="4,3"/>
+    <circle cx="154.5" cy="88.2" r="8.2" fill="#052430" fill-opacity="0.52"/>
+    <circle cx="154" cy="86.2" r="7.6" fill="url(#base_stage_3_upper_sphere_cyan)" stroke="#FFFFFF" stroke-width="1.4"/>
+    <circle cx="154" cy="86.2" r="2.7" fill="#FFFFFF"/>
+  </g>
+  <g id="base_stage_3_upper_stage_progress_rail">
+    <rect x="78" y="195" width="100" height="17" rx="8.5" fill="url(#base_stage_3_upper_rail_track)" stroke="#62D8EB" stroke-width="1" stroke-opacity="0.48"/>
+    <path d="M87,195.8 L169,195.8" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
+    <circle cx="92.2" cy="203.5" r="3.7" fill="url(#base_stage_3_upper_rail_done_pip)" stroke="#A8F6FF" stroke-width="0.7" stroke-opacity="0.72"/>
+    <circle cx="111.2" cy="203.5" r="3.7" fill="url(#base_stage_3_upper_rail_done_pip)" stroke="#A8F6FF" stroke-width="0.7" stroke-opacity="0.72"/>
+    <rect x="126.5" y="199.8" width="22" height="7.4" rx="3.7" fill="url(#base_stage_3_upper_rail_active_pill)" stroke="#FFFFFF" stroke-width="0.8" stroke-opacity="0.90"/>
+    <circle cx="163.8" cy="203.5" r="3.7" fill="#082E3C" fill-opacity="0.70" stroke="#4DC6DB" stroke-width="0.9" stroke-opacity="0.46"/>
+  </g>
+</svg>

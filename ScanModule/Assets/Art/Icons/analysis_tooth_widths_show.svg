@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="analysis_tooth_widths_show_gum_extrude" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#073544"/><stop offset="50%" stop-color="#0E5A6E"/><stop offset="100%" stop-color="#041F2A"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_gum_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#2FC0D8"/><stop offset="52%" stop-color="#14758B"/><stop offset="100%" stop-color="#084152"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_socket_dark" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#041A24"/><stop offset="100%" stop-color="#0B4759"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_crown_ext" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5C70"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_pearl_side" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EFF8FB"/><stop offset="52%" stop-color="#D5EAF2"/><stop offset="100%" stop-color="#A6CDD9"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_crown_pearl" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="46%" stop-color="#F1FAFC"/><stop offset="82%" stop-color="#D3EBF3"/><stop offset="100%" stop-color="#B0D5E3"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_cobalt_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4C72"/><stop offset="100%" stop-color="#041E32"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_node_cobalt" x1="18%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="28%" stop-color="#B0E2FF"/><stop offset="66%" stop-color="#3C9DF0"/><stop offset="100%" stop-color="#165CAD"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_emerald_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E5E28"/><stop offset="100%" stop-color="#052611"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_emerald_arrow" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EAFFF0"/><stop offset="34%" stop-color="#7CF29C"/><stop offset="72%" stop-color="#2DC258"/><stop offset="100%" stop-color="#147C34"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_badge_side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D5E74"/><stop offset="100%" stop-color="#04232E"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_badge_face" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#60E6F7"/><stop offset="48%" stop-color="#1CA9C3"/><stop offset="100%" stop-color="#0D5E73"/></linearGradient>
+    <linearGradient id="analysis_tooth_widths_show_badge_glyph" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#EEF9FC"/><stop offset="100%" stop-color="#CBE7F0"/></linearGradient>
+  </defs>
+  <g id="analysis_tooth_widths_show_gingival_collar_back">
+    <path d="M52,167 C78,184 150,184 176,167 L174,178 C149,193 79,193 54,178 Z" fill="url(#analysis_tooth_widths_show_gum_extrude)"/>
+    <path d="M52,167 L57,155 C79,149 149,149 171,155 L176,167 C150,184 78,184 52,167 Z" fill="url(#analysis_tooth_widths_show_gum_face)" stroke="#7AEBF8" stroke-width="1" stroke-opacity="0.52"/>
+    <path d="M61,159 C84,167 144,167 167,159 C153,152 75,152 61,159 Z" fill="url(#analysis_tooth_widths_show_socket_dark)"/>
+  </g>
+  <g id="analysis_tooth_widths_show_flanking_crowns">
+    <path d="M73,100.5 C83,100 90,106 90.5,118.5 C91,137.5 89,158 83,164.5 C76,167.5 66,165.5 62,159.5 C57.5,150.5 57,132.5 58.5,117.5 C60,105 65.5,101 73,100.5 Z" fill="url(#analysis_tooth_widths_show_crown_ext)"/>
+    <path d="M73,96 C83,95.5 90,101.5 90.5,114 C91,133 89,154 83,160.5 C76,163.5 66,161.5 62,155.5 C57.5,146.5 57,128 58.5,113 C60,100.5 65.5,96.5 73,96 Z" fill="url(#analysis_tooth_widths_show_pearl_side)" stroke="#8CC4D6" stroke-width="0.95" stroke-opacity="0.58" stroke-linejoin="round"/>
+    <path d="M64,108 C62.5,120 63,135 66,147" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-opacity="0.62" stroke-linecap="round"/>
+    <path d="M155,100.5 C145,100 138,106 137.5,118.5 C137,137.5 139,158 145,164.5 C152,167.5 162,165.5 166,159.5 C170.5,150.5 171,132.5 169.5,117.5 C168,105 162.5,101 155,100.5 Z" fill="url(#analysis_tooth_widths_show_crown_ext)"/>
+    <path d="M155,96 C145,95.5 138,101.5 137.5,114 C137,133 139,154 145,160.5 C152,163.5 162,161.5 166,155.5 C170.5,146.5 171,128 169.5,113 C168,100.5 162.5,96.5 155,96 Z" fill="url(#analysis_tooth_widths_show_pearl_side)" stroke="#8CC4D6" stroke-width="0.95" stroke-opacity="0.58" stroke-linejoin="round"/>
+    <path d="M144,108 C142.5,120 143,134 145.5,145" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.56" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_tooth_widths_show_central_crown">
+    <path d="M114,93.5 C127,93.5 138.5,96.5 140.5,108 C142.5,122 140,148 134,163 C129,170 121.5,172.5 114,172.5 C106.5,172.5 99,170 94,163 C88,148 85.5,122 87.5,108 C89.5,96.5 101,93.5 114,93.5 Z" fill="url(#analysis_tooth_widths_show_crown_ext)"/>
+    <path d="M114,88.5 C127,88.5 138.5,91.5 140.5,103 C142.5,117 140,144 134,159 C129,166 121.5,168.5 114,168.5 C106.5,168.5 99,166 94,159 C88,144 85.5,117 87.5,103 C89.5,91.5 101,88.5 114,88.5 Z" fill="url(#analysis_tooth_widths_show_crown_pearl)" stroke="#CCF9FF" stroke-width="1.1" stroke-opacity="0.82" stroke-linejoin="round"/>
+    <path d="M96,102 C93.5,117 94.5,134 99,149" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.78" stroke-linecap="round"/>
+    <path d="M101,90.3 C109,89.5 119,89.5 127,90.3" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.86" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_tooth_widths_show_gingival_cuff_front">
+    <path d="M55,159 C62,161 70,162 78,160 C83,158.5 86,155 88.5,152 C92.5,160.5 102,164.5 114,164.5 C126,164.5 135.5,160.5 139.5,152 C142,155 145,158.5 150,160 C158,162 166,161 173,159 L176,167 C150,184 78,184 52,167 Z" fill="url(#analysis_tooth_widths_show_gum_face)" stroke="#7AEBF8" stroke-width="0.9" stroke-opacity="0.46" stroke-linejoin="round"/>
+    <path d="M57,159.5 C64,161.2 71,162 78,160 C83,158.5 86,155 88.5,152 C92.5,160.5 102,164.5 114,164.5 C126,164.5 135.5,160.5 139.5,152 C142,155 145,158.5 150,160 C157,162 164,161.2 171,159.5" fill="none" stroke="#9CF5FF" stroke-width="1.2" stroke-opacity="0.68" stroke-linecap="round"/>
+    <path d="M64,172.5 C92,182 136,182 164,172.5" fill="none" stroke="#7AEBF8" stroke-width="1" stroke-opacity="0.48" stroke-linecap="round"/>
+  </g>
+  <g id="analysis_tooth_widths_show_width_bracket">
+    <line x1="87" y1="50" x2="87" y2="104" stroke="#052430" stroke-width="3" stroke-opacity="0.50" stroke-linecap="round"/>
+    <line x1="141" y1="50" x2="141" y2="104" stroke="#052430" stroke-width="3" stroke-opacity="0.50" stroke-linecap="round"/>
+    <line x1="87" y1="48" x2="87" y2="102" stroke="#CCF9FF" stroke-width="2.1" stroke-opacity="0.92" stroke-linecap="round"/>
+    <line x1="141" y1="48" x2="141" y2="102" stroke="#CCF9FF" stroke-width="2.1" stroke-opacity="0.92" stroke-linecap="round"/>
+    <path d="M92.7,65.6 L102.3,57.4 Q104.5,55.6 104.5,58.5 L104.5,63 L123.5,63 L123.5,58.5 Q123.5,55.6 125.7,57.4 L135.3,65.6 Q137,67 135.3,68.4 L125.7,76.6 Q123.5,78.4 123.5,75.5 L123.5,71 L104.5,71 L104.5,75.5 Q104.5,78.4 102.3,76.6 L92.7,68.4 Q91,67 92.7,65.6 Z" fill="url(#analysis_tooth_widths_show_emerald_extrude)"/>
+    <path d="M92.7,61.6 L102.3,53.4 Q104.5,51.6 104.5,54.5 L104.5,59 L123.5,59 L123.5,54.5 Q123.5,51.6 125.7,53.4 L135.3,61.6 Q137,63 135.3,64.4 L125.7,72.6 Q123.5,74.4 123.5,71.5 L123.5,67 L104.5,67 L104.5,71.5 Q104.5,74.4 102.3,72.6 L92.7,64.4 Q91,63 92.7,61.6 Z" fill="url(#analysis_tooth_widths_show_emerald_arrow)" stroke="#D4FFE0" stroke-width="0.9" stroke-opacity="0.84"/>
+    <path d="M105,60.4 L123,60.4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.88" stroke-linecap="round"/>
+    <circle cx="87" cy="106.2" r="5.4" fill="url(#analysis_tooth_widths_show_cobalt_extrude)"/>
+    <circle cx="87" cy="104" r="5.4" fill="url(#analysis_tooth_widths_show_node_cobalt)" stroke="#D8F3FF" stroke-width="1" stroke-opacity="0.88"/>
+    <circle cx="85.2" cy="102.2" r="1.3" fill="#FFFFFF" fill-opacity="0.88"/>
+    <circle cx="141" cy="106.2" r="5.4" fill="url(#analysis_tooth_widths_show_cobalt_extrude)"/>
+    <circle cx="141" cy="104" r="5.4" fill="url(#analysis_tooth_widths_show_node_cobalt)" stroke="#D8F3FF" stroke-width="1" stroke-opacity="0.88"/>
+    <circle cx="139.2" cy="102.2" r="1.3" fill="#FFFFFF" fill-opacity="0.88"/>
+  </g>
+  <g id="analysis_tooth_widths_show_show_badge">
+    <path d="M158,163.5 L210,163.5 L210,205.5 Q210,213 202.5,213 L165.5,213 Q158,213 158,205.5 Z" fill="url(#analysis_tooth_widths_show_badge_side)"/>
+    <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#analysis_tooth_widths_show_badge_face)" stroke="#C8FAFF" stroke-width="1" stroke-opacity="0.80"/>
+    <path d="M165.5,156.9 L202.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.94" stroke-linecap="round"/>
+    <g id="analysis_tooth_widths_show_open_eye_glyph">
+      <path d="M167.5,183.8 C172.5,174.4 178.4,173 184,173 C189.6,173 195.5,174.4 200.5,183.8 C195.5,193.2 189.6,194.6 184,194.6 C178.4,194.6 172.5,193.2 167.5,183.8 Z" fill="none" stroke="#062B38" stroke-width="3.5" stroke-opacity="0.52" stroke-linejoin="round"/>
+      <circle cx="184" cy="183.8" r="5.4" fill="#062B38" fill-opacity="0.52"/>
+      <path d="M167.5,182 C172.5,172.6 178.4,171.2 184,171.2 C189.6,171.2 195.5,172.6 200.5,182 C195.5,191.4 189.6,192.8 184,192.8 C178.4,192.8 172.5,191.4 167.5,182 Z" fill="none" stroke="url(#analysis_tooth_widths_show_badge_glyph)" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="184" cy="182" r="5.4" fill="url(#analysis_tooth_widths_show_badge_glyph)"/>
+      <circle cx="184" cy="182" r="2" fill="#0B5B70"/>
+    </g>
+  </g>
+</svg>

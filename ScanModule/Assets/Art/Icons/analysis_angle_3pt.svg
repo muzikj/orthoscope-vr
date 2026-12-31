@@ -9,15 +9,7 @@
   </defs>
   <g id="analysis_angle_3pt_amber_sector_fan">
     <path d="M68,178 L144,178 C144,170.2 142.8,162.5 140.5,155.1 C138.1,147.7 134.7,140.7 130.2,134.3 C125.7,128 120.3,122.3 114.1,117.6 Z" fill="url(#analysis_angle_3pt_sector_amber)"/>
-    <path d="M117.9,174.5 C117.4,168 115.7,161.7 112.8,155.8 C109.9,150 105.9,144.8 101,140.5" fill="none" stroke="#FFE68C" stroke-width="1.1" stroke-opacity="0.42" stroke-linecap="round"/>
-    <g id="analysis_angle_3pt_protractor_ticks" fill="none" stroke-linecap="round">
-      <line x1="143.8" y1="162.5" x2="152" y2="160.6" stroke="#062B38" stroke-width="2.1" stroke-opacity="0.48"/>
-      <line x1="143.8" y1="160.3" x2="152" y2="158.4" stroke="#FFF2C2" stroke-width="1.7" stroke-opacity="0.90"/>
-      <line x1="137.7" y1="145.7" x2="148.9" y2="140.2" stroke="#062B38" stroke-width="2.5" stroke-opacity="0.48"/>
-      <line x1="137.7" y1="143.5" x2="148.9" y2="138" stroke="#FFF2C2" stroke-width="2.1" stroke-opacity="0.90"/>
-      <line x1="128.1" y1="130.7" x2="134.6" y2="125.3" stroke="#062B38" stroke-width="2.1" stroke-opacity="0.48"/>
-      <line x1="128.1" y1="128.5" x2="134.6" y2="123.1" stroke="#FFF2C2" stroke-width="1.7" stroke-opacity="0.90"/>
-    </g>
+    <path d="M117.9,174.5 C117.4,168 115.7,161.7 112.8,155.8 C109.9,150 105.9,144.8 101,140.5" fill="none" stroke="#FFE68C" stroke-width="1.3" stroke-opacity="0.56" stroke-linecap="round"/>
     <path d="M144,181.2 C144,173.4 142.8,165.7 140.5,158.3 C138.1,150.9 134.7,143.9 130.2,137.5 C125.7,131.2 120.3,125.5 114.1,120.8" fill="none" stroke="#062B38" stroke-width="4.4" stroke-opacity="0.48" stroke-linecap="round"/>
     <path d="M144,178 C144,170.2 142.8,162.5 140.5,155.1 C138.1,147.7 134.7,140.7 130.2,134.3 C125.7,128 120.3,122.3 114.1,117.6" fill="none" stroke="url(#analysis_angle_3pt_arc_amber)" stroke-width="3.6" stroke-linecap="round"/>
     <path d="M144.1,170 C143.1,161 140.6,152.2 136.6,144.1 C132.6,136 127.1,128.6 120.5,122.4" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.82" stroke-linecap="round"/>

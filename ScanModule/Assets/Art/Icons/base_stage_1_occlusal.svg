@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="base_stage_1_occlusal_cobalt_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B4C72"/><stop offset="100%" stop-color="#041E32"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_plane_cobalt" x1="12%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#E6F7FF" stop-opacity="0.56"/><stop offset="38%" stop-color="#78C8FF" stop-opacity="0.38"/><stop offset="76%" stop-color="#268CE0" stop-opacity="0.30"/><stop offset="100%" stop-color="#0E4D82" stop-opacity="0.40"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_oral_shadow" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#041C26"/><stop offset="50%" stop-color="#062835"/><stop offset="100%" stop-color="#041923"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_palate_vault" gradientUnits="userSpaceOnUse" x1="106" y1="80" x2="179" y2="101"><stop offset="0%" stop-color="#16798F"/><stop offset="100%" stop-color="#0B4C5E"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_gum_wall_upper" gradientUnits="userSpaceOnUse" x1="87" y1="84" x2="196" y2="128"><stop offset="0%" stop-color="#2EB1CC"/><stop offset="45%" stop-color="#15758B"/><stop offset="100%" stop-color="#094253"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_gum_cap" gradientUnits="userSpaceOnUse" x1="90" y1="78" x2="196" y2="108"><stop offset="0%" stop-color="#86EFFA"/><stop offset="44%" stop-color="#2EC0D8"/><stop offset="100%" stop-color="#116E84"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_pearl_front" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="42%" stop-color="#F2FAFC"/><stop offset="82%" stop-color="#D5EAF2"/><stop offset="100%" stop-color="#B7D7E3"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_pearl_mid" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#EFF8FB"/><stop offset="50%" stop-color="#D7ECF3"/><stop offset="100%" stop-color="#A8CEDB"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_pearl_back" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#D6ECF3"/><stop offset="55%" stop-color="#AECFDA"/><stop offset="100%" stop-color="#81B0C1"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_node_cobalt" x1="18%" y1="12%" x2="82%" y2="88%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="28%" stop-color="#B0E2FF"/><stop offset="66%" stop-color="#3C9DF0"/><stop offset="100%" stop-color="#165CAD"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_rail_track" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0A3F50" stop-opacity="0.62"/><stop offset="100%" stop-color="#041B24" stop-opacity="0.76"/></linearGradient>
+    <linearGradient id="base_stage_1_occlusal_rail_active_pill" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="52%" stop-color="#C8FAFF"/><stop offset="100%" stop-color="#48DCF0"/></linearGradient>
+  </defs>
+  <g id="base_stage_1_occlusal_occlusal_plane">
+    <path d="M50.5,142.4 L188.7,161.8 L204.1,120 L204.1,124.5 L188.7,166.3 L50.5,146.9 Z" fill="url(#base_stage_1_occlusal_cobalt_extrude)"/>
+    <path d="M92,107.7 L204.1,120 L188.7,161.8 L50.5,142.4 Z" fill="url(#base_stage_1_occlusal_plane_cobalt)" stroke="#B0E2FF" stroke-width="1.35" stroke-opacity="0.88" stroke-linejoin="round"/>
+    <g id="base_stage_1_occlusal_plane_grid_and_triangle" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="148.1" y1="113.9" x2="119.6" y2="152.1" stroke="#C8EEFF" stroke-width="1" stroke-opacity="0.34"/>
+      <line x1="71.3" y1="125.1" x2="196.4" y2="140.9" stroke="#C8EEFF" stroke-width="1" stroke-opacity="0.34"/>
+      <path d="M88.7,115.4 L119.8,146.7 L194.9,127.7 Z" fill="#8CD8FF" fill-opacity="0.26"/>
+      <line x1="88.7" y1="115.4" x2="194.9" y2="127.7" stroke="#D8F3FF" stroke-width="2" stroke-opacity="0.72" stroke-dasharray="5,3.5"/>
+      <path d="M88.7,115.4 L119.8,146.7 L194.9,127.7" stroke="#041E32" stroke-width="4.4" stroke-opacity="0.46"/>
+      <path d="M88.7,115.4 L119.8,146.7 L194.9,127.7" stroke="#7CCBFF" stroke-width="2.8" stroke-opacity="0.92"/>
+      <path d="M88.7,115.4 L119.8,146.7 L194.9,127.7" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.90"/>
+      <path d="M96.5,108.2 L199.6,119.5" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.78"/>
+      <path d="M55.5,143.1 L184,161.1" stroke="#E6F7FF" stroke-width="1.5" stroke-opacity="0.86"/>
+    </g>
+  </g>
+  <g id="base_stage_1_occlusal_upper_arch_left">
+    <path d="M144,82.7 L109.8,80 C105,84 103,89 106,92.9 C110,97 117,99.5 125.8,100.7 Z" fill="url(#base_stage_1_occlusal_palate_vault)"/>
+    <path d="M95.2,96.2 L119.5,129.1 L119.8,144 C108,143.2 98,137.8 92,128 C89.2,121.5 89.2,114 91,107 Z" fill="url(#base_stage_1_occlusal_oral_shadow)"/>
+    <path d="M94.4,78.4 C89.5,79.5 87.2,80.8 86.9,82.1 C86.4,85 86.8,87 87.6,88.7 C88.6,92.5 90,95 92,96.9 C95.5,100 98.5,102 102,103.5 C107.5,105.8 113.5,107 119.1,107.4 L119.5,129.1 C113.5,128.4 107.5,127 102.8,124.7 C98.8,122.4 95.4,120 92.9,117.2 C90.8,114.4 89.4,111.2 88.6,107.9 C88,105.2 87.7,102.8 87.9,100.4 C88.4,98.6 91.2,97.2 95.2,96.2 Z" fill="url(#base_stage_1_occlusal_gum_wall_upper)"/>
+    <g id="base_stage_1_occlusal_upper_teeth_left" stroke="#0C566A" stroke-width="0.6" stroke-opacity="0.30" stroke-linejoin="round">
+      <path d="M94.5,97 C91.5,95 88.5,97.5 87.8,101.5 C87.2,106.5 87.4,112 89.2,115.4 C91.6,115.8 94.6,113.8 95.8,110.8 C96.2,106 96,100.5 94.5,97 Z" fill="url(#base_stage_1_occlusal_pearl_back)"/>
+      <path d="M89.2,102.5 C87.8,99.5 86.6,102 86.8,107 C87.1,113 87.6,119.5 89.8,123.6 C91.8,123.4 92.6,119.5 92.4,115 C92,109.5 90.6,105 89.2,102.5 Z" fill="url(#base_stage_1_occlusal_pearl_mid)"/>
+      <path d="M93.2,114.5 C91.4,108 88.4,106.5 87.6,111.5 C87.2,117.5 88.2,124.5 90.2,129 Q91.8,133.2 93.8,134.2 Q95.2,132.5 95.6,128.5 C95.8,123.5 95,118.5 93.2,114.5 Z" fill="url(#base_stage_1_occlusal_pearl_mid)"/>
+      <path d="M103.2,123 C101.2,116.5 94.8,114.5 92.8,119.5 C91.8,125 92.4,132.5 94.5,136.5 C97.5,139.2 101.2,141 104,141.6 C105.2,138 104.8,129.5 103.2,123 Z" fill="url(#base_stage_1_occlusal_pearl_front)"/>
+      <path d="M119.4,127.5 C116.8,120.8 105.8,119.2 103.2,125 C101.8,131 102.2,138.5 104.2,142.8 C108.5,145.5 114.5,146.8 119.5,146.7 C120.6,142.5 120.8,133.5 119.4,127.5 Z" fill="url(#base_stage_1_occlusal_pearl_front)"/>
+    </g>
+    <path d="M94.4,78.4 C89.5,79.5 87.2,80.8 86.9,82.1 C86.4,85 86.8,87 87.6,88.7 C88.6,92.5 90,95 92,96.9 C95.5,100 98.5,102 102,103.5 C107.5,105.8 113.5,107 119.1,107.4 L125.8,100.7 C117,99.5 110,97 106,92.9 C103,89 105,84 109.8,80 Z" fill="url(#base_stage_1_occlusal_gum_cap)"/>
+  </g>
+  <g id="base_stage_1_occlusal_upper_arch_right">
+    <path d="M144,82.7 L179.4,86 C176,91 168,96 157.5,97.8 C148,99.8 136,100.8 125.8,100.7 Z" fill="url(#base_stage_1_occlusal_palate_vault)"/>
+    <path d="M119.5,129.1 L196.4,106.3 L194.5,124 C186,133.5 168,141.5 144,144.5 C134,145.5 126,145 119.8,144 Z" fill="url(#base_stage_1_occlusal_oral_shadow)"/>
+    <path d="M119.1,107.4 C126,108 133.5,108 140.6,107.5 C148.5,106.8 156,105.6 162.3,104 C170,102 177,99.8 182.9,97.7 C189,95.5 194.5,93.5 197.3,91.9 C198.2,90.4 198.2,88.6 197.5,87.3 L196.4,106.3 C196.4,108.4 196.3,110.2 196,111.6 C192.6,114 187.4,116.2 181.8,118.1 C175.4,120.8 168.4,123.2 161.7,125.3 C155,127.2 147.8,128.6 140.5,129.2 C133.5,129.6 126,129.5 119.5,129.1 Z" fill="url(#base_stage_1_occlusal_gum_wall_upper)"/>
+    <g id="base_stage_1_occlusal_upper_teeth_right" stroke="#0C566A" stroke-width="0.6" stroke-opacity="0.30" stroke-linejoin="round">
+      <path d="M184.5,113.5 C186.5,107 193.5,104.5 196.2,108.5 C197.2,113.5 196.8,119.5 195,125.5 C192.2,128.5 187.8,130 184.5,130.5 C182.8,126.5 183,119.5 184.5,113.5 Z" fill="url(#base_stage_1_occlusal_pearl_back)"/>
+      <path d="M171.2,119.5 C173.4,113 181.2,110.5 184,115.5 C185.2,121 184.8,128.5 182.6,133.5 C179.4,136.2 174.8,137.4 171.4,137.6 C169.8,133.2 169.8,125.5 171.2,119.5 Z" fill="url(#base_stage_1_occlusal_pearl_mid)"/>
+      <path d="M156.5,124.2 C158.6,117.5 167.2,115.5 170.4,121 C171.8,127 171.2,134.5 169,138.8 Q165.4,142.8 162.8,144 Q159.8,143.2 157.2,141 C155.4,136.5 155,130 156.5,124.2 Z" fill="url(#base_stage_1_occlusal_pearl_mid)"/>
+      <path d="M140.5,127.5 C142.6,120.8 152.2,119.2 155.6,124.5 C157.2,130.5 156.8,138 154.6,142.5 C150.8,144.8 145.4,145.8 141.2,145.8 C139.5,141.5 139.2,133.8 140.5,127.5 Z" fill="url(#base_stage_1_occlusal_pearl_front)"/>
+      <path d="M120.4,128 C123,121 136,120.5 139.6,126.5 C141.4,132.8 141.2,140.8 139,145.8 C134.5,147.6 125.8,147.6 120.6,146.7 C119.4,142.2 119.2,134 120.4,128 Z" fill="url(#base_stage_1_occlusal_pearl_front)"/>
+    </g>
+    <path d="M125.8,100.7 L119.1,107.4 C126,108 133.5,108 140.6,107.5 C148.5,106.8 156,105.6 162.3,104 C170,102 177,99.8 182.9,97.7 C189,95.5 194.5,93.5 197.3,91.9 C198.2,90.4 198.2,88.6 197.5,87.3 L179.4,86 C176,91 168,96 157.5,97.8 C148,99.8 136,100.8 125.8,100.7 Z" fill="url(#base_stage_1_occlusal_gum_cap)"/>
+    <g id="base_stage_1_occlusal_teeth_specular" fill="none" stroke-linecap="round">
+      <path d="M87.4,83.2 C87.4,88.2 89.2,94 92,96.9 C98,102.2 108.5,106.4 119.1,107.4 C134,108.4 150,106.8 162.3,104 C176,100.4 189.8,95.8 196.4,92.2" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.88"/>
+      <path d="M109.8,80.4 C105,84.4 103.5,89 106,92.9 C110.5,97.2 117.5,99.8 125.8,100.7 C138,101 149,99.8 157.5,97.8 C168,95.8 175.5,91.2 179.2,86.4" stroke="#D8FAFF" stroke-width="1" stroke-opacity="0.56"/>
+      <path d="M96.2,121 L96.6,131" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.64"/>
+      <path d="M108.2,126 L108.5,137" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.68"/>
+      <path d="M126.5,127 L126.8,139" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.68"/>
+      <path d="M145.8,126.5 L146,137" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.64"/>
+      <path d="M161.4,123.5 L161.4,133.5" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.60"/>
+    </g>
+  </g>
+  <g id="base_stage_1_occlusal_landmark_spheres">
+    <path d="M88.7,115.4 L119.8,146.7 L194.9,127.7" fill="none" stroke="#D8F3FF" stroke-width="1.5" stroke-opacity="0.52" stroke-dasharray="4.5,3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="88.7" cy="118.6" r="8.4" fill="url(#base_stage_1_occlusal_cobalt_extrude)"/>
+    <circle cx="88.7" cy="115.4" r="8.4" fill="url(#base_stage_1_occlusal_node_cobalt)" stroke="#D8F3FF" stroke-width="1.15" stroke-opacity="0.92"/>
+    <path d="M83.2,113.8 Q84.2,110.7 87.3,109.7" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.92" stroke-linecap="round"/>
+    <circle cx="85.8" cy="112.5" r="1.2" fill="#FFFFFF" fill-opacity="0.78"/>
+    <circle cx="194.9" cy="130.9" r="8.4" fill="url(#base_stage_1_occlusal_cobalt_extrude)"/>
+    <circle cx="194.9" cy="127.7" r="8.4" fill="url(#base_stage_1_occlusal_node_cobalt)" stroke="#D8F3FF" stroke-width="1.15" stroke-opacity="0.92"/>
+    <path d="M189.4,126.1 Q190.4,123 193.5,122" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.92" stroke-linecap="round"/>
+    <circle cx="192" cy="124.8" r="1.2" fill="#FFFFFF" fill-opacity="0.78"/>
+    <circle cx="119.8" cy="149.9" r="8.6" fill="url(#base_stage_1_occlusal_cobalt_extrude)"/>
+    <circle cx="119.8" cy="146.7" r="8.6" fill="url(#base_stage_1_occlusal_node_cobalt)" stroke="#FFFFFF" stroke-width="1.25" stroke-opacity="0.94"/>
+    <path d="M114.2,145.1 Q115.2,141.9 118.4,140.9" fill="none" stroke="#FFFFFF" stroke-width="1.55" stroke-opacity="0.94" stroke-linecap="round"/>
+    <circle cx="116.8" cy="143.7" r="1.25" fill="#FFFFFF" fill-opacity="0.80"/>
+  </g>
+  <g id="base_stage_1_occlusal_stage_progress_rail">
+    <rect x="78" y="195" width="100" height="17" rx="8.5" fill="url(#base_stage_1_occlusal_rail_track)" stroke="#62D8EB" stroke-width="1" stroke-opacity="0.48"/>
+    <path d="M87,195.8 L169,195.8" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
+    <rect x="88.5" y="199.8" width="22" height="7.4" rx="3.7" fill="url(#base_stage_1_occlusal_rail_active_pill)" stroke="#FFFFFF" stroke-width="0.8" stroke-opacity="0.90"/>
+    <circle cx="125.8" cy="203.5" r="3.7" fill="#082E3C" fill-opacity="0.70" stroke="#4DC6DB" stroke-width="0.9" stroke-opacity="0.46"/>
+    <circle cx="144.8" cy="203.5" r="3.7" fill="#082E3C" fill-opacity="0.70" stroke="#4DC6DB" stroke-width="0.9" stroke-opacity="0.46"/>
+    <circle cx="163.8" cy="203.5" r="3.7" fill="#082E3C" fill-opacity="0.70" stroke="#4DC6DB" stroke-width="0.9" stroke-opacity="0.46"/>
+  </g>
+</svg>

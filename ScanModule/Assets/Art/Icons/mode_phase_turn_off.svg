@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="turn_mode_off_bezel_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0E2632"/><stop offset="100%" stop-color="#05131B"/></linearGradient>
+    <linearGradient id="turn_mode_off_bezel_body" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#2E505E"/><stop offset="52%" stop-color="#18333F"/><stop offset="100%" stop-color="#0C1E28"/></linearGradient>
+    <linearGradient id="turn_mode_off_bezel_slate_rim" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#86B0BE"/><stop offset="50%" stop-color="#436A79"/><stop offset="100%" stop-color="#223E4B"/></linearGradient>
+    <linearGradient id="turn_mode_off_bezel_sheen" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#D2ECF5" stop-opacity="0.14"/><stop offset="45%" stop-color="#7CA8B8" stop-opacity="0.04"/><stop offset="100%" stop-color="#05131B" stop-opacity="0.0"/></linearGradient>
+    <linearGradient id="turn_mode_off_well_bg" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#091E28"/><stop offset="55%" stop-color="#0D2936"/><stop offset="100%" stop-color="#05131B"/></linearGradient>
+    <linearGradient id="turn_mode_off_glyph_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0B222E"/><stop offset="100%" stop-color="#041219"/></linearGradient>
+    <linearGradient id="turn_mode_off_glyph_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#A6CCD9"/><stop offset="46%" stop-color="#5B8596"/><stop offset="100%" stop-color="#284A59"/></linearGradient>
+  </defs>
+  <g id="turn_mode_off_switch_housing">
+    <circle cx="128" cy="132" r="74" fill="url(#turn_mode_off_bezel_extrude)"/>
+    <circle cx="128" cy="126" r="74" fill="url(#turn_mode_off_bezel_body)" stroke="url(#turn_mode_off_bezel_slate_rim)" stroke-width="3.6"/>
+    <circle cx="128" cy="126" r="72" fill="url(#turn_mode_off_bezel_sheen)"/>
+    <path d="M78.5,71 C106.6,45.7 149.4,45.7 177.5,71" fill="none" stroke="#D2ECF5" stroke-width="2.2" stroke-opacity="0.62" stroke-linecap="round"/>
+  </g>
+  <g id="turn_mode_off_recessed_well">
+    <circle cx="128" cy="127.6" r="58" fill="none" stroke="#82ABB9" stroke-width="1.4" stroke-opacity="0.24"/>
+    <circle cx="128" cy="126" r="58" fill="url(#turn_mode_off_well_bg)" stroke="#5B8494" stroke-width="1.2" stroke-opacity="0.40"/>
+  </g>
+  <g id="turn_mode_off_power_glyph">
+    <path d="M149.4,109.4 C156.1,115.5 160,124.1 160,133.2 C160,150.9 145.7,165.2 128,165.2 C110.3,165.2 96,150.9 96,133.2 C96,124.1 99.9,115.5 106.6,109.4" fill="none" stroke="url(#turn_mode_off_glyph_extrude)" stroke-width="13.2" stroke-linecap="round"/>
+    <path d="M149.4,105.2 C156.1,111.3 160,119.9 160,129 C160,146.7 145.7,161 128,161 C110.3,161 96,146.7 96,129 C96,119.9 99.9,111.3 106.6,105.2" fill="none" stroke="url(#turn_mode_off_glyph_face)" stroke-width="12.6" stroke-linecap="round"/>
+    <rect x="121.4" y="88.2" width="13.2" height="42.4" rx="6.6" fill="url(#turn_mode_off_glyph_extrude)"/>
+    <rect x="121.7" y="84" width="12.6" height="42" rx="6.3" fill="url(#turn_mode_off_glyph_face)" stroke="#B6DAE6" stroke-width="0.9" stroke-opacity="0.62"/>
+    <g id="turn_mode_off_power_glyph_speculars" fill="none" stroke="#E0F3FA" stroke-linecap="round">
+      <path d="M105.2,102.6 C99.2,107.6 94.8,114.6 93.4,123" stroke-width="2.3" stroke-opacity="0.74"/>
+      <path d="M150.8,102.6 C156.8,107.6 161.2,114.6 162.6,123" stroke-width="2" stroke-opacity="0.58"/>
+      <path d="M112.5,152 C121.9,158.3 134.1,158.3 143.5,152" stroke-width="1.8" stroke-opacity="0.46"/>
+      <path d="M124.8,85.6 Q128,84.4 131.2,85.6" stroke-width="2" stroke-opacity="0.80"/>
+      <path d="M124.4,91 L124.4,118" stroke-width="1.9" stroke-opacity="0.48"/>
+    </g>
+  </g>
+</svg>

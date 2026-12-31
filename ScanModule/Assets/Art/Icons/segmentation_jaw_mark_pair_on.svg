@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="jaw_mark_pair_on_link_extrude" gradientUnits="userSpaceOnUse" x1="65" y1="65" x2="195" y2="195"><stop offset="0%" stop-color="#0E5E73"/><stop offset="100%" stop-color="#052430"/></linearGradient>
+    <linearGradient id="jaw_mark_pair_on_link_pearl" gradientUnits="userSpaceOnUse" x1="72" y1="64" x2="188" y2="188"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="38%" stop-color="#E4F8FC"/><stop offset="76%" stop-color="#76EAF9"/><stop offset="100%" stop-color="#1EB8D2"/></linearGradient>
+    <linearGradient id="jaw_mark_pair_on_tick_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0A4758"/><stop offset="100%" stop-color="#041C26"/></linearGradient>
+    <linearGradient id="jaw_mark_pair_on_tick_cyan" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="48%" stop-color="#9BF5FF"/><stop offset="100%" stop-color="#28C4DC"/></linearGradient>
+  </defs>
+  <g id="jaw_mark_pair_on_unified_extrusion" fill="none" stroke="url(#jaw_mark_pair_on_link_extrude)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M71.4,155.5 L108.2,118.7 C117.2,109.7 131.7,109.8 140.7,118.8 C149.7,127.8 149.8,142.3 140.8,151.3 L104,188.1 C95,197.1 80.5,197 71.5,188 C62.5,179 62.4,164.5 71.4,155.5 Z"/>
+    <path d="M115.2,111.7 L152,74.9 C161,65.9 175.5,66 184.5,75 C193.5,84 193.6,98.5 184.6,107.5 L147.8,144.3 C138.8,153.3 124.3,153.2 115.3,144.2 C106.3,135.2 106.2,120.7 115.2,111.7 Z"/>
+  </g>
+  <g id="jaw_mark_pair_on_link_lower_left" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M71.4,150 L108.2,113.2 C117.2,104.2 131.7,104.3 140.7,113.3 C149.7,122.3 149.8,136.8 140.8,145.8 L104,182.6 C95,191.6 80.5,191.5 71.5,182.5 C62.5,173.5 62.4,159 71.4,150 Z" stroke="#093B4B" stroke-width="18.4"/>
+    <path d="M71.4,150 L108.2,113.2 C117.2,104.2 131.7,104.3 140.7,113.3 C149.7,122.3 149.8,136.8 140.8,145.8 L104,182.6 C95,191.6 80.5,191.5 71.5,182.5 C62.5,173.5 62.4,159 71.4,150 Z" stroke="url(#jaw_mark_pair_on_link_pearl)" stroke-width="16"/>
+    <path d="M70,147.8 L99.8,118" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.90"/>
+    <path d="M68.6,177.2 C63.8,170.5 63.8,160.5 69.2,153.5" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.72"/>
+  </g>
+  <g id="jaw_mark_pair_on_link_upper_right" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M115.2,106.2 L152,69.4 C161,60.4 175.5,60.5 184.5,69.5 C193.5,78.5 193.6,93 184.6,102 L147.8,138.8 C138.8,147.8 124.3,147.7 115.3,138.7 C106.3,129.7 106.2,115.2 115.2,106.2 Z" stroke="#093B4B" stroke-width="18.4"/>
+    <path d="M115.2,106.2 L152,69.4 C161,60.4 175.5,60.5 184.5,69.5 C193.5,78.5 193.6,93 184.6,102 L147.8,138.8 C138.8,147.8 124.3,147.7 115.3,138.7 C106.3,129.7 106.2,115.2 115.2,106.2 Z" stroke="url(#jaw_mark_pair_on_link_pearl)" stroke-width="16"/>
+    <path d="M116.5,101.2 L151,66.7 C159.5,58.8 172.5,59 181,66.8" stroke="#FFFFFF" stroke-width="2.8" stroke-opacity="0.94"/>
+    <path d="M119.8,136.4 C112.5,130.5 110.5,120.5 114.2,111.5" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.72"/>
+  </g>
+  <g id="jaw_mark_pair_on_interlock_over_bridge" fill="none" stroke-linecap="butt">
+    <path d="M145.4,119.9 C149.3,128.4 147.8,138.8 140.8,145.8 L122.8,163.8" stroke="#093B4B" stroke-width="18.4"/>
+    <path d="M144.2,117.7 C149.5,126.5 148.5,138.2 140.8,145.8 L119.8,166.8" stroke="url(#jaw_mark_pair_on_link_pearl)" stroke-width="16"/>
+    <path d="M145,123 C147.4,129.2 146.2,136.8 140.5,142.5 L129.8,153.2" stroke="#FFFFFF" stroke-width="2.3" stroke-opacity="0.82" stroke-linecap="round"/>
+  </g>
+  <g id="jaw_mark_pair_on_clamping_ticks" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84.5,95.5 L97,98 L94.5,85.5" stroke="url(#jaw_mark_pair_on_tick_extrude)" stroke-width="5.2"/>
+    <path d="M171.5,160.5 L159,158 L161.5,170.5" stroke="url(#jaw_mark_pair_on_tick_extrude)" stroke-width="5.2"/>
+    <path d="M84.5,92.5 L97,95 L94.5,82.5" stroke="url(#jaw_mark_pair_on_tick_cyan)" stroke-width="4.4"/>
+    <path d="M171.5,157.5 L159,155 L161.5,167.5" stroke="url(#jaw_mark_pair_on_tick_cyan)" stroke-width="4.4"/>
+    <path d="M86,92.5 L96,94.5 L94,84.5" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.88"/>
+    <path d="M170,157.5 L160,155.5 L162,165.5" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.88"/>
+  </g>
+</svg>

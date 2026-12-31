@@ -13,15 +13,15 @@ set "OUTPUT_FOLDER=Sheets"
 set "MAKE_FULL_MASTER=1"
 set "MAKE_COMPACT_SHEETS=1"
 
-:: Full Master Sheet (1:1 human QA from Inkscape 512px PNGs)
+:: Full Master Sheet (a singular sheet, more readable/larger icons, less downsampling on Inkscape native 2048px renders)
 set "MASTER_FILE=Master_Contact_Sheet_Full.png"
-set "MASTER_COLUMNS=8"
+set "MASTER_COLUMNS=10"
 set "MASTER_ICON_SIZE=512"
 
 :: Compact Auto-Split Sheets (auto-calculated grid to stay <= COMPACT_MAX_DIM)
 set "COMPACT_FILE_PREFIX=Compact_Contact_Sheet"
-set "COMPACT_MAX_DIM=1536"
-set "COMPACT_ICON_SIZE=240"
+set "COMPACT_MAX_DIM=1500"
+set "COMPACT_ICON_SIZE=256"
 
 :: Theme Colors (XR Dark Panel)
 set "BG_HEX=#1E2224"
