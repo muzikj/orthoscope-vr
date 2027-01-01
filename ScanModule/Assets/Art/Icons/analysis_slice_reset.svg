@@ -25,8 +25,8 @@
     <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#analysis_slice_reset_badge_coral_face)" stroke="#FFADB4" stroke-width="0.9" stroke-opacity="0.55"/>
     <path d="M165.5,156.9 L202.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
     <g id="analysis_slice_reset_ccw_arrow" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M176.1,191.7 C178.2,193.8 181,195 184,195 C190.2,195 195.2,190 195.2,183.8 C195.2,177.6 190.2,172.6 184,172.6 C180.4,172.6 176.9,174.4 174.8,177.4 M172.1,172.3 L173.4,179.4 L180.6,178.6" stroke="#841E2D" stroke-width="4.0" stroke-opacity="0.65"/>
-      <path d="M176.1,189.9 C178.2,192 181,193.2 184,193.2 C190.2,193.2 195.2,188.2 195.2,182 C195.2,175.8 190.2,170.8 184,170.8 C180.4,170.8 176.9,172.6 174.8,175.6 M172.1,170.5 L173.4,177.6 L180.6,176.8" stroke="url(#analysis_slice_reset_glyph_pearl)" stroke-width="3.5"/>
+      <path d="M175.2,192.8 A12.5,12.5 0 1 0 175.2,175.2 L171,180 M171,171.5 L171,180 L179.5,180" stroke="#841E2D" stroke-width="5.6" stroke-opacity="0.65"/>
+      <path d="M175.2,190.8 A12.5,12.5 0 1 0 175.2,173.2 L171,178 M171,169.5 L171,178 L179.5,178" stroke="url(#analysis_slice_reset_glyph_pearl)" stroke-width="5.0"/>
     </g>
   </g>
 </svg>

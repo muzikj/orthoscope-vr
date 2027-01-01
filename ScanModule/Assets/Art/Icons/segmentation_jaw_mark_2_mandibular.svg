@@ -33,18 +33,10 @@
         <path d="M125,160 C123,166 116,165 113,159 C111,153 111,146 113,143 C117,142 122,142 126,144 C128,147 127,154 125,160 Z" fill="url(#jaw_lower_pearl_front)"/>
         <path d="M131,160 C133,166 140,165 143,159 C145,153 145,146 143,143 C139,142 134,142 130,144 C128,147 129,154 131,160 Z" fill="url(#jaw_lower_pearl_front)"/>
       </g>
-      <g id="jaw_lower_lower_teeth_specular" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.80" stroke-linecap="round">
-        <path d="M84,134 L91,137"/>
-        <path d="M99,140 L106,142"/>
-        <path d="M115,144 L123,144"/>
-        <path d="M133,144 L141,144"/>
-        <path d="M150,142 L157,140"/>
-        <path d="M165,137 L172,134"/>
-      </g>
       <path d="M68,130 C65,138 73,146 79,150 C94,160 111,163 128,164 C145,163 162,160 177,150 C183,146 191,138 188,130" fill="none" stroke="#BDF8FF" stroke-width="1.2" stroke-opacity="0.72" stroke-linecap="round"/>
     </g>
     <g id="jaw_lower_upper_jaw_ghost">
-      <path d="M59,72 C63,84 80,86 90,89 C115,94 141,94 166,89 C176,86 193,84 197,72 L193,97 C190,110 174,114 163,118 C140,124 116,124 93,118 C82,114 66,110 63,97 Z" fill="url(#jaw_lower_ghost_glass)" stroke="#88F2FF" stroke-width="1.0" stroke-opacity="0.40"/>
+      <path d="M60,68 C60,81.8 90.4,93 128,93 C165.6,93 196,81.8 196,68 L193,97 C190,110 174,114 163,118 C140,124 116,124 93,118 C82,114 66,110 63,97 Z" fill="url(#jaw_lower_ghost_glass)" stroke="#88F2FF" stroke-width="1.0" stroke-opacity="0.40"/>
       <g id="jaw_lower_upper_teeth_ghost" fill="url(#jaw_lower_ghost_tooth)" stroke="#9CF5FF" stroke-width="0.8" stroke-opacity="0.45" stroke-linejoin="round">
         <path d="M66,105 C66,98 65,94 63,100 C63,104 64,109 65,112 C66,115 67,117 67,117 C67,115 66,111 66,105 Z"/>
         <path d="M190,105 C190,98 191,94 193,100 C193,104 192,109 191,112 C190,115 189,117 189,117 C189,115 190,111 190,105 Z"/>
@@ -57,7 +49,7 @@
         <path d="M125,121 C123,113 111,112 108,119 C106,126 106,133 109,137 C114,139 121,140 126,139 C128,135 127,127 125,121 Z"/>
         <path d="M131,121 C133,113 145,112 148,119 C150,126 150,133 147,137 C142,139 135,140 130,139 C128,135 129,127 131,121 Z"/>
       </g>
-      <path d="M61,68 C55,75 66,81 70,83 C89,91 109,93 128,93 C147,93 167,91 186,83 C190,81 201,75 195,68 L162,71 C164,75 158,77 155,79 C146,82 137,83 128,83 C119,83 110,82 101,79 C98,77 92,75 94,71 Z" fill="url(#jaw_lower_ghost_glass)" stroke="#A4F7FF" stroke-width="1.0" stroke-opacity="0.46"/>
+      <path d="M60,68 C60,81.8 90.4,93 128,93 C165.6,93 196,81.8 196,68 L162,68 C162,76.3 146.8,83 128,83 C109.2,83 94,76.3 94,68 Z" fill="url(#jaw_lower_ghost_glass)" stroke="#A4F7FF" stroke-width="1.0" stroke-opacity="0.46"/>
     </g>
   </g>
   <g id="jaw_lower_marking_tag_badge">

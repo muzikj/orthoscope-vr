@@ -69,13 +69,11 @@
   </g>
   <g id="base_reset_destructive_reset_badge">
     <path d="M158,163.5 L210,163.5 L210,205.5 Q210,213 202.5,213 L165.5,213 Q158,213 158,205.5 Z" fill="url(#base_reset_badge_coral_side)"/>
-    <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#base_reset_badge_coral_face)" stroke="#FFADB4" stroke-width="0.95" stroke-opacity="0.55"/>
+    <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#base_reset_badge_coral_face)" stroke="#FFADB4" stroke-width="0.9" stroke-opacity="0.55"/>
     <path d="M165.5,156.9 L202.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
-    <g id="base_reset_reset_arrow_glyph">
-      <path d="M175.2,190 C177.2,192.9 180.4,194.6 184,194.6 C190,194.6 194.8,189.8 194.8,183.8 C194.8,177.8 190,173 184,173 C180.4,173 177.8,173.7 175.8,176.6" fill="none" stroke="#841E2D" stroke-width="4" stroke-opacity="0.65" stroke-linecap="round"/>
-      <path d="M173,179 L174.4,171.2 L181,178 Z" fill="#841E2D" fill-opacity="0.65" stroke="#841E2D" stroke-width="1.2" stroke-opacity="0.65" stroke-linejoin="round"/>
-      <path d="M175.2,188.2 C177.2,191.1 180.4,192.8 184,192.8 C190,192.8 194.8,188 194.8,182 C194.8,176 190,171.2 184,171.2 C180.4,171.2 177.8,171.9 175.8,174.8" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
-      <path d="M173,177.2 L174.4,169.4 L181,176.2 Z" fill="url(#base_reset_badge_glyph_pearl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"/>
+    <g id="base_reset_reset_arrow_glyph" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M175.2,192.8 A12.5,12.5 0 1 0 175.2,175.2 L171,180 M171,171.5 L171,180 L179.5,180" stroke="#841E2D" stroke-width="5.6" stroke-opacity="0.65"/>
+      <path d="M175.2,190.8 A12.5,12.5 0 1 0 175.2,173.2 L171,178 M171,169.5 L171,178 L179.5,178" stroke="url(#base_reset_badge_glyph_pearl)" stroke-width="5.0"/>
     </g>
   </g>
 </svg>

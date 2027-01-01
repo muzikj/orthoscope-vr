@@ -25,12 +25,12 @@
     <path d="M92.6,82.8 C87.8,104.2 90.2,125.7 97.3,139.9" fill="none" stroke="#E6FCFF" stroke-width="2.6" stroke-opacity="0.22" stroke-dasharray="14 8" stroke-linecap="round"/>
   </g>
   <g id="segmentation_mark_missing_missing_corner_badge">
-    <path d="M157,159 L209,159 L209,202.2 Q209,209.2 202,209.2 L164,209.2 Q157,209.2 157,202.2 Z" fill="url(#segmentation_mark_missing_badge_coral_side)"/>
-    <path d="M164,152 L202,152 Q209,152 209,159 L209,197 Q209,204 202,204 L164,204 Q157,204 157,197 L157,159 Q157,152 164,152 Z" fill="url(#segmentation_mark_missing_badge_coral_face)" stroke="#FFADB4" stroke-width="0.9" stroke-opacity="0.55"/>
-    <path d="M164,152.9 L202,152.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
-    <g id="segmentation_mark_missing_missing_cross_glyph">
-      <path d="M189.8,169 Q190.9,167.8 192.1,169 L194,170.9 Q195.2,172.1 194,173.2 L188.2,179.1 Q187.2,180 188.2,180.9 L194,186.8 Q195.2,187.9 194,189.1 L192.1,191 Q190.9,192.2 189.8,191 L183.9,185.2 Q183,184.2 182.1,185.2 L176.2,191 Q175.1,192.2 173.9,191 L172,189.1 Q170.8,187.9 172,186.8 L177.8,180.9 Q178.8,180 177.8,179.1 L172,173.2 Q170.8,172.1 172,170.9 L173.9,169 Q175.1,167.8 176.2,169 L182.1,174.8 Q183,175.8 183.9,174.8 Z" fill="#841E2D" fill-opacity="0.65"/>
-      <path d="M189.8,167 Q190.9,165.8 192.1,167 L194,168.9 Q195.2,170.1 194,171.2 L188.2,177.1 Q187.2,178 188.2,178.9 L194,184.8 Q195.2,185.9 194,187.1 L192.1,189 Q190.9,190.2 189.8,189 L183.9,183.2 Q183,182.2 182.1,183.2 L176.2,189 Q175.1,190.2 173.9,189 L172,187.1 Q170.8,185.9 172,184.8 L177.8,178.9 Q178.8,178 177.8,177.1 L172,171.2 Q170.8,170.1 172,168.9 L173.9,167 Q175.1,165.8 176.2,167 L182.1,172.8 Q183,173.8 183.9,172.8 Z" fill="url(#segmentation_mark_missing_badge_x_pearl)"/>
+    <path d="M158,163.5 L210,163.5 L210,205.5 Q210,213 202.5,213 L165.5,213 Q158,213 158,205.5 Z" fill="url(#segmentation_mark_missing_badge_coral_side)"/>
+    <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#segmentation_mark_missing_badge_coral_face)" stroke="#FFADB4" stroke-width="0.9" stroke-opacity="0.55"/>
+    <path d="M165.5,156.9 L202.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
+    <g id="segmentation_mark_missing_missing_cross_glyph" fill="none" stroke-linecap="round">
+      <path d="M173.5,173.5 L194.5,194.5 M194.5,173.5 L173.5,194.5" stroke="#841E2D" stroke-width="5.6" stroke-opacity="0.65"/>
+      <path d="M173.5,171.5 L194.5,192.5 M194.5,171.5 L173.5,192.5" stroke="url(#segmentation_mark_missing_badge_x_pearl)" stroke-width="5.0"/>
     </g>
   </g>
 </svg>

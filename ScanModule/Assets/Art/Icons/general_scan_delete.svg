@@ -48,20 +48,10 @@
         <path d="M114,140 C112,145 106,144 104,139 C102,134 102,128 103,126 C107,125 111,125 114,127 C116,129 116,135 114,140 Z" fill="url(#delete_scan_pearl_front)"/>
         <path d="M118,140 C120,145 126,144 128,139 C130,134 130,128 129,126 C125,125 121,125 118,127 C116,129 116,135 118,140 Z" fill="url(#delete_scan_pearl_front)"/>
       </g>
-      <g id="delete_scan_lower_teeth_specular" fill="none" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.78" stroke-linecap="round">
-        <path d="M80,118 L85,121"/>
-        <path d="M92,124 L98,125"/>
-        <path d="M105,126 L112,127"/>
-        <path d="M120,127 L127,126"/>
-        <path d="M134,125 L140,124"/>
-        <path d="M147,121 L152,118"/>
-      </g>
     </g>
     <g id="delete_scan_upper_jaw">
-      <path d="M87,66 C87,71 95,72 99,74 C110,76 122,76 133,74 C137,72 145,71 145,66 L145,84 C146,90 137,92 133,94 C122,97 110,97 99,94 C95,92 86,90 87,84 Z" fill="url(#delete_scan_teal_shadow)"/>
-      <path d="M60,64 C59,64 58,65 58,66 L61,85 C61,84 62,83 63,82 Z" fill="url(#delete_scan_teal_deep)"/>
-      <path d="M174,66 C174,65 173,64 172,64 L169,82 C170,83 171,84 171,85 Z" fill="url(#delete_scan_teal_deep)"/>
-      <path d="M58,66 C62,77 76,78 85,81 C105,85 127,85 147,81 C156,78 170,77 174,66 L170,88 C167,99 154,102 145,105 C126,110 106,110 87,105 C78,102 65,99 62,88 Z" fill="url(#delete_scan_gum_wall_upper)"/>
+      <path d="M87,64 C87,70.6 100,76 116,76 C132,76 145,70.6 145,64 L145,84 C145,91 132,96 116,96 C100,96 87,91 87,84 Z" fill="url(#delete_scan_teal_shadow)"/>
+      <path d="M59,64 C59,75 84.5,84 116,84 C147.5,84 173,75 173,64 L170,88 C167,99 154,102 145,105 C126,110 106,110 87,105 C78,102 65,99 62,88 Z" fill="url(#delete_scan_gum_wall_upper)"/>
       <g id="delete_scan_upper_teeth" stroke="#0C566A" stroke-width="0.55" stroke-opacity="0.28" stroke-linejoin="round">
         <path d="M64,94 C65,88 63,85 62,90 C62,93 63,97 64,100 C65,103 65,104 65,104 C65,103 65,99 64,94 Z" fill="url(#delete_scan_pearl_back)"/>
         <path d="M168,94 C167,88 169,85 170,90 C170,93 169,97 168,100 C167,103 167,104 167,104 C167,103 167,99 168,94 Z" fill="url(#delete_scan_pearl_back)"/>
@@ -82,21 +72,19 @@
         <path d="M140,107 L140,114"/>
         <path d="M154,101 L153,110"/>
       </g>
-      <path d="M60,64 C55,69 64,74 68,76 C83,82 100,84 116,84 C132,84 149,82 164,76 C168,74 177,69 172,64 L145,66 C146,69 141,71 139,72 C131,75 124,76 116,76 C108,76 101,75 93,72 C91,71 86,69 87,66 Z" fill="url(#delete_scan_gum_cap)"/>
-      <path d="M73,66 C73,71 79,73 83,75 C93,78 105,80 116,80 C127,80 139,78 149,75 C153,73 159,71 159,66" fill="none" stroke="#9DF6FF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
-      <path d="M59,64 C56,70 65,74 69,76 C84,82 100,84 116,84 C132,84 148,82 163,76 C167,74 176,70 173,64" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.90" stroke-linecap="round"/>
-      <path d="M87,67 C87,70 92,71 94,72 C101,75 109,76 116,76 C123,76 131,75 138,72 C140,71 145,70 145,67" fill="none" stroke="#D8FAFF" stroke-width="1.0" stroke-opacity="0.58" stroke-linecap="round"/>
+      <path d="M59,64 C59,75 84.5,84 116,84 C147.5,84 173,75 173,64 L145,64 C145,70.6 132,76 116,76 C100,76 87,70.6 87,64 Z" fill="url(#delete_scan_gum_cap)"/>
+      <path d="M73,64 C73,72.8 92.2,80 116,80 C139.8,80 159,72.8 159,64" fill="none" stroke="#9DF6FF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="butt"/>
+      <path d="M59,64 C59,75 84.5,84 116,84 C147.5,84 173,75 173,64" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.90" stroke-linecap="butt"/>
+      <path d="M87,64 C87,70.6 100,76 116,76 C132,76 145,70.6 145,64" fill="none" stroke="#D8FAFF" stroke-width="1.0" stroke-opacity="0.58" stroke-linecap="butt"/>
     </g>
   </g>
   <g id="delete_scan_destructive_badge">
-    <path d="M156,160 L210,160 L210,204 Q210,212 202,212 L164,212 Q156,212 156,204 Z" fill="url(#delete_scan_badge_coral_side)"/>
-    <path d="M164,152 L202,152 Q210,152 210,160 L210,198 Q210,206 202,206 L164,206 Q156,206 156,198 L156,160 Q156,152 164,152 Z" fill="url(#delete_scan_badge_coral_face)" stroke="#FFADB4" stroke-width="0.9" stroke-opacity="0.55"/>
-    <path d="M163.5,152.8 L202.5,152.8" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
-    <g id="delete_scan_destructive_cross">
-      <path d="M174,170 Q176,169 177,170 L194,187 Q195,188 194,190 L192,192 Q190,194 189,192 L172,175 Q171,174 172,173 Z" fill="#841E2D" fill-opacity="0.65"/>
-      <path d="M172,190 Q171,188 172,187 L189,170 Q190,169 192,170 L194,173 Q195,174 194,175 L177,192 Q176,194 174,192 Z" fill="#841E2D" fill-opacity="0.65"/>
-      <path d="M174,168 Q176,167 177,168 L194,185 Q195,186 194,188 L192,190 Q190,191 189,190 L172,173 Q171,172 172,170 Z" fill="url(#delete_scan_badge_x_pearl)"/>
-      <path d="M172,188 Q171,186 172,185 L189,168 Q190,167 192,168 L194,170 Q195,172 194,173 L177,190 Q176,191 174,190 Z" fill="url(#delete_scan_badge_x_pearl)"/>
+    <path d="M158,163.5 L210,163.5 L210,205.5 Q210,213 202.5,213 L165.5,213 Q158,213 158,205.5 Z" fill="url(#delete_scan_badge_coral_side)"/>
+    <path d="M165.5,156 L202.5,156 Q210,156 210,163.5 L210,200.5 Q210,208 202.5,208 L165.5,208 Q158,208 158,200.5 L158,163.5 Q158,156 165.5,156 Z" fill="url(#delete_scan_badge_coral_face)" stroke="#FFADB4" stroke-width="0.9" stroke-opacity="0.55"/>
+    <path d="M165.5,156.9 L202.5,156.9" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-opacity="0.92" stroke-linecap="round"/>
+    <g id="delete_scan_destructive_cross" fill="none" stroke-linecap="round">
+      <path d="M173.5,173.5 L194.5,194.5 M194.5,173.5 L173.5,194.5" stroke="#841E2D" stroke-width="5.6" stroke-opacity="0.65"/>
+      <path d="M173.5,171.5 L194.5,192.5 M194.5,171.5 L173.5,192.5" stroke="url(#delete_scan_badge_x_pearl)" stroke-width="5.0"/>
     </g>
   </g>
 </svg>

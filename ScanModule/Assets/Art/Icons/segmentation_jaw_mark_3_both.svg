@@ -39,20 +39,10 @@
         <path d="M125,160 C123,166 116,165 113,159 C111,153 111,146 113,143 C117,142 122,142 126,144 C128,147 127,154 125,160 Z" fill="url(#jaw_both_pearl_front)"/>
         <path d="M131,160 C133,166 140,165 143,159 C145,153 145,146 143,143 C139,142 134,142 130,144 C128,147 129,154 131,160 Z" fill="url(#jaw_both_pearl_front)"/>
       </g>
-      <g id="jaw_both_lower_teeth_specular" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-opacity="0.80" stroke-linecap="round">
-        <path d="M84,134 L91,137"/>
-        <path d="M99,140 L106,142"/>
-        <path d="M115,144 L123,144"/>
-        <path d="M133,144 L141,144"/>
-        <path d="M150,142 L157,140"/>
-        <path d="M165,137 L172,134"/>
-      </g>
     </g>
     <g id="jaw_both_upper_jaw">
-      <path d="M94,71 C93,78 103,79 107,81 C121,84 135,84 149,81 C153,79 163,78 162,71 L163,93 C164,100 154,103 149,105 C135,109 121,109 107,105 C102,103 92,100 93,93 Z" fill="url(#jaw_both_teal_shadow)"/>
-      <path d="M61,68 C59,69 59,70 59,72 L63,94 C63,92 63,91 64,90 Z" fill="url(#jaw_both_teal_deep)"/>
-      <path d="M197,72 C197,70 197,69 195,68 L192,90 C193,91 193,92 193,94 Z" fill="url(#jaw_both_teal_deep)"/>
-      <path d="M59,72 C63,84 80,86 90,89 C115,94 141,94 166,89 C176,86 193,84 197,72 L193,98 C190,111 174,114 163,118 C140,124 116,124 93,118 C82,114 66,111 63,98 Z" fill="url(#jaw_both_gum_wall_upper)"/>
+      <path d="M94,68 C94,76.3 109.2,83 128,83 C146.8,83 162,76.3 162,68 L162,93 C162,101.3 146.8,108 128,108 C109.2,108 94,101.3 94,93 Z" fill="url(#jaw_both_teal_shadow)"/>
+      <path d="M60,68 C60,81.8 90.4,93 128,93 C165.6,93 196,81.8 196,68 L193,98 C190,111 174,114 163,118 C140,124 116,124 93,118 C82,114 66,111 63,98 Z" fill="url(#jaw_both_gum_wall_upper)"/>
       <g id="jaw_both_upper_teeth" stroke="#0C566A" stroke-width="0.55" stroke-opacity="0.28" stroke-linejoin="round">
         <path d="M66,105 C66,98 65,94 63,100 C63,104 64,109 65,112 C66,115 67,117 67,117 C67,115 66,111 66,105 Z" fill="url(#jaw_both_pearl_back)"/>
         <path d="M190,105 C190,98 191,94 193,100 C193,104 192,109 191,112 C190,115 189,117 189,117 C189,115 190,111 190,105 Z" fill="url(#jaw_both_pearl_back)"/>
@@ -73,10 +63,10 @@
         <path d="M157,120 L157,129"/>
         <path d="M173,114 L173,124"/>
       </g>
-      <path d="M61,68 C55,75 66,81 70,83 C89,91 109,93 128,93 C147,93 167,91 186,83 C190,81 201,75 195,68 L162,71 C164,75 158,77 155,79 C146,82 137,83 128,83 C119,83 110,82 101,79 C98,77 92,75 94,71 Z" fill="url(#jaw_both_gum_cap)"/>
-      <path d="M76,71 C76,77 84,79 88,82 C101,86 115,88 128,88 C141,88 155,86 168,82 C172,79 180,77 180,71" fill="none" stroke="#9DF6FF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
-      <path d="M60,69 C55,76 67,81 72,83 C89,91 109,93 128,93 C147,93 167,91 184,83 C189,81 201,76 196,69" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.90" stroke-linecap="round"/>
-      <path d="M93,72 C94,76 99,78 102,79 C110,82 119,83 128,83 C137,83 146,82 154,79 C157,78 162,76 163,72" fill="none" stroke="#D8FAFF" stroke-width="1.0" stroke-opacity="0.58" stroke-linecap="round"/>
+      <path d="M60,68 C60,81.8 90.4,93 128,93 C165.6,93 196,81.8 196,68 L162,68 C162,76.3 146.8,83 128,83 C109.2,83 94,76.3 94,68 Z" fill="url(#jaw_both_gum_cap)"/>
+      <path d="M77,68 C77,79 99.8,88 128,88 C156.2,88 179,79 179,68" fill="none" stroke="#9DF6FF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="butt"/>
+      <path d="M60,68 C60,81.8 90.4,93 128,93 C165.6,93 196,81.8 196,68" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.90" stroke-linecap="butt"/>
+      <path d="M94,68 C94,76.3 109.2,83 128,83 C146.8,83 162,76.3 162,68" fill="none" stroke="#D8FAFF" stroke-width="1.0" stroke-opacity="0.58" stroke-linecap="butt"/>
     </g>
   </g>
   <g id="jaw_both_marking_tag_badge">

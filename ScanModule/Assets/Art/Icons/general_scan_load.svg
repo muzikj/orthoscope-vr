@@ -55,20 +55,10 @@
         <path d="M126,117 C124,121 118,121 116,116 C114,111 115,106 116,103 C119,103 123,103 126,104 C128,107 128,112 126,117 Z" fill="url(#load_scan_pearl_front)"/>
         <path d="M130,117 C132,121 138,121 140,116 C142,111 141,106 140,103 C137,103 133,103 130,104 C128,107 128,112 130,117 Z" fill="url(#load_scan_pearl_front)"/>
       </g>
-      <g id="load_scan_lower_teeth_specular" fill="none" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.78" stroke-linecap="round">
-        <path d="M94,96 L99,99"/>
-        <path d="M105,102 L111,103"/>
-        <path d="M118,104 L124,105"/>
-        <path d="M132,105 L138,104"/>
-        <path d="M145,103 L151,102"/>
-        <path d="M157,99 L162,96"/>
-      </g>
     </g>
     <g id="load_scan_upper_jaw">
-      <path d="M101,48 C101,52 108,53 112,55 C122,57 134,57 144,55 C148,53 155,52 155,48 L155,65 C156,70 148,72 144,74 C134,77 122,77 112,74 C108,72 100,70 101,65 Z" fill="url(#load_scan_teal_shadow)"/>
-      <path d="M75,45 C74,46 74,47 74,48 L77,65 C77,64 77,63 78,62 Z" fill="url(#load_scan_teal_deep)"/>
-      <path d="M182,48 C182,47 182,46 181,45 L178,62 C179,63 179,64 179,65 Z" fill="url(#load_scan_teal_deep)"/>
-      <path d="M74,48 C77,57 90,59 99,61 C118,65 138,65 157,61 C166,59 179,57 182,48 L179,68 C176,78 164,81 155,84 C137,89 119,89 101,84 C92,81 80,78 77,68 Z" fill="url(#load_scan_gum_wall_upper)"/>
+      <path d="M101,45 C101,51.4 113.1,56.5 128,56.5 C142.9,56.5 155,51.4 155,45 L155,65 C155,71.4 142.9,76.5 128,76.5 C113.1,76.5 101,71.4 101,65 Z" fill="url(#load_scan_teal_shadow)"/>
+      <path d="M75,45 C75,55.5 98.7,64 128,64 C157.3,64 181,55.5 181,45 L179,68 C176,78 164,81 155,84 C137,89 119,89 101,84 C92,81 80,78 77,68 Z" fill="url(#load_scan_gum_wall_upper)"/>
       <g id="load_scan_upper_teeth" stroke="#0C566A" stroke-width="0.55" stroke-opacity="0.28" stroke-linejoin="round">
         <path d="M79,73 C80,68 78,66 77,70 C77,73 78,77 79,79 C80,82 80,83 81,83 C81,82 80,78 79,73 Z" fill="url(#load_scan_pearl_back)"/>
         <path d="M177,73 C176,68 178,66 179,70 C179,73 178,77 177,79 C176,82 176,83 175,83 C175,82 176,78 177,73 Z" fill="url(#load_scan_pearl_back)"/>
@@ -89,10 +79,10 @@
         <path d="M151,86 L151,93"/>
         <path d="M163,81 L163,89"/>
       </g>
-      <path d="M75,45 C70,50 79,55 83,56 C97,63 113,64 128,64 C143,64 159,63 173,56 C177,55 186,50 181,45 L155,48 C156,51 151,52 149,53 C142,56 135,56 128,57 C121,56 114,56 107,53 C105,52 100,51 101,48 Z" fill="url(#load_scan_gum_cap)"/>
-      <path d="M87,47 C87,52 93,54 97,55 C107,59 117,60 128,60 C139,60 149,59 159,55 C163,54 169,52 169,47" fill="none" stroke="#9DF6FF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="round"/>
-      <path d="M75,46 C71,51 80,55 84,57 C98,63 113,64 128,64 C143,64 158,63 172,57 C176,55 185,51 181,46" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.90" stroke-linecap="round"/>
-      <path d="M101,48 C101,51 105,52 108,53 C114,56 121,56 128,57 C135,56 142,56 148,53 C151,52 155,51 155,48" fill="none" stroke="#D8FAFF" stroke-width="1.0" stroke-opacity="0.58" stroke-linecap="round"/>
+      <path d="M75,45 C75,55.5 98.7,64 128,64 C157.3,64 181,55.5 181,45 L155,45 C155,51.4 142.9,56.5 128,56.5 C113.1,56.5 101,51.4 101,45 Z" fill="url(#load_scan_gum_cap)"/>
+      <path d="M88,45 C88,53.4 105.9,60.3 128,60.3 C150.1,60.3 168,53.4 168,45" fill="none" stroke="#9DF6FF" stroke-width="0.9" stroke-opacity="0.38" stroke-linecap="butt"/>
+      <path d="M75,45 C75,55.5 98.7,64 128,64 C157.3,64 181,55.5 181,45" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.90" stroke-linecap="butt"/>
+      <path d="M101,45 C101,51.4 113.1,56.5 128,56.5 C142.9,56.5 155,51.4 155,45" fill="none" stroke="#D8FAFF" stroke-width="1.0" stroke-opacity="0.58" stroke-linecap="butt"/>
     </g>
   </g>
   <g id="load_scan_import_arrow">
