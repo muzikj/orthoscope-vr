@@ -1,29 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <defs>
     <linearGradient id="seg_reset_tooth_teal_extrude" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D576B"/><stop offset="100%" stop-color="#052430"/></linearGradient>
-    <linearGradient id="seg_reset_tooth_gum_collar" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#2BB0C9"/><stop offset="52%" stop-color="#14738A"/><stop offset="100%" stop-color="#083C4C"/></linearGradient>
+    <linearGradient id="seg_reset_tooth_gum_collar" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#2FC0D8"/><stop offset="52%" stop-color="#14748A"/><stop offset="100%" stop-color="#083C4C"/></linearGradient>
+    <linearGradient id="seg_reset_tooth_socket_dark" x1="50%" y1="0%" x2="50%" y2="100%"><stop offset="0%" stop-color="#041923"/><stop offset="100%" stop-color="#0B4759"/></linearGradient>
     <linearGradient id="seg_reset_tooth_crown_pearl" x1="18%" y1="0%" x2="82%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="44%" stop-color="#EFF8FB"/><stop offset="80%" stop-color="#CFE6EE"/><stop offset="100%" stop-color="#A6CBD8"/></linearGradient>
     <linearGradient id="seg_reset_tooth_badge_coral_side" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8C2232"/><stop offset="100%" stop-color="#5C1320"/></linearGradient>
     <linearGradient id="seg_reset_tooth_badge_coral_face" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#F2646D"/><stop offset="100%" stop-color="#C43747"/></linearGradient>
     <linearGradient id="seg_reset_tooth_badge_arrow_pearl" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="65%" stop-color="#F2F8FA"/><stop offset="100%" stop-color="#DCE8EE"/></linearGradient>
   </defs>
   <g id="seg_reset_tooth_gingival_collar">
-    <path d="M48,165 C66,152 88,163 114,163 C140,163 162,152 180,165 L176,181 C158,187 136,189 114,189 C92,189 70,187 52,181 Z" fill="url(#seg_reset_tooth_teal_extrude)"/>
-    <path d="M48,160 C66,147 88,158 114,158 C140,158 162,147 180,160 L176,175 C158,181 136,183 114,183 C92,183 70,181 52,175 Z" fill="url(#seg_reset_tooth_gum_collar)" stroke="#85F0FC" stroke-width="1.0" stroke-opacity="0.48"/>
-    <path d="M52,159 C68,149 89,158 114,158 C139,158 160,149 176,159" fill="none" stroke="#D8FAFF" stroke-width="1.3" stroke-opacity="0.72" stroke-linecap="round"/>
+    <path d="M48,167 C74,185 154,185 180,167 L176,180 C152,193 76,193 52,180 Z" fill="url(#seg_reset_tooth_teal_extrude)"/>
+    <path d="M48,167 L56,152 C82,143 146,143 172,152 L180,167 C154,185 74,185 48,167 Z" fill="url(#seg_reset_tooth_gum_collar)" stroke="#85F0FC" stroke-width="1.0" stroke-opacity="0.52"/>
+    <path d="M54,156 Q62,150 76,148" fill="none" stroke="#D8FAFF" stroke-width="1.4" stroke-opacity="0.72" stroke-linecap="round"/>
+    <path d="M152,148 Q166,150 174,156" fill="none" stroke="#D8FAFF" stroke-width="1.4" stroke-opacity="0.72" stroke-linecap="round"/>
+    <path d="M81,161 C81,152 147,152 147,161 C147,171 81,171 81,161 Z" fill="url(#seg_reset_tooth_socket_dark)" stroke="#6AEBFD" stroke-width="1.0" stroke-opacity="0.58"/>
   </g>
   <g id="seg_reset_tooth_tooth_crown">
-    <path d="M80.6,88.4 C86.6,67 103.2,63.5 117.5,69.4 C131.8,63.5 148.4,67 154.4,88.4 C161.5,112.2 158,143.2 147.2,159.8 C138.9,169.4 96.1,169.4 87.8,159.8 C77,143.2 73.5,112.2 80.6,88.4 Z" fill="url(#seg_reset_tooth_teal_extrude)"/>
-    <path d="M77.1,83.4 C83.1,62 99.7,58.5 114,64.4 C128.3,58.5 144.9,62 150.9,83.4 C158,107.2 154.5,138.2 143.8,154.8 C135.4,164.4 92.6,164.4 84.2,154.8 C73.5,138.2 70,107.2 77.1,83.4 Z" fill="url(#seg_reset_tooth_crown_pearl)" stroke="#D4F7FF" stroke-width="1.0" stroke-opacity="0.72"/>
-    <path d="M92.6,85.8 C87.8,107.2 90.2,128.7 97.3,142.9" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity="0.55" stroke-linecap="round"/>
-    <path d="M85.4,71.5 C93.8,63.2 104.5,62 114,66.8 C123.5,62 134.2,63.2 142.6,71.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.92" stroke-linecap="round"/>
+    <path d="M80.6,85.4 C86.6,64 103.2,60.5 117.5,66.4 C131.8,60.5 148.4,64 154.4,85.4 C161.5,109.2 158,140.2 147.2,156.8 C138.9,166.4 96.1,166.4 87.8,156.8 C77,140.2 73.5,109.2 80.6,85.4 Z" fill="url(#seg_reset_tooth_teal_extrude)"/>
+    <path d="M77.1,80.4 C83.1,59 99.7,55.5 114,61.4 C128.3,55.5 144.9,59 150.9,80.4 C158,104.2 154.5,135.2 143.8,151.8 C135.4,161.4 92.6,161.4 84.2,151.8 C73.5,135.2 70,104.2 77.1,80.4 Z" fill="url(#seg_reset_tooth_crown_pearl)" stroke="#D4F7FF" stroke-width="1.0" stroke-opacity="0.72"/>
+    <path d="M92.6,82.8 C87.8,104.2 90.2,125.7 97.3,139.9" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-opacity="0.55" stroke-linecap="round"/>
+    <path d="M85.4,68.5 C93.8,60.2 104.5,59 114,63.8 C123.5,59 134.2,60.2 142.6,68.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.92" stroke-linecap="round"/>
   </g>
   <g id="seg_reset_tooth_ghosted_seg_annotations" fill="none" stroke-linecap="round">
-    <path d="M114,114 L124,46" stroke="#5CE2F5" stroke-width="3.0" stroke-opacity="0.48" stroke-dasharray="6 6"/>
-    <circle cx="114" cy="114" r="4.5" fill="#7AEBF8" fill-opacity="0.52" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.65"/>
-    <circle cx="71" cy="110" r="5.0" fill="#7AEBF8" fill-opacity="0.48" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.62"/>
-    <circle cx="157" cy="110" r="5.0" fill="#7AEBF8" fill-opacity="0.48" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.62"/>
-    <path d="M66,147 C80,169 148,169 162,147" stroke="#7AEBF8" stroke-width="4.2" stroke-opacity="0.55" stroke-dasharray="8 6"/>
+    <path d="M114,111 L124,43" stroke="#5CE2F5" stroke-width="3.0" stroke-opacity="0.48" stroke-dasharray="6 6"/>
+    <circle cx="114" cy="111" r="4.5" fill="#7AEBF8" fill-opacity="0.52" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.65"/>
+    <circle cx="71" cy="107" r="5.0" fill="#7AEBF8" fill-opacity="0.48" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.62"/>
+    <circle cx="157" cy="107" r="5.0" fill="#7AEBF8" fill-opacity="0.48" stroke="#FFFFFF" stroke-width="1.0" stroke-opacity="0.62"/>
+    <path d="M66,144 C80,166 148,166 162,144" stroke="#7AEBF8" stroke-width="4.2" stroke-opacity="0.55" stroke-dasharray="8 6"/>
   </g>
   <g id="seg_reset_tooth_destructive_reset_badge">
     <path d="M157,159 L209,159 L209,202.2 Q209,209.2 202,209.2 L164,209.2 Q157,209.2 157,202.2 Z" fill="url(#seg_reset_tooth_badge_coral_side)"/>
