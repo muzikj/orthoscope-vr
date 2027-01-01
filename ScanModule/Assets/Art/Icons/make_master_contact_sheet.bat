@@ -10,7 +10,7 @@ set "SOURCE_FOLDER=Export"
 set "OUTPUT_FOLDER=Sheets"
 
 :: 1 = enabled, 0 = disabled
-set "MAKE_FULL_MASTER=1"
+set "MAKE_FULL_MASTER=0"
 set "MAKE_COMPACT_SHEETS=1"
 
 :: Full Master Sheet (a singular sheet, more readable/larger icons, less downsampling on Inkscape native 2048px renders)
@@ -29,7 +29,7 @@ set "CELL_HEX=#24292C"
 set "BORDER_HEX=#323A3F"
 set "LABEL_HEX=#D8F4F8"
 set "ACCENT_HEX=#7CEAF8"
-set "HEADER_TITLE=VR Orthodontist UI Icon Suite"
+set "HEADER_TITLE=OrthoScope VR – ScanModule – UI Overhaul"
 :: ============================================================
 
 pushd "%~dp0"

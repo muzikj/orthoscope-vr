@@ -54,8 +54,7 @@
   </g>
   <g id="base_stage_3_upper_upper_blueprint_plinth">
     <path d="M63.1,44.8 L60.1,49 L128,52 L195.9,49 L192.9,44.8 L191.7,68.3 L194.5,76.2 L128,81.7 L61.5,76.2 L64.3,68.3 Z" fill="url(#base_stage_3_upper_bp_glass_wall_u)"/>
-    <path d="M76.1,43.6 L179.9,43.6 L192.9,44.8 L195.9,49 L128,52 L60.1,49 L63.1,44.8 Z" fill="url(#base_stage_3_upper_bp_glass_top)" stroke="#9DF6FF" stroke-width="1.15" stroke-opacity="0.72" stroke-dasharray="4.5,3"/>
-    <path d="M63.1,44.8 L60.1,49 L128,52 L195.9,49 L192.9,44.8" fill="none" stroke="#FFFFFF" stroke-width="1.45" stroke-opacity="0.88" stroke-dasharray="5,3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M76.1,43.6 L179.9,43.6 L192.9,44.8 L195.9,49 L128,52 L60.1,49 L63.1,44.8 Z" fill="url(#base_stage_3_upper_bp_glass_top)" stroke="#8EF4FF" stroke-width="1.4" stroke-opacity="0.84" stroke-dasharray="4.5,3" stroke-linecap="round" stroke-linejoin="round"/>
     <g id="base_stage_3_upper_upper_blueprint_verticals" fill="none" stroke="#7AEBF8" stroke-width="1.15" stroke-opacity="0.70" stroke-dasharray="3.5,2.5" stroke-linecap="round">
       <line x1="60.1" y1="49" x2="61.5" y2="76.2"/>
       <line x1="128" y1="52" x2="128" y2="81.7"/>
